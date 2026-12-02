@@ -26,6 +26,28 @@ sitemap: false
 <li><code>sync_report.json</code> 记录录音起点、匹配方法和对齐锚点。</li></ul></div></details></div>
 <div class="source-note"><p>本题改编自 VibePrevisBench 的撤离演练样本，加入长录音定位和现场声同步。视频与录音取自 NASA Artemis II 应急撤离演练档案。上游标注采用 CC BY-NC-SA 4.0，代码采用 Apache-2.0。</p><div class="toolbar"><a href="https://images-assets.nasa.gov/video/KSC-20240809-MH-GEB01_0001-Artemis_II_ISVV-1_Emergency_Egress_Day_2-M8390/KSC-20240809-MH-GEB01_0001-Artemis_II_ISVV-1_Emergency_Egress_Day_2-M8390~orig.mp4">NASA 原始录像</a><a href="https://huggingface.co/datasets/Kling-Keye/vibeprevisbench">VibePrevisBench 样本 B250_207</a><a href="https://arxiv.org/abs/2611.15789">基准论文</a></div></div></section>
 <section id="results"><h2>二、运行结果</h2>
+<!-- scoring-method:start -->
+<style>#scoring-method {margin: 1rem 0 1.25rem; border: 1px solid #8795a655; border-radius: 12px; padding: 0.9rem 1rem; min-width: 0;}
+#scoring-method > summary {cursor: pointer; color: inherit; line-height: 1.5;}
+#scoring-method .scoring-lead {display: block; margin: 0.3rem 0 0; font-size: 0.93em; font-weight: normal;}
+#scoring-method .scoring-items {margin: 0.75rem 0 0;}
+#scoring-method .scoring-items > div {border-top: 1px solid #8795a655; padding: 0.6rem 0;}
+#scoring-method dt {font-weight: 650;}
+#scoring-method dt span {display: inline-block; margin-inline-start: 0.5rem; font-size: 0.88em; font-weight: 500;}
+#scoring-method dd {margin: 0.25rem 0 0; line-height: 1.65; overflow-wrap: anywhere;}
+#scoring-method .scoring-note {margin: 0.6rem 0 0; font-size: 0.92em; line-height: 1.65;}</style>
+<details id="scoring-method">
+<summary><strong>评分方法</strong><span class="scoring-lead">程序检查 60 分，画面裁判 40 分。隔离重跑或交付规格检查失败时，总分为 0。</span></summary>
+<dl class="scoring-items">
+<div><dt>场景规则 <span>程序 · 40</span></dt><dd>从 Blender 导出几何、运动和相机数据，与参考逐项比对。九维内部权重为资产 8、布局 15、空间轮廓和连通 10、像素几何 15、轨迹 14、动作与姿态 14、相机与构图 10、剪辑 9、物理合理性 5。不适用维度重新归一化。</dd></div>
+<div><dt>画面可读性 <span>模型裁判 · 40</span></dt><dd>Qwen3.8 Omni Flash（high）先只看成片，记录看见了什么；再结合题面和参考核对场地与物体辨识、动作和接触、关键时刻可见性、故事节拍。四维等权，每项判 1／0.5／0，不适用项剔除。故事节拍只比对第一次盲看记录，其他核对聚焦场景规则已经判对的要素。</dd></div>
+<div><dt>可编辑音轨 <span>程序 · 4</span></dt><dd>Blender VSE 有有效声音条且覆盖至少 95% 得满分。存在有效条但覆盖不足时按覆盖比例给分。</dd></div>
+<div><dt>音画同步 <span>程序 · 16</span></dt><dd>取成片中段，以 8 kHz 单声道与现场长音轨做 FFT 归一化互相关。峰值低于 0.35 得 0；误差不超过 0.125 秒得满分，0.50／2／8 秒分别为 10／4／1 分，区间内线性衰减，超过 8 秒为 0。</dd></div>
+</dl>
+<p class="scoring-note">重跑检查包括脚本执行和阶段状态、依赖及 pvtools.py 完整性、场景重开和视频规格。帧范围 1–1068，成片 44.5 秒（±0.15 秒），640 × 360、H.264、yuv420p。</p>
+</details>
+<!-- scoring-method:end -->
+
 <p class="section-intro">两份交付均通过干净环境重跑。初评包含场景规则检查、Qwen3.8 Omni Flash（high）两轮画面盲看、可编辑音轨和波形同步精度。</p>
 <div class="table-scroll"><table class="score-detail"><thead><tr><th scope="col">模型</th><th scope="col">场景规则 / 40</th><th scope="col">画面盲看 / 40</th><th scope="col">可编辑音轨 / 4</th><th scope="col">同步精度 / 16</th><th scope="col">总分 / 100</th></tr></thead><tbody><tr><td>DeepSeek V4.1 Flash</td><td>19.34</td><td>29.26</td><td>4.00</td><td>16.00</td><td><strong class='total'>68.60</strong></td></tr><tr><td>Sol 6.2</td><td>22.09</td><td>32.71</td><td>4.00</td><td>0.00</td><td><strong class='total'>58.79</strong></td></tr></tbody></table></div><div id="deliveries"><h3>有声成片对比</h3><div class="compare-tools"><p>将两份成片跳到同一时间</p><div class="toolbar">
 <button class="seek" type="button" data-compare-time="16" aria-pressed="false">00:16 · 担架转运</button>

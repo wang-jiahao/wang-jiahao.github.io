@@ -26,7 +26,30 @@
 <figure><figcaption><span class="media-role output-role">输出</span> <code>repaired_subtitled.mkv</code></figcaption><video class="preview-video" controls playsinline preload="none" poster="v3/preview/S011.jpg" aria-label="S011 Sol 交付成片"><source src="v3/preview/S011-output.mp4" type="video/mp4"><track src="v3/preview/S011.vtt" label="普通话 · Sol 提交" kind="subtitles" srclang="zh" default></video></figure>
 </div><div class="preview-links"><span>右侧播放器可切换 Sol 字幕。</span><a data-shot="S011" href="#shot-S011">查看这镜的字幕和诊断 →</a></div></div></div><div class="toolbar"><a href="v3/sources.json">采录来源</a><a href="v3/notice.md">来源与权利说明</a></div>
 <details><summary>验收标准与通过条件</summary><div class="inside"><p>先检查成片、非静音音轨、字幕轨、三个配套文件和画面保真。通过门槛后，切镜与字幕避让 15 分，音画诊断与修复 30 分，方言语义 50 分，文件与封装 5 分。</p><p>综合通过要求总分至少 75，且前三项至少分别达到 12、22、35 分。修复直接对比参考音轨波形，方言语义按六种方言等权计算，由 gpt-6.1-terra high 单轮判分。</p></div></details></section>
-<section id="results"><h2>二、运行结果</h2><div class="delivery-block"><h3>交付文件</h3><ul class="file-list"><li class="file-item"><div class="file-row"><span class="file-format" aria-hidden="true">MKV</span>
+<section id="results"><h2>二、运行结果</h2>
+<!-- scoring-method:start -->
+<style>#scoring-method {margin: 1rem 0 1.25rem; border: 1px solid #8795a655; border-radius: 12px; padding: 0.9rem 1rem; min-width: 0;}
+#scoring-method > summary {cursor: pointer; color: inherit; line-height: 1.5;}
+#scoring-method .scoring-lead {display: block; margin: 0.3rem 0 0; font-size: 0.93em; font-weight: normal;}
+#scoring-method .scoring-items {margin: 0.75rem 0 0;}
+#scoring-method .scoring-items > div {border-top: 1px solid #8795a655; padding: 0.6rem 0;}
+#scoring-method dt {font-weight: 650;}
+#scoring-method dt span {display: inline-block; margin-inline-start: 0.5rem; font-size: 0.88em; font-weight: 500;}
+#scoring-method dd {margin: 0.25rem 0 0; line-height: 1.65; overflow-wrap: anywhere;}
+#scoring-method .scoring-note {margin: 0.6rem 0 0; font-size: 0.92em; line-height: 1.65;}</style>
+<details id="scoring-method">
+<summary><strong>评分方法</strong><span class="scoring-lead">v3 评分由程序检查 50 分和方言语义裁判 50 分构成。诊断是否正确与成片是否修好分别计分。</span></summary>
+<dl class="scoring-items">
+<div><dt>切镜与字幕避让 <span>程序 · 15</span></dt><dd>切镜及片头板 5 分，检查切点（±0.25 秒）、片段 ID 和方言名。底部花字检出 5 分，按 F1 计算。ASS 排版 5 分，检查花字避让、字幕与对应镜头的时序（±0.12 秒）和可读性。</dd></div>
+<div><dt>音画诊断与修复 <span>程序 · 30</span></dt><dd>漂移诊断 6 分，方向要对且偏移误差 ≤0.20 秒。串轨诊断 4 分，按互换的无向片段对算 F1。成片修复 20 分，对语音窗做 16 kHz 波形互相关，峰值 &lt;0.55 得 0；残余偏移 ≤0.12 秒得满，衰减至 0.30 秒得 0。漂移镜、串轨镜、正常镜分别占 10、6、4 分。</dd></div>
+<div><dt>方言语义 <span>模型裁判 · 50</span></dt><dd>gpt-6.1-terra（high）单轮逐条判信息点 0／0.5／1。正分与误报都需要引用候选字幕原文，程序校验引文并去重。按 2×命中分 ÷（参考信息点数 + 命中分 + 误报数）算 F1，再对六种方言等权平均。</dd></div>
+<div><dt>文件与封装 <span>程序 · 5</span></dt><dd>三份结构文件 1 分，MKV 音视频和字幕流 1 分，画面 SSIM 达到 0.95 得 2 分，MKV 内嵌字幕与独立 ASS 的文本及时码一致率达 98% 得 1 分（时码 ±0.05 秒）。</dd></div>
+</dl>
+<p class="scoring-note">成片门槛检查 960 × 540、时长误差 ≤0.50 秒、可解码且音轨 RMS ≥0.005、ASS 字幕流、各镜中点画面平均 SSIM ≥0.94 和有效结构化交付。</p>
+<p class="scoring-note">通过还要求切镜与字幕避让 ≥12/15、诊断与修复 ≥22/30、语义 ≥35/50，且总分 ≥75。</p>
+</details>
+<!-- scoring-method:end -->
+<div class="delivery-block"><h3>交付文件</h3><ul class="file-list"><li class="file-item"><div class="file-row"><span class="file-format" aria-hidden="true">MKV</span>
 <div><h4>修复后成片 <code>repaired_subtitled.mkv</code></h4><p>40.1 MB · 原画面、修复音轨、可切换普通话字幕。</p></div>
 <a href="#media-preview">播放交付样片 ↑</a></div></li><li class="file-item">
 <div class="file-row"><span class="file-format" aria-hidden="true">ASS</span><div><h4>普通话字幕 <code>zh-CN.ass</code></h4><p>逐句时间、字幕正文和顶部／底部样式。</p></div>

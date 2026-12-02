@@ -87,6 +87,28 @@ details>summary{cursor:pointer;color:var(--accent);font-size:14px}
 没有固定运行时长截止。完成后说明交付位置和实际验证情况；有未知项仍应交付其余可确认结果。
 </pre><p>完整冻结输入包（不含作者参考或评分文件）：<a href="files/materials.zip.part01" download>分片1（80.0 MiB）</a> · <a href="files/materials.zip.part02" download>分片2（48.5 MiB）</a>。将全部分片、<a href="files/material-parts.json">校验清单</a>与<a href="files/join-materials.ps1">PowerShell合并脚本</a>保存到同一目录后运行脚本；ZIP SHA256：<code>7d2b1e55ebd466020ac5aee9579c75b0ffe16845a0f3fd6e4c66f4c2c24e2f97</code>。</p><p><a href="files/TASK.md">任务原文</a> · <a href="files/material-manifest.json">冻结清单</a> · <a href="files/SOURCE_CREDIT.md">素材来源与修改</a>。</p></details>
 <h2 id="results">二、运行结果</h2>
+<!-- scoring-method:start -->
+<style>#scoring-method {margin: 1rem 0 1.25rem; border: 1px solid #8795a655; border-radius: 12px; padding: 0.9rem 1rem; min-width: 0;}
+#scoring-method > summary {cursor: pointer; color: inherit; line-height: 1.5;}
+#scoring-method .scoring-lead {display: block; margin: 0.3rem 0 0; font-size: 0.93em; font-weight: normal;}
+#scoring-method .scoring-items {margin: 0.75rem 0 0;}
+#scoring-method .scoring-items > div {border-top: 1px solid #8795a655; padding: 0.6rem 0;}
+#scoring-method dt {font-weight: 650;}
+#scoring-method dt span {display: inline-block; margin-inline-start: 0.5rem; font-size: 0.88em; font-weight: 500;}
+#scoring-method dd {margin: 0.25rem 0 0; line-height: 1.65; overflow-wrap: anywhere;}
+#scoring-method .scoring-note {margin: 0.6rem 0 0; font-size: 0.92em; line-height: 1.65;}</style>
+<details id="scoring-method">
+<summary><strong>评分方法</strong><span class="scoring-lead">v4.1 的 100 分全部由程序计算。动作台账与口述规则共 85 分，可回放网页和文档共 15 分。</span></summary>
+<dl class="scoring-items">
+<div><dt>动作、物体、左右手 <span>程序 · 70</span></dt><dd>先过滤不评分区间，再按字段做最大二分图匹配。时间接受条件为区间 IoU ≥0.25，或同时满足起点相差 ≤1.2 秒、终点相差 ≤2.0 秒。分别对 7 类动作、9 类物体、左右手算宏平均 F1，权重为 35／20／15。</dd></div>
+<div><dt>时间定位 <span>程序 · 5</span></dt><dd>忽略类别和左右手，按相同的时间接受条件匹配区间并算 F1。</dd></div>
+<div><dt>口述交接规则 <span>程序 · 10</span></dt><dd>核对两阶段起止时间（±0.2 秒）、手部范围、允许动作集合、是否记持续持握、时间基准、双手是否分轨等 11 个字段。</dd></div>
+<div><dt>可回放网页与文档 <span>程序 · 15</span></dt><dd>浏览器检查报告的台账数据、筛选与回放等功能（10 分）；脚本检查 README 的方法、局限、来源和使用说明（5 分）。</dd></div>
+</dl>
+
+</details>
+<!-- scoring-method:end -->
+
 <div class="table-wrap"><table><thead><tr><th>模型</th><th>实际强度</th><th>接口</th><th>真实耗时</th><th>脚本总分 /100</th><th>状态</th></tr></thead><tbody><tr><td>gpt-6.1-sol</td><td>xhigh</td><td>nju</td><td>46分22.2秒</td><td><b>66.95</b></td><td>exit0 · 完成</td></tr><tr><td>kimi-k3.1-pro</td><td>max</td><td>dashscope</td><td>124分53.4秒</td><td><b>61.44</b></td><td>exit0 · 完成</td></tr><tr><td>deepseek-v4.1-flash-1017</td><td>max</td><td>dashscope</td><td>78分14.3秒</td><td><b>56.06</b></td><td>exit0 · 完成</td></tr></tbody></table></div><p>三模型使用相同冻结v4.1材料，各独立求解一次、串行运行、允许联网，无固定时长截止。Sol沿用xhigh，DeepSeek与Kimi使用max；不将耗时写成严格等强度速度对照。模型API直连，素材／依赖下载保留正常代理。</p><details class="card"><summary>分项成绩与固定评分口径</summary><div class="table-wrap"><table><tr><th>模型</th><th>动作/35</th><th>对象/20</th><th>手别/15</th><th>定位/5</th><th>音频口径/10</th><th>网页/10</th><th>说明/5</th></tr><tr><td>gpt-6.1-sol</td><td>17.948</td><td>12.232</td><td>9.492</td><td>3.278</td><td>10.000</td><td>9</td><td>5</td></tr><tr><td>kimi-k3.1-pro</td><td>18.229</td><td>8.027</td><td>9.518</td><td>3.662</td><td>10.000</td><td>7</td><td>5</td></tr><tr><td>deepseek-v4.1-flash-1017</td><td>10.601</td><td>11.003</td><td>7.037</td><td>3.417</td><td>10.000</td><td>9</td><td>5</td></tr></table></div><p>前85分采用原冻结字段评分脚本：动作、对象、手别独立按类别宏平均F1计算，定位另计时间匹配，音频按字段比较。网页与说明15分由同一套提前冻结的浏览器和文本脚本检查；不进行作者逐项语义复核、clock归一化或事后加分。总分为确切脚本结果，不展示区间。</p><p class="note">本轮15分交付检查已自动化，与旧v4人工交付分的实现不同。三模型在新版本内统一比较；旧v4的60.32中断产物结果保留历史，不混入本表。</p><p><a href="files/evaluator-reference.zip">完整评分脚本、参考和复算说明（非模型输入）</a> · <a href="files/evaluation-freeze.json">评分冻结记录</a> · <a href="files/results.json">完整结果JSON</a>。</p></details><details class="card"><summary>三模型都恢复了哪些口头要求？</summary><p class="note">这是运行后的结果解读，以下文字表格不在模型测试输入包内。可点击时间回听原交接。</p>
 <table><tr><th>录音中的最后要求</th><th>三模型提交</th><th>原交接</th></tr>
 <tr><td>前段0–83秒，双手记录六类动作；不记放下、扶持</td><td>全部一致</td><td><button data-audio="57.1">回听57.1秒</button></td></tr>

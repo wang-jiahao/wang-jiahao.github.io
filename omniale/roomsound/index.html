@@ -99,6 +99,28 @@ figcaption{color:var(--muted);font-size:12.5px;margin-top:5px}
 <p class="note">使用已知四通道探针信号，测量不同朝向的解码幅度。解码公式：<code>L=0.5*(W−X·sin a+Y·cos a)</code>，<code>R=0.5*(W+X·sin a−Y·cos a)</code>。筛选只影响标记与时间线。</p>
 </details>
 <h2 id="codex-results">二、运行结果</h2>
+<!-- scoring-method:start -->
+<style>#scoring-method {margin: 1rem 0 1.25rem; border: 1px solid #8795a655; border-radius: 12px; padding: 0.9rem 1rem; min-width: 0;}
+#scoring-method > summary {cursor: pointer; color: inherit; line-height: 1.5;}
+#scoring-method .scoring-lead {display: block; margin: 0.3rem 0 0; font-size: 0.93em; font-weight: normal;}
+#scoring-method .scoring-items {margin: 0.75rem 0 0;}
+#scoring-method .scoring-items > div {border-top: 1px solid #8795a655; padding: 0.6rem 0;}
+#scoring-method dt {font-weight: 650;}
+#scoring-method dt span {display: inline-block; margin-inline-start: 0.5rem; font-size: 0.88em; font-weight: 500;}
+#scoring-method dd {margin: 0.25rem 0 0; line-height: 1.65; overflow-wrap: anywhere;}
+#scoring-method .scoring-note {margin: 0.6rem 0 0; font-size: 0.92em; line-height: 1.65;}</style>
+<details id="scoring-method">
+<summary><strong>评分方法</strong><span class="scoring-lead">程序检查 98 分，证据说明的模型裁判 2 分。感知结果与浏览器里的实际播放器分别验证。</span></summary>
+<dl class="scoring-items">
+<div><dt>空间音画感知 <span>程序 · 50</span></dt><dd>12 类声音在 100 ms 网格上的时间宏平均 F1 占 20；同帧同类且球面角距 ≤25° 的最大匹配联合 F1 占 20；长事件按时间重叠算覆盖召回和预测时长加权精确率，合成 F1 占 10。</dd></div>
+<div><dt>播放与空间音频 <span>程序 · 22</span></dt><dd>真实浏览器检测媒体加载、全景拖动、轨迹投影、事件导航、筛选、跳转、循环、窄屏、音量和播放同步。注入五频点 FOA 探针，在六个转头角度截获 PCM，实测解码后的增益和相位。</dd></div>
+<div><dt>审阅工作台 <span>程序 · 26</span></dt><dd>按人物与类别联筛 2、跟随声源 3、审阅导航 3、字段编辑 5、关键帧拖拽 4、撤销重做 5、派生数据刷新 2、导入导出与合法性校验 2 逐项实测。</dd></div>
+<div><dt>证据说明 <span>模型裁判 · 2</span></dt><dd>阅读提交的证据说明，核对其可追溯性和说明质量。</dd></div>
+</dl>
+<p class="scoring-note">感知评测以可解析且通过结构校验的事件、时间区间与空间坐标为前提。浏览器探针直接操作交付网页并监测媒体行为。</p>
+</details>
+<!-- scoring-method:end -->
+
 <div class="table-scroll"><table class="codex-table"><tr><th>模型</th><th>推理强度</th><th>总分</th><th>内容 /50</th><th>实现 /48</th><th>审查 /2</th></tr><tr><td>gpt-6.1-sol</td><td>xhigh</td><td class="num"><b>74.12</b></td><td class="num">24.62</td><td class="num">48.00</td><td class="num">1.5</td></tr>
 <tr><td>gpt-6-astra</td><td>xhigh</td><td class="num"><b>72.81</b></td><td class="num">23.55</td><td class="num">47.76</td><td class="num">1.5</td></tr>
 <tr><td>gpt-6.1-terra</td><td>xhigh</td><td class="num"><b>57.52</b></td><td class="num">8.02</td><td class="num">48.00</td><td class="num">1.5</td></tr></table></div>

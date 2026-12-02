@@ -171,6 +171,29 @@ details>summary{cursor:pointer;color:var(--accent);font-size:14px}
 </pre></details>
 
 <h2>二、运行结果</h2>
+<!-- scoring-method:start -->
+<style>#scoring-method {margin: 1rem 0 1.25rem; border: 1px solid #8795a655; border-radius: 12px; padding: 0.9rem 1rem; min-width: 0;}
+#scoring-method > summary {cursor: pointer; color: inherit; line-height: 1.5;}
+#scoring-method .scoring-lead {display: block; margin: 0.3rem 0 0; font-size: 0.93em; font-weight: normal;}
+#scoring-method .scoring-items {margin: 0.75rem 0 0;}
+#scoring-method .scoring-items > div {border-top: 1px solid #8795a655; padding: 0.6rem 0;}
+#scoring-method dt {font-weight: 650;}
+#scoring-method dt span {display: inline-block; margin-inline-start: 0.5rem; font-size: 0.88em; font-weight: 500;}
+#scoring-method dd {margin: 0.25rem 0 0; line-height: 1.65; overflow-wrap: anywhere;}
+#scoring-method .scoring-note {margin: 0.6rem 0 0; font-size: 0.92em; line-height: 1.65;}</style>
+<details id="scoring-method">
+<summary><strong>评分方法</strong><span class="scoring-lead">当前展示采用程序验证器 0.6.1，所有五项均自动评分。</span></summary>
+<dl class="scoring-items">
+<div><dt>问题识别 <span>程序 · 65</span></dt><dd>逐条匹配后按 F1 给分。单音错误检查类型、小节、拍位（±0.5 拍）、手别、适用的 MIDI 音高和时间（±1.5 秒）。段落性问题核对覆盖区间和方向，犹豫核对两音间区间，重弹核对小节和时间（±2 秒）。</dd></div>
+<div><dt>系统性问题 <span>程序 · 15</span></dt><dd>核对同一错因的核心条目是否归为一组，并检查有无混入其他错因的核心条目。</dd></div>
+<div><dt>历史回课追踪 <span>程序 · 10</span></dt><dd>检查 6 项历史问题的追踪状态。</dd></div>
+<div><dt>录音证据 <span>程序 · 5</span></dt><dd>用 8 kHz 波形互相关把提交的 WAV 片段定位回原录音，再检查片段是否覆盖对应错误的时刻。</dd></div>
+<div><dt>练习计划 <span>程序 · 5</span></dt><dd>检查计划结构及其是否覆盖高优先级问题的小节。</dd></div>
+</dl>
+<p class="scoring-note">当前网页的通过线为总分至少 75、问题识别精确率与召回率均至少 75%。录音证据按 5 分项计算。</p>
+</details>
+<!-- scoring-method:end -->
+
 <table><tr><th>模型</th><th>harness</th><th>思考深度</th><th>总分</th><th>通过</th><th>命中/真值</th><th>精确率</th><th>召回率</th><th>上周跟进</th><th>P1</th><th>P2</th></tr><tr><td>gpt-6.1-sol</td><td>Codex</td><td>xhigh</td><td><b>0.646</b></td><td>❌</td><td>11/20</td><td>0.79</td><td>0.55</td><td>1.00</td><td>✓</td><td>✗</td></tr><tr><td>claude-opus-5</td><td>Claude Code</td><td>xhigh</td><td><b>0.642</b></td><td>❌</td><td>13/20</td><td>0.68</td><td>0.65</td><td>0.83</td><td>✓</td><td>✗</td></tr><tr><td>gpt-6-sol</td><td>Codex</td><td>xhigh</td><td><b>0.505</b></td><td>❌</td><td>7/20</td><td>0.78</td><td>0.35</td><td>0.67</td><td>✓</td><td>✗</td></tr><tr><td>qwen3.8-max</td><td>Claude Code</td><td>xhigh</td><td><b>0.438</b></td><td>❌</td><td>6/20</td><td>0.43</td><td>0.30</td><td>0.83</td><td>✓</td><td>✗</td></tr><tr><td>glm-5.3</td><td>Codex</td><td>xhigh</td><td><b>0.416</b></td><td>❌</td><td>4/20</td><td>0.80</td><td>0.20</td><td>0.83</td><td>✓</td><td>✗</td></tr><tr><td>kimi-k3</td><td>Claude Code</td><td>xhigh</td><td><b>0.268</b></td><td>❌</td><td>5/20</td><td>0.22</td><td>0.25</td><td>0.67</td><td>✗</td><td>✗</td></tr><tr><td>deepseek-v4-pro</td><td>Claude Code</td><td>xhigh</td><td><b>0.244</b></td><td>❌</td><td>3/20</td><td>0.43</td><td>0.15</td><td>0.50</td><td>✗</td><td>✗</td></tr></table>
 <p class="note">P1 = 系统性归因"忽略调号中的升 G"，P2 = "第二遍照搬第一遍，没看出谱面差异"。
 7 个模型全部未通过，最高 0.646。</p>

@@ -24,7 +24,29 @@ sitemap: false
 <p>交付可独立运行的 Blender Python 脚本、可重开的 Blender 5.2.2 工程、45 秒有声成片和同步说明。评测会在干净目录重跑脚本，再检查场景规则（40 分）、画面盲看（40 分）和可编辑音轨及同步精度（20 分）。</p>
 <div class="task-details"><details><summary>查看交付文件与验收条件</summary><div class="inside"><ul><li><code>solution.py</code> 从空场景生成几何体、标注、镜头及剪辑轨。</li><li><code>scene.blend</code> 可重开编辑，现场声保留在 Blender 的剪辑轨上。</li><li><code>video.mp4</code> 为 640×360、24 fps 的有声成片，共 1080 帧。</li><li><code>sync_report.json</code> 记录录音起点、对齐方法和声画锚点。</li></ul></div></details></div>
 <div class="source-note"><p>以 VibePrevisBench 的马术样本为基础，增加长录音检索、同期声对齐和可编辑音轨交付。上游代码采用 Apache-2.0，标注采用 CC BY-NC-SA 4.0，赛事画面与录音见原发布页。</p><div class="toolbar"><a href="https://huggingface.co/datasets/Kling-Keye/vibeprevisbench">VibePrevisBench · B250_191</a><a href="https://arxiv.org/abs/2611.15789">论文</a><a href="https://www.bilibili.com/video/av114281244789133">赛事录像原页</a></div></div></section>
-<section id="results"><h2>二、运行结果</h2><p class="section-intro">两模型各独立跑一次，使用同一版材料和规则，画面由 Qwen3.8 Omni Flash（high）进行两轮盲看评审。</p><div class="table-scroll"><table class="score-detail"><thead><tr><th scope="col">模型</th><th scope="col">场景规则 / 40</th><th scope="col">画面盲看 / 40</th><th scope="col">可编辑音轨 / 4</th><th scope="col">同步精度 / 16</th><th scope="col">总分 / 100</th></tr></thead><tbody><tr><td>Sol 6.2</td><td>19.64</td><td>27.25</td><td>4.00</td><td>15.20</td><td><strong class='total'>66.09</strong></td></tr><tr><td>DeepSeek V4.1 Flash</td><td>15.90</td><td>25.00</td><td>4.00</td><td>0.00</td><td><strong class='total'>44.90</strong></td></tr></tbody></table></div>
+<section id="results"><h2>二、运行结果</h2>
+<!-- scoring-method:start -->
+<style>#scoring-method {margin: 1rem 0 1.25rem; border: 1px solid #8795a655; border-radius: 12px; padding: 0.9rem 1rem; min-width: 0;}
+#scoring-method > summary {cursor: pointer; color: inherit; line-height: 1.5;}
+#scoring-method .scoring-lead {display: block; margin: 0.3rem 0 0; font-size: 0.93em; font-weight: normal;}
+#scoring-method .scoring-items {margin: 0.75rem 0 0;}
+#scoring-method .scoring-items > div {border-top: 1px solid #8795a655; padding: 0.6rem 0;}
+#scoring-method dt {font-weight: 650;}
+#scoring-method dt span {display: inline-block; margin-inline-start: 0.5rem; font-size: 0.88em; font-weight: 500;}
+#scoring-method dd {margin: 0.25rem 0 0; line-height: 1.65; overflow-wrap: anywhere;}
+#scoring-method .scoring-note {margin: 0.6rem 0 0; font-size: 0.92em; line-height: 1.65;}</style>
+<details id="scoring-method">
+<summary><strong>评分方法</strong><span class="scoring-lead">程序检查 60 分，画面裁判 40 分。隔离重跑或交付规格检查失败时，总分为 0。</span></summary>
+<dl class="scoring-items">
+<div><dt>场景规则 <span>程序 · 40</span></dt><dd>从 Blender 导出几何、运动和相机数据，与参考逐项比对。九维内部权重为资产 8、布局 15、空间轮廓和连通 10、像素几何 15、轨迹 14、动作与姿态 14、相机与构图 10、剪辑 9、物理合理性 5。不适用维度重新归一化。</dd></div>
+<div><dt>画面可读性 <span>模型裁判 · 40</span></dt><dd>Qwen3.8 Omni Flash（high）先只看成片，记录看见了什么；再结合题面和参考核对场地与物体辨识、动作和接触、关键时刻可见性、故事节拍。四维等权，每项判 1／0.5／0，不适用项剔除。故事节拍只比对第一次盲看记录，其他核对聚焦场景规则已经判对的要素。</dd></div>
+<div><dt>可编辑音轨 <span>程序 · 4</span></dt><dd>Blender VSE 有有效声音条且覆盖至少 95% 得满分。存在有效条但覆盖不足时按覆盖比例给分。</dd></div>
+<div><dt>音画同步 <span>程序 · 16</span></dt><dd>取成片中段，以 8 kHz 单声道与现场长音轨做 FFT 归一化互相关。峰值低于 0.35 得 0；误差不超过 0.125 秒得满分，0.50／2／8 秒分别为 10／4／1 分，区间内线性衰减，超过 8 秒为 0。</dd></div>
+</dl>
+<p class="scoring-note">重跑检查包括脚本执行和阶段状态、依赖及 pvtools.py 完整性、场景重开和视频规格。帧范围 1–1080，成片 45 秒（±0.15 秒），640 × 360、H.264、yuv420p。</p>
+</details>
+<!-- scoring-method:end -->
+<p class="section-intro">两模型各独立跑一次，使用同一版材料和规则，画面由 Qwen3.8 Omni Flash（high）进行两轮盲看评审。</p><div class="table-scroll"><table class="score-detail"><thead><tr><th scope="col">模型</th><th scope="col">场景规则 / 40</th><th scope="col">画面盲看 / 40</th><th scope="col">可编辑音轨 / 4</th><th scope="col">同步精度 / 16</th><th scope="col">总分 / 100</th></tr></thead><tbody><tr><td>Sol 6.2</td><td>19.64</td><td>27.25</td><td>4.00</td><td>15.20</td><td><strong class='total'>66.09</strong></td></tr><tr><td>DeepSeek V4.1 Flash</td><td>15.90</td><td>25.00</td><td>4.00</td><td>0.00</td><td><strong class='total'>44.90</strong></td></tr></tbody></table></div>
 <div id="deliveries"><h3>实际交付</h3><p class="media-note">两份成片均来自隔离重跑，保留各自对齐的现场声。每次播放一份，便于比较同一处声画。</p>
 <div class="compare-tools"><p>将两份成片跳到同一时间</p><div class="toolbar">
 <button class="seek" type="button" data-compare-time="29.5" aria-pressed="false">29.5 秒 · 最后一道障碍</button>
