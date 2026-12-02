@@ -22,3 +22,31 @@ for (const link of document.querySelectorAll('[data-shot]')) {
 window.addEventListener('hashchange', syncFromHash);
 showShot(selector.value);
 syncFromHash();
+
+const previewButtons = [...document.querySelectorAll('[data-preview]')];
+const previewPanels = [...document.querySelectorAll('.preview-panel')];
+
+function selectPreview(id) {
+  for (const button of previewButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.preview === id));
+  }
+  for (const panel of previewPanels) {
+    panel.hidden = panel.id !== `preview-${id}`;
+    if (panel.hidden) {
+      for (const video of panel.querySelectorAll('video')) video.pause();
+    }
+  }
+}
+
+for (const button of previewButtons) {
+  button.addEventListener('click', () => selectPreview(button.dataset.preview));
+}
+for (const panel of previewPanels) {
+  const videos = [...panel.querySelectorAll('video')];
+  for (const video of videos) {
+    video.addEventListener('play', () => {
+      for (const other of videos) if (other !== video) other.pause();
+    });
+  }
+}
+if (previewButtons.length) selectPreview(previewButtons[0].dataset.preview);

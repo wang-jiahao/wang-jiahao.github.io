@@ -1,15 +1,68 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>多方言视频的音画修复与普通话字幕 | OmniALE</title>
-<link rel="stylesheet" href="../variant-detail.css"><link rel="stylesheet" href="../dialect-av.css?v=1"></head>
+<link rel="stylesheet" href="../variant-detail.css"><link rel="stylesheet" href="../dialect-av.css?v=2"></head>
 <body><main><div class="crumb"><a href="../">← OmniALE 汇总</a><a href="../dialect-subtitles-variant-c/">查看变体 C</a></div>
 <header><p class="eyebrow">译制、无障碍与发布适配 / 方言音画修复与字幕本地化</p><h1>多方言视频的音画修复与普通话字幕</h1><p class="lead">从 24 镜方言粗剪中识别切点和花字，修复口型与声音的错位或串轨，交付带普通话字幕的成片。</p></header>
 <div class="hero"><figure><img src="../covers/dialect-subtitles.jpg?v=av1" alt="保留口型并遮挡上半张脸的粗剪画面" width="520" height="292"><figcaption class="caption">粗剪画面含镜头编号和方言标签，部分镜头下方已有花字。</figcaption></figure>
 <div class="hero-aside"><p class="eyebrow">2026-12-02 · 24 镜 · 6 种方言</p><div class="score-tile"><span>gpt-6.2-sol · xhigh</span><strong>67.32 / 100</strong></div><p class="note verdict">文件门槛通过 · 综合未通过</p></div></div>
 <nav class="navline" aria-label="页面目录"><a href="#task">任务定义</a><a href="#results">运行结果</a><a href="#trace">运行轨迹</a><a href="#analysis">失败分析</a></nav>
-<section id="task"><h2>一、任务定义</h2><p>输入是一段 173.52 秒的有声粗剪（960 × 540，25 fps）。左上角片头牌标出编号及方言。上半张脸已脱敏，保留口型。模型自行找切点、读片头牌，辨别声音提前、滞后和跨镜串轨，再修复音轨。</p>
-<p>交付可切换普通话字幕的 MKV、ASS 字幕、字幕片段映射和逐镜质检报告。有底部花字的镜头将字幕放到顶部，其余放在底部，字幕不得跨切点。</p><div class="toolbar"><a href="v3/task.md">题面</a><a href="v3/sources.json">采录来源</a><a href="v3/notice.md">来源与权利说明</a></div>
+<section id="task"><h2>一、任务定义</h2>
+<div class="input-file"><span class="file-format" aria-hidden="true">MP4</span><div><h3>输入文件 <code>rough_cut.mp4</code></h3>
+<p class="muted">173.52 秒 · 24 镜 · 960 × 540 · 25 fps · 27.7 MB</p></div><a href="v3/task.md">打开任务说明 →</a></div>
+<p>模型从一段有声粗剪中找切点、读方言片头牌，修复音画偏移或跨镜串轨，再制作普通话字幕。上半张脸已脱敏，保留口型。底部有花字的镜头把字幕置顶，其余置底。</p>
+<div class="media-workbench" id="media-preview">
+<div class="workbench-heading"><div><h3>输入与成片对照</h3><p class="muted">左右播放同一镜头。样片截自实际输入与交付，网页播放使用 MP4。</p></div>
+<div class="switcher" aria-label="选择对照片段"><button type="button" data-preview="S001" aria-controls="preview-S001" aria-pressed="true">S001 · 口型偏移</button><button type="button" data-preview="S011" aria-controls="preview-S011" aria-pressed="false">S011 · 跨镜串轨</button></div></div><div id="preview-S001" class="preview-panel">
+<div class="preview-meta"><strong>S001 · 吴语/温州永嘉</strong><span>0.00–6.76 秒</span></div>
+<p>输入里的声音比口型晚 0.85 秒。交付中校正了偏移，字幕放在顶部。</p>
+<div class="media-pair">
+<figure><figcaption><span class="media-role">输入</span> <code>rough_cut.mp4</code></figcaption><video class="preview-video" controls playsinline preload="metadata" poster="v3/preview/S001.jpg" aria-label="S001 输入粗剪"><source src="v3/preview/S001-input.mp4" type="video/mp4"></video></figure>
+<figure><figcaption><span class="media-role output-role">输出</span> <code>repaired_subtitled.mkv</code></figcaption><video class="preview-video" controls playsinline preload="metadata" poster="v3/preview/S001.jpg" aria-label="S001 Sol 交付成片"><source src="v3/preview/S001-output.mp4" type="video/mp4"><track src="v3/preview/S001.vtt" label="普通话 · Sol 提交" kind="subtitles" srclang="zh" default></video></figure>
+</div><div class="preview-links"><span>右侧播放器可切换 Sol 字幕。</span><a data-shot="S001" href="#shot-S001">查看这镜的字幕和诊断 →</a></div></div><div id="preview-S011" class="preview-panel">
+<div class="preview-meta"><strong>S011 · 湘语/冷水江</strong><span>87.48–92.60 秒</span></div>
+<p>输入音轨来自 S004，交付换回了本镜原声，字幕放在底部。</p>
+<div class="media-pair">
+<figure><figcaption><span class="media-role">输入</span> <code>rough_cut.mp4</code></figcaption><video class="preview-video" controls playsinline preload="none" poster="v3/preview/S011.jpg" aria-label="S011 输入粗剪"><source src="v3/preview/S011-input.mp4" type="video/mp4"></video></figure>
+<figure><figcaption><span class="media-role output-role">输出</span> <code>repaired_subtitled.mkv</code></figcaption><video class="preview-video" controls playsinline preload="none" poster="v3/preview/S011.jpg" aria-label="S011 Sol 交付成片"><source src="v3/preview/S011-output.mp4" type="video/mp4"><track src="v3/preview/S011.vtt" label="普通话 · Sol 提交" kind="subtitles" srclang="zh" default></video></figure>
+</div><div class="preview-links"><span>右侧播放器可切换 Sol 字幕。</span><a data-shot="S011" href="#shot-S011">查看这镜的字幕和诊断 →</a></div></div></div><div class="toolbar"><a href="v3/sources.json">采录来源</a><a href="v3/notice.md">来源与权利说明</a></div>
 <details><summary>验收标准与通过条件</summary><div class="inside"><p>先检查成片、非静音音轨、字幕轨、三个配套文件和画面保真。通过门槛后，切镜与字幕避让 15 分，音画诊断与修复 30 分，方言语义 50 分，文件与封装 5 分。</p><p>综合通过要求总分至少 75，且前三项至少分别达到 12、22、35 分。修复直接对比参考音轨波形，方言语义按六种方言等权计算，由 gpt-6.1-terra high 单轮判分。</p></div></details></section>
-<section id="results"><h2>二、运行结果</h2><div class="table-scroll"><table><thead><tr><th>评分项</th><th>gpt-6.2-sol</th></tr></thead><tbody><tr><th>切镜与字幕避让</th><td>15.00 / 15</td></tr><tr><th>音画诊断与修复</th><td>30.00 / 30</td></tr><tr><th>方言语义</th><td>17.32 / 50</td></tr><tr><th>文件与封装</th><td>5.00 / 5</td></tr><tr><th>总分</th><td class="total">67.32 / 100</td></tr></tbody></table></div>
+<section id="results"><h2>二、运行结果</h2><div class="delivery-block"><h3>交付文件</h3><ul class="file-list"><li class="file-item"><div class="file-row"><span class="file-format" aria-hidden="true">MKV</span>
+<div><h4>修复后成片 <code>repaired_subtitled.mkv</code></h4><p>40.1 MB · 原画面、修复音轨、可切换普通话字幕。</p></div>
+<a href="#media-preview">播放交付样片 ↑</a></div></li><li class="file-item">
+<div class="file-row"><span class="file-format" aria-hidden="true">ASS</span><div><h4>普通话字幕 <code>zh-CN.ass</code></h4><p>逐句时间、字幕正文和顶部／底部样式。</p></div>
+<a href="v3/zh-CN.ass" download aria-label="下载 zh-CN.ass">下载 · 4.0 KB</a></div>
+<details class="file-preview"><summary>预览文件片段</summary><pre>Dialogue: 0,0:00:01.90,0:00:04.97,Top,,0,0,0,,{\an8}有点……了，肚子里也……了。
+Dialogue: 0,0:00:08.00,0:00:09.37,Bottom,,0,0,0,,{\an2}你平时抽烟吗？
+Dialogue: 0,0:00:09.40,0:00:10.81,Bottom,,0,0,0,,{\an2}不，我不抽。</pre></details></li><li class="file-item">
+<div class="file-row"><span class="file-format" aria-hidden="true">{}</span><div><h4>字幕与镜头映射 <code>segments.json</code></h4><p>每镜对应哪些字幕，以及模型标注的听辨疑点。</p></div>
+<a href="v3/segments.json" download aria-label="下载 segments.json">下载 · 4.0 KB</a></div>
+<details class="file-preview"><summary>预览文件片段</summary><pre>{
+  &quot;segments&quot;: [
+    {
+      &quot;segment_id&quot;: &quot;S001&quot;,
+      &quot;cue_ids&quot;: [
+        1
+      ],
+      &quot;uncertainty&quot;: &quot;永嘉话两小句的主语和关键词未能确认。&quot;
+    }
+  ]
+}</pre></details></li><li class="file-item">
+<div class="file-row"><span class="file-format" aria-hidden="true">{}</span><div><h4>逐镜质检报告 <code>qc_report.json</code></h4><p>切点、方言、花字位置、错位秒数及串轨对象。</p></div>
+<a href="v3/qc_report.json" download aria-label="下载 qc_report.json">下载 · 6.3 KB</a></div>
+<details class="file-preview"><summary>预览文件片段</summary><pre>{
+  &quot;shots&quot;: [
+    {
+      &quot;segment_id&quot;: &quot;S001&quot;,
+      &quot;dialect&quot;: &quot;吴语/温州永嘉&quot;,
+      &quot;start&quot;: 0.0,
+      &quot;end&quot;: 6.76,
+      &quot;has_lower_third&quot;: true,
+      &quot;fault_type&quot;: &quot;lip_sync_drift&quot;,
+      &quot;audio_offset_sec&quot;: 0.85,
+      &quot;swapped_with_segment_id&quot;: null
+    }
+  ]
+}</pre></details></li></ul></div><h3 class="scores-heading">评分</h3><div class="table-scroll"><table><thead><tr><th>评分项</th><th>gpt-6.2-sol</th></tr></thead><tbody><tr><th>切镜与字幕避让</th><td>15.00 / 15</td></tr><tr><th>音画诊断与修复</th><td>30.00 / 30</td></tr><tr><th>方言语义</th><td>17.32 / 50</td></tr><tr><th>文件与封装</th><td>5.00 / 5</td></tr><tr><th>总分</th><td class="total">67.32 / 100</td></tr></tbody></table></div>
 <p>漂移检出 6/6，串轨检出 2/2 对，波形修复 20.00/20。成片的画面相似度 SSIM 为 1.000。</p>
 <details><summary>各方言语义得分</summary><div class="inside"><table><thead><tr><th>方言</th><th>语义 F1</th></tr></thead><tbody><tr><th>粤语/广西龙州</th><td>91.67%</td></tr><tr><th>湘语/冷水江</th><td>63.10%</td></tr><tr><th>闽南语/汕头潮阳</th><td>25.00%</td></tr><tr><th>客家话/龙岩新罗</th><td>15.56%</td></tr><tr><th>赣语/江西万安</th><td>12.50%</td></tr><tr><th>吴语/温州永嘉</th><td>0.00%</td></tr></tbody></table></div></details>
 <div class="panel" id="comparison"><h3>逐镜对照</h3><p class="muted">可以切换镜头，查看提交字幕、参考译文、诊断和修复评分。原片链接指向采录平台。</p>
@@ -326,11 +379,11 @@
 <p class="muted">修复后与参考音轨的相关峰值 0.9999 · 波形修复得分 100%</p>
 <details><summary>语义判票</summary><ul><li><strong>说话者曾把这本书给对方</strong> <span class="muted">0/1 · 没有提到给对方书。</span></li><li><strong>这本书是说话者的舅舅（方言原文称舅公）写的；接受两种来源称谓</strong> <span class="muted">0/1 · 没有提到书由舅舅或舅公写成。</span></li><li><strong>这位舅舅教中学</strong> <span class="muted">0/1 · 没有提到舅舅教中学。</span></li></ul></details>
 <div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/18E38mb01yf0045.mp4">听采录平台原片</a></div></article></div></div>
-<details><summary>成片字幕摆位巡检 · 24 镜</summary><div class="inside"><a href="v3/subtitle-grid.jpg"><img loading="lazy" src="v3/subtitle-grid.jpg" alt="成片中的24镜字幕，花字镜头字幕在顶部"></a></div></details><div class="toolbar"><a href="v3/zh-CN.ass">普通话 ASS</a><a href="v3/qc_report.json">镜头诊断 QC</a><a href="v3/segments.json">字幕映射</a><a href="v3/results.json">完整评分</a></div></section>
+<details><summary>成片字幕摆位巡检 · 24 镜</summary><div class="inside"><a href="v3/subtitle-grid.jpg"><img loading="lazy" src="v3/subtitle-grid.jpg" alt="成片中的24镜字幕，花字镜头字幕在顶部"></a></div></details><div class="toolbar"><a href="v3/results.json">查看完整评分</a></div></section>
 <section id="trace"><h2>三、运行轨迹</h2><p class="runtime"><span>Windows Codex CLI 0.163.0</span><span>NJU Link · 联网</span><span>70 次请求均为 xhigh</span><span>28 分 6 秒 · 正常退出</span></p>
 <p>Sol 从画面读出切镜、编号和花字，用 SyncNet 对比口型与音轨，结合本地识别结果写字幕，再封装并检查成片。</p>
 <details><summary>关键步骤</summary><div class="inside"><ol class="event-list"><li id="event-19"><strong>画面取证</strong><span>查镜头画面、编号和底部花字。</span><a href="#event-19">记录 19</a></li><li id="event-96"><strong>口型与音轨</strong><span>用 SyncNet 比较音画，检查偏移及可能的串轨。</span><a href="#event-96">记录 96</a></li><li id="event-119"><strong>本地识别</strong><span>补做本地转写并复核方言字幕。</span><a href="#event-119">记录 119</a></li><li id="event-212"><strong>修复与封装</strong><span>生成修复音轨、ASS 和 MKV。</span><a href="#event-212">记录 212</a></li><li id="event-262"><strong>交付检查</strong><span>验证输出及其音画同步。</span><a href="#event-262">记录 262</a></li></ol></div></details><div class="toolbar"><a href="v3/run.json">运行记录</a><a href="v3/trace.json">步骤记录</a></div></section>
 <section id="analysis"><h2>四、失败分析</h2><p>方言语义是主要失分项，得 17.32/50，低于通过线 35 分。</p><div class="evidence-grid"><article class="evidence"><h3>同步修复完整，字幕仍有误听</h3><p>Sol 识别并修好了六处漂移与两对串轨。S001 的音轨校正通过，但字幕漏掉「小张昨天钓到一条大鱼，说话者没钓到鱼」。</p><a data-shot="S001" href="#shot-S001">查看 S001</a></article>
 <article class="evidence"><h3>识别质量随方言变化</h3><p>龙州粤语语义 F1 为 91.67%，冷水江湘语为 63.10%，永嘉吴语为 0%。多次本地语音识别仍未恢复部分句子的关键人物和动作。</p></article></div></section>
 <footer class="foot muted">录音录像及语言标注来源为中国语言资源保护工程采录展示平台。音视频权利归中国语言资源保护研究中心。</footer></main>
-<script src="../dialect-av.js?v=1"></script></body></html>
+<script src="../dialect-av.js?v=2"></script></body></html>
