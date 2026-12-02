@@ -20,12 +20,12 @@ sitemap: false
 #scoring-method dd {margin: 0.25rem 0 0; line-height: 1.65; overflow-wrap: anywhere;}
 #scoring-method .scoring-note {margin: 0.6rem 0 0; font-size: 0.92em; line-height: 1.65;}</style>
 <details id="scoring-method">
-<summary><strong>评分方法</strong><span class="scoring-lead">总分按四项 EFS 指标加权（464 审计 v1.0）。Playwright 截图和 HTML/CSS 结构对比提供证据，模型裁判结合录屏要求和实际改动判分。</span></summary>
+<summary><strong>评分方法</strong><span class="scoring-lead">总分按四项 EFS 指标加权（464 审计 v1.0）。Playwright 截图和 HTML/CSS 结构对比提供证据，gpt-6-sol（high）结合录屏要求和实际改动判分。</span></summary>
 <dl class="scoring-items">
 <div><dt>目标定位 <span>10 分</span></dt><dd>逐条检查是否找对口述和光标指向的页面元素，包括同名元素和界面不同状态下的目标。</dd></div>
 <div><dt>修改落实 <span>50 分</span></dt><dd>核对最终页面是否实现要求。程序检查 DOM、CSS 和图片 src 等可观察变化，裁判再核对视觉效果、内容语义和交互结果。</dd></div>
 <div><dt>修订 <span>20 分</span></dt><dd>评估口述中的撤销、覆盖及改回操作。先解析修订关系，再按提交的最终态核对，已被覆盖的步骤不会重复计分。</dd></div>
-<div><dt>无附带损坏 <span>20 分</span></dt><dd>先做结构化 diff，去除预期改动并合并同源变化，再由盲评裁判判定额外改动及严重程度。移动端 @media 规则单独比较。</dd></div>
+<div><dt>无附带损坏 <span>20 分</span></dt><dd>先做结构化 diff，去除预期改动并合并同源变化，再由盲评裁判判定额外改动。高／中／低严重度按 0.30／0.15／0.05 累计，再除以 max（语义变更数 × 0.15，1），从该项满分比例 1 中扣减，最低为 0。移动端 @media 规则单独比较。</dd></div>
 </dl>
 <p class="scoring-note">页面需能在浏览器中正常加载并提取证据。分项权重是四项任务指标的占比，程序证据与模型判读共同构成各项评分。</p>
 </details>
