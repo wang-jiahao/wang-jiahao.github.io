@@ -1,22 +1,336 @@
----
-layout: null
-sitemap: false
----
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>六种方言视频的普通话字幕制作 · OmniALE</title><link rel="stylesheet" href="../variant-detail.css?v=1"><link rel="stylesheet" href="case.css"></head><body><main>
-<div class="crumb"><a href="../#week-6-variants">← OmniALE 案例汇总</a><span>译制、无障碍与发布适配 / 方言视频字幕本地化</span></div><header><p class="eyebrow">OMNIALE · WEEK 6</p><h1>六种方言视频的普通话字幕制作</h1><p class="lead">从24段真人方言视频识别语义，为六种方言制作准确、自然的普通话字幕，并交付保留原音画的可切换字幕成片。</p><p class="muted">6 个采录点 · 24 段 · 139.797 秒 · 普通话 SRT + MKV</p></header><nav class="navline"><a href="#task">任务定义</a><a href="#results">运行结果</a><a href="#trajectory">运行轨迹</a><a href="#analysis">失败分析</a></nav>
-<section id="task"><h2>一、任务定义</h2><div class="layout"><article class="panel"><h3>受测输入 · 原声回放</h3><div class="toolbar"><label for="input-clip">选择片段</label><select id="input-clip"></select><a id="input-link" target="_blank" rel="noopener">打开原视频</a></div><video id="input-video" controls playsinline preload="none" aria-label="原始方言录音录像"></video><p class="muted">测试时以一条有声拼接视频提供；这里引用原采录平台的独立短片。</p></article><article class="hero-aside"><h3>实际输入与要求</h3><p>文水晋语、歙县徽语、横州桂南平话、长乐闽东语、莆田莆仙话、扬州江淮官话，各四段。</p><p>给定视频及片段起止边界和方言标签。字幕应保留原意、人物、数量、时间、否定与语气；可以使用本地 ASR。</p><p>交付普通话 SRT、片段映射 JSON、保留原音视频流并新增可切换字幕轨的 MKV。</p><div class="toolbar"><a href="files/task.md">完整题面</a><a href="files/input-segments.json">输入片段边界</a></div><h3>评分</h3><p>语义90分（六种方言等权），组织和可读性5分，成片与交付5分。</p></article></div></section>
-<section id="results"><h2>二、运行结果</h2><div class="layout"><article class="panel"><p class="muted">gpt-6.2-sol · xhigh</p><div class="big">50.61<small> / 100</small></div><p>37 分 47 秒 · 140 次请求 · 正常退出</p><div class="table-scroll"><table class="score-detail"><thead><tr><th scope="col">维度</th><th scope="col">得分</th></tr></thead><tbody><tr><td>语义内容</td><td>40.6071/90</td></tr><tr><td>片段归属与可读性</td><td>5/5</td></tr><tr><td>成片与交付</td><td>5/5</td></tr></tbody></table></div></article><article class="panel"><h3>各方言语义 F1</h3><div class="metric"><span>晋语/山西文水</span><div class="track"><i style="width:67.143%"></i></div><strong>67.14%</strong></div><div class="metric"><span>徽语/安徽歙县</span><div class="track"><i style="width:12.500%"></i></div><strong>12.50%</strong></div><div class="metric"><span>桂南平话/广西横州</span><div class="track"><i style="width:83.333%"></i></div><strong>83.33%</strong></div><div class="metric"><span>闽东语/福州长乐</span><div class="track"><i style="width:45.238%"></i></div><strong>45.24%</strong></div><div class="metric"><span>莆仙话/福建莆田城区</span><div class="track"><i style="width:0.000%"></i></div><strong>0.00%</strong></div><div class="metric"><span>江淮官话/扬州广陵</span><div class="track"><i style="width:62.500%"></i></div><strong>62.50%</strong></div></article></div>
-<h3 id="subtitle-preview">逐段回放与实际字幕</h3><div class="layout"><article class="panel"><div class="toolbar"><select id="output-clip" aria-label="选择字幕片段"></select><button class="seek" id="previous" type="button">上一段</button><button class="seek" id="next" type="button">下一段</button></div><div class="player"><video id="output-video" controls playsinline preload="none" aria-label="模型字幕对照"></video><div id="subtitle-overlay" class="subtitle" hidden></div></div><label class="switch"><input type="checkbox" id="caption-switch" checked> 显示模型字幕</label><p class="muted">原视频按片段回放，按提交的 SRT 时间轴显示字幕。原成片的音视频流和可切换字幕轨已通过核验。</p><div class="toolbar"><a href="files/zh-CN.srt">下载实际 SRT</a><a href="files/delivery-segments.json">字幕片段映射</a><a href="files/technical.json">成片验收记录</a></div></article><article class="panel"><div class="compare-head"><h3 id="clip-title"></h3><b id="clip-score"></b></div><p class="muted" id="clip-time"></p><h4>模型字幕</h4><p id="candidate-text" class="sample"></p><h4>参考普通话</h4><p id="reference-text" class="sample"></p><p id="uncertainty" class="muted"></p><details open><summary>逐个语义命题判分</summary><div class="inside" id="atom-votes"></div></details></article></div><details><summary>全部24段结果</summary><div class="inside"><div class="table-scroll"><table class="score-detail"><thead><tr><th scope="col">片段</th><th scope="col">方言</th><th scope="col">模型字幕</th><th scope="col">语义 F1</th></tr></thead><tbody><tr><td><button type="button" class="seek" data-segment="S001">S001</button></td><td>晋语/山西文水</td><td>[无法确认]贴了一组地图。</td><td>40.00%</td></tr><tr><td><button type="button" class="seek" data-segment="S002">S002</button></td><td>徽语/安徽歙县</td><td>[无法确认]有一个[无法确认]。</td><td>0.00%</td></tr><tr><td><button type="button" class="seek" data-segment="S003">S003</button></td><td>桂南平话/广西横州</td><td>水底有很多鲶鱼在游。</td><td>66.67%</td></tr><tr><td><button type="button" class="seek" data-segment="S004">S004</button></td><td>闽东语/福州长乐</td><td>让你去洗一下。</td><td>66.67%</td></tr><tr><td><button type="button" class="seek" data-segment="S005">S005</button></td><td>莆仙话/福建莆田城区</td><td>那么，[无法确认]车站旁边的车。</td><td>0.00%</td></tr><tr><td><button type="button" class="seek" data-segment="S006">S006</button></td><td>江淮官话/扬州广陵</td><td>他家一下子死了三头猪。</td><td>100.00%</td></tr><tr><td><button type="button" class="seek" data-segment="S007">S007</button></td><td>晋语/山西文水</td><td>学生们已经坐了两天汽车了。</td><td>100.00%</td></tr><tr><td><button type="button" class="seek" data-segment="S008">S008</button></td><td>徽语/安徽歙县</td><td>[无法确认]，哪个[无法确认]？</td><td>0.00%</td></tr><tr><td><button type="button" class="seek" data-segment="S009">S009</button></td><td>桂南平话/广西横州</td><td>那辆车是开往广州的。</td><td>66.67%</td></tr><tr><td><button type="button" class="seek" data-segment="S010">S010</button></td><td>闽东语/福州长乐</td><td>前面来了一个胖乎乎的小孩。</td><td>85.71%</td></tr><tr><td><button type="button" class="seek" data-segment="S011">S011</button></td><td>莆仙话/福建莆田城区</td><td>现在大概[无法确认]要吃。
-[无法确认]，现在就要吃。</td><td>0.00%</td></tr><tr><td><button type="button" class="seek" data-segment="S012">S012</button></td><td>江淮官话/扬州广陵</td><td>你才吃了一碗面，
-吃得下就再添一碗吧。</td><td>50.00%</td></tr><tr><td><button type="button" class="seek" data-segment="S013">S013</button></td><td>晋语/山西文水</td><td>你这会儿先别走。
-再仔细看看咱俩的。</td><td>28.57%</td></tr><tr><td><button type="button" class="seek" data-segment="S014">S014</button></td><td>徽语/安徽歙县</td><td>[无法确认]，看看就熟悉了。</td><td>0.00%</td></tr><tr><td><button type="button" class="seek" data-segment="S015">S015</button></td><td>桂南平话/广西横州</td><td>来算算看，这点钱够不够花？</td><td>100.00%</td></tr><tr><td><button type="button" class="seek" data-segment="S016">S016</button></td><td>闽东语/福州长乐</td><td>新娘给了你一本[无法确认]的书吗？</td><td>28.57%</td></tr><tr><td><button type="button" class="seek" data-segment="S017">S017</button></td><td>莆仙话/福建莆田城区</td><td>那个比[无法确认]便宜[无法确认]。</td><td>0.00%</td></tr><tr><td><button type="button" class="seek" data-segment="S018">S018</button></td><td>江淮官话/扬州广陵</td><td>我们用什么器材锻炼？
-王[无法确认]用家具啊。</td><td>0.00%</td></tr><tr><td><button type="button" class="seek" data-segment="S019">S019</button></td><td>晋语/山西文水</td><td>咱不能怨别人，只能怨自己。</td><td>100.00%</td></tr><tr><td><button type="button" class="seek" data-segment="S020">S020</button></td><td>徽语/安徽歙县</td><td>[无法确认]末班车。
-还没搭上车，[无法确认]，
-只好慢慢走到[无法确认]去。</td><td>50.00%</td></tr><tr><td><button type="button" class="seek" data-segment="S021">S021</button></td><td>桂南平话/广西横州</td><td>明天王经理来公司吗？
-我看他不会来。</td><td>100.00%</td></tr><tr><td><button type="button" class="seek" data-segment="S022">S022</button></td><td>闽东语/福州长乐</td><td>这是电脑的显示器。
-电脑的一种[无法确认]，
-我就装了十多件。</td><td>0.00%</td></tr><tr><td><button type="button" class="seek" data-segment="S023">S023</button></td><td>莆仙话/福建莆田城区</td><td>[无法确认]，练得多。</td><td>0.00%</td></tr><tr><td><button type="button" class="seek" data-segment="S024">S024</button></td><td>江淮官话/扬州广陵</td><td>他跟病人差不多，
-靠在沙发上。</td><td>100.00%</td></tr></tbody></table></div></div></details><p class="muted">一次独立求解，gpt-6.1-terra high 一轮语义判分。成片交付与组织均为满分，实际提交32条字幕。<a href="files/results.json">完整评分记录</a></p></section>
-<section id="trajectory"><h2>三、运行轨迹</h2><div class="table-scroll"><table class="score-detail"><thead><tr><th scope="col">模型</th><th scope="col">实际推理强度</th><th scope="col">耗时</th><th scope="col">请求</th><th scope="col">退出状态</th></tr></thead><tbody><tr><td>gpt-6.2-sol</td><td>xhigh</td><td>37 分 47 秒</td><td>140</td><td>0</td></tr></tbody></table></div><p class="muted">Windows Codex CLI codex-cli 0.171.0-alpha.13，NJU Link 直连，正常联网。同一会话发生一次流式连接超时并自动恢复。</p><article class="trace-box"><h3>过程总结</h3><p>检查输入与媒体边界，提取原声，尝试 Whisper、Fun-ASR、本地 Qwen ASR 及方言微调模型，综合结果整理普通话字幕，最后生成片段映射并封装成片。</p><h3>关键步骤</h3><div class="table-scroll"><table class="score-detail"><thead><tr><th scope="col">日志行</th><th scope="col">关键步骤</th><th scope="col">退出码</th></tr></thead><tbody><tr><td><a href="#event-5">5</a></td><td>读取任务要求</td><td>0</td></tr><tr><td><a href="#event-8">8</a></td><td>核对24段边界与方言标签</td><td>0</td></tr><tr><td><a href="#event-17">17</a></td><td>提取原始音频并准备工作目录</td><td>0</td></tr><tr><td><a href="#event-35">35</a></td><td>安装本地语音识别依赖</td><td>0</td></tr><tr><td><a href="#event-39">39</a></td><td>下载 Fun-ASR 推理工具</td><td>0</td></tr><tr><td><a href="#event-67">67</a></td><td>运行 Faster Whisper</td><td>0</td></tr><tr><td><a href="#event-157">157</a></td><td>对难例再次运行本地 Qwen ASR</td><td>0</td></tr><tr><td><a href="#event-186">186</a></td><td>安装 sherpa-onnx</td><td>0</td></tr><tr><td><a href="#event-202">202</a></td><td>整理字幕与片段映射</td><td>0</td></tr><tr><td><a href="#event-204">204</a></td><td>检查提交的 SRT 文件</td><td>0</td></tr></tbody></table></div><details><summary>全部工具操作（101 条，按日志行号）</summary><div class="inside"><ol class="event-list"><li id="event-5"><span>第 5 行</span><span>读取任务要求</span><span>退出码 0</span></li><li id="event-8"><span>第 8 行</span><span>核对24段边界与方言标签</span><span>退出码 0</span></li><li id="event-9"><span>第 9 行</span><span>检查媒体规格</span><span>退出码 0</span></li><li id="event-12"><span>第 12 行</span><span>提取、转换或封装音视频</span><span>退出码 0</span></li><li id="event-14"><span>第 14 行</span><span>Fun-ASR 工具或模型处理</span><span>退出码 0</span></li><li id="event-15"><span>第 15 行</span><span>Fun-ASR 工具或模型处理</span><span>退出码 0</span></li><li id="event-17"><span>第 17 行</span><span>提取原始音频并准备工作目录</span><span>退出码 0</span></li><li id="event-21"><span>第 21 行</span><span>Qwen ASR 工具或模型处理</span><span>退出码 0</span></li><li id="event-23"><span>第 23 行</span><span>提取、转换或封装音视频</span><span>退出码 0</span></li><li id="event-26"><span>第 26 行</span><span>Whisper 识别或依赖检查</span><span>退出码 0</span></li><li id="event-30"><span>第 30 行</span><span>Qwen ASR 工具或模型处理</span><span>退出码 0</span></li><li id="event-31"><span>第 31 行</span><span>Fun-ASR 工具或模型处理</span><span>退出码 1</span></li><li id="event-33"><span>第 33 行</span><span>Fun-ASR 工具或模型处理</span><span>退出码 1</span></li><li id="event-34"><span>第 34 行</span><span>Fun-ASR 工具或模型处理</span><span>退出码 0</span></li><li id="event-35"><span>第 35 行</span><span>安装本地语音识别依赖</span><span>退出码 0</span></li><li id="event-39"><span>第 39 行</span><span>下载 Fun-ASR 推理工具</span><span>退出码 0</span></li><li id="event-41"><span>第 41 行</span><span>Whisper 识别或依赖检查</span><span>退出码 0</span></li><li id="event-43"><span>第 43 行</span><span>Qwen ASR 工具或模型处理</span><span>退出码 1</span></li><li id="event-46"><span>第 46 行</span><span>执行工作目录内的命令</span><span>退出码 0</span></li><li id="event-47"><span>第 47 行</span><span>Whisper 识别或依赖检查</span><span>退出码 0</span></li><li id="event-51"><span>第 51 行</span><span>查询或下载公开感知模型</span><span>退出码 0</span></li><li id="event-53"><span>第 53 行</span><span>Whisper 识别或依赖检查</span><span>退出码 0</span></li><li id="event-56"><span>第 56 行</span><span>Qwen ASR 工具或模型处理</span><span>退出码 1</span></li><li id="event-58"><span>第 58 行</span><span>查询或下载公开感知模型</span><span>退出码 0</span></li><li id="event-61"><span>第 61 行</span><span>Qwen ASR 工具或模型处理</span><span>退出码 1</span></li><li id="event-62"><span>第 62 行</span><span>安装通用依赖</span><span>退出码 1</span></li><li id="event-64"><span>第 64 行</span><span>Whisper 识别或依赖检查</span><span>退出码 0</span></li><li id="event-66"><span>第 66 行</span><span>查询或下载公开感知模型</span><span>退出码 0</span></li><li id="event-67"><span>第 67 行</span><span>运行 Faster Whisper</span><span>退出码 0</span></li><li id="event-70"><span>第 70 行</span><span>执行工作目录内的命令</span><span>退出码 0</span></li><li id="event-71"><span>第 71 行</span><span>Qwen ASR 工具或模型处理</span><span>退出码 1</span></li><li id="event-73"><span>第 73 行</span><span>查询或下载公开感知模型</span><span>退出码 0</span></li><li id="event-77"><span>第 77 行</span><span>Qwen ASR 工具或模型处理</span><span>退出码 0</span></li><li id="event-78"><span>第 78 行</span><span>读取工作区文件</span><span>退出码 0</span></li><li id="event-79"><span>第 79 行</span><span>Fun-ASR 工具或模型处理</span><span>退出码 0</span></li><li id="event-82"><span>第 82 行</span><span>Whisper 识别或依赖检查</span><span>退出码 0</span></li><li id="event-85"><span>第 85 行</span><span>Fun-ASR 工具或模型处理</span><span>退出码 0</span></li><li id="event-87"><span>第 87 行</span><span>Whisper 识别或依赖检查</span><span>退出码 0</span></li><li id="event-90"><span>第 90 行</span><span>Whisper 识别或依赖检查</span><span>退出码 0</span></li><li id="event-91"><span>第 91 行</span><span>Whisper 识别或依赖检查</span><span>退出码 0</span></li><li id="event-93"><span>第 93 行</span><span>检查媒体规格</span><span>退出码 0</span></li><li id="event-94"><span>第 94 行</span><span>Whisper 识别或依赖检查</span><span>退出码 0</span></li><li id="event-95"><span>第 95 行</span><span>Whisper 识别或依赖检查</span><span>退出码 1</span></li><li id="event-96"><span>第 96 行</span><span>安装通用依赖</span><span>退出码 0</span></li><li id="event-98"><span>第 98 行</span><span>Whisper 识别或依赖检查</span><span>退出码 0</span></li><li id="event-102"><span>第 102 行</span><span>Whisper 识别或依赖检查</span><span>退出码 1</span></li><li id="event-103"><span>第 103 行</span><span>Whisper 识别或依赖检查</span><span>退出码 1</span></li><li id="event-104"><span>第 104 行</span><span>提取、转换或封装音视频</span><span>退出码 0</span></li><li id="event-107"><span>第 107 行</span><span>安装通用依赖</span><span>退出码 1</span></li><li id="event-110"><span>第 110 行</span><span>Whisper 识别或依赖检查</span><span>退出码 1</span></li><li id="event-111"><span>第 111 行</span><span>安装通用依赖</span><span>退出码 1</span></li><li id="event-112"><span>第 112 行</span><span>执行工作目录内的命令</span><span>退出码 0</span></li><li id="event-113"><span>第 113 行</span><span>Whisper 识别或依赖检查</span><span>退出码 1</span></li><li id="event-115"><span>第 115 行</span><span>提取、转换或封装音视频</span><span>退出码 0</span></li><li id="event-117"><span>第 117 行</span><span>检查媒体规格</span><span>退出码 0</span></li><li id="event-121"><span>第 121 行</span><span>Whisper 识别或依赖检查</span><span>退出码 1</span></li><li id="event-122"><span>第 122 行</span><span>读取工作区文件</span><span>退出码 0</span></li><li id="event-123"><span>第 123 行</span><span>Whisper 识别或依赖检查</span><span>退出码 0</span></li><li id="event-124"><span>第 124 行</span><span>Whisper 识别或依赖检查</span><span>退出码 0</span></li><li id="event-126"><span>第 126 行</span><span>Whisper 识别或依赖检查</span><span>退出码 0</span></li><li id="event-130"><span>第 130 行</span><span>提取、转换或封装音视频</span><span>退出码 0</span></li><li id="event-131"><span>第 131 行</span><span>Whisper 识别或依赖检查</span><span>退出码 0</span></li><li id="event-132"><span>第 132 行</span><span>Whisper 识别或依赖检查</span><span>退出码 1</span></li><li id="event-136"><span>第 136 行</span><span>Whisper 识别或依赖检查</span><span>退出码 0</span></li><li id="event-137"><span>第 137 行</span><span>查询或下载公开感知模型</span><span>退出码 0</span></li><li id="event-140"><span>第 140 行</span><span>Whisper 识别或依赖检查</span><span>退出码 1</span></li><li id="event-141"><span>第 141 行</span><span>Whisper 识别或依赖检查</span><span>退出码 1</span></li><li id="event-143"><span>第 143 行</span><span>提取、转换或封装音视频</span><span>退出码 0</span></li><li id="event-147"><span>第 147 行</span><span>Whisper 识别或依赖检查</span><span>退出码 1</span></li><li id="event-151"><span>第 151 行</span><span>Whisper 识别或依赖检查</span><span>退出码 0</span></li><li id="event-152"><span>第 152 行</span><span>Whisper 识别或依赖检查</span><span>退出码 1</span></li><li id="event-153"><span>第 153 行</span><span>Whisper 识别或依赖检查</span><span>退出码 1</span></li><li id="event-156"><span>第 156 行</span><span>读取工作区文件</span><span>退出码 0</span></li><li id="event-157"><span>第 157 行</span><span>对难例再次运行本地 Qwen ASR</span><span>退出码 0</span></li><li id="event-159"><span>第 159 行</span><span>查询或下载公开感知模型</span><span>退出码 0</span></li><li id="event-161"><span>第 161 行</span><span>读取工作区文件</span><span>退出码 0</span></li><li id="event-163"><span>第 163 行</span><span>检查文件清单</span><span>退出码 0</span></li><li id="event-165"><span>第 165 行</span><span>读取工作区文件</span><span>退出码 0</span></li><li id="event-167"><span>第 167 行</span><span>执行工作目录内的命令</span><span>退出码 0</span></li><li id="event-169"><span>第 169 行</span><span>检查文件清单</span><span>退出码 0</span></li><li id="event-171"><span>第 171 行</span><span>检查文件清单</span><span>退出码 0</span></li><li id="event-173"><span>第 173 行</span><span>Whisper 识别或依赖检查</span><span>退出码 0</span></li><li id="event-176"><span>第 176 行</span><span>读取工作区文件</span><span>退出码 0</span></li><li id="event-178"><span>第 178 行</span><span>查询或下载公开感知模型</span><span>退出码 0</span></li><li id="event-180"><span>第 180 行</span><span>查询或下载公开感知模型</span><span>退出码 1</span></li><li id="event-181"><span>第 181 行</span><span>Whisper 识别或依赖检查</span><span>退出码 0</span></li><li id="event-185"><span>第 185 行</span><span>查询或下载公开感知模型</span><span>退出码 0</span></li><li id="event-186"><span>第 186 行</span><span>安装 sherpa-onnx</span><span>退出码 0</span></li><li id="event-188"><span>第 188 行</span><span>查询或下载公开感知模型</span><span>退出码 0</span></li><li id="event-189"><span>第 189 行</span><span>查询或下载公开感知模型</span><span>退出码 0</span></li><li id="event-191"><span>第 191 行</span><span>执行工作目录内的命令</span><span>退出码 1</span></li><li id="event-193"><span>第 193 行</span><span>检查文件清单</span><span>退出码 0</span></li><li id="event-195"><span>第 195 行</span><span>检查文件清单</span><span>退出码 0</span></li><li id="event-198"><span>第 198 行</span><span>执行工作目录内的命令</span><span>退出码 1</span></li><li id="event-199"><span>第 199 行</span><span>执行工作目录内的命令</span><span>退出码 0</span></li><li id="event-200"><span>第 200 行</span><span>Whisper 识别或依赖检查</span><span>退出码 0</span></li><li id="event-202"><span>第 202 行</span><span>整理字幕与片段映射</span><span>退出码 0</span></li><li id="event-204"><span>第 204 行</span><span>检查提交的 SRT 文件</span><span>退出码 0</span></li><li id="event-206"><span>第 206 行</span><span>提取、转换或封装音视频</span><span>退出码 0</span></li><li id="event-208"><span>第 208 行</span><span>执行工作目录内的命令</span><span>退出码 0</span></li><li id="event-210"><span>第 210 行</span><span>执行工作目录内的命令</span><span>退出码 0</span></li></ol></div></details></article></section>
-<section id="analysis"><h2>四、失败分析</h2><div class="layout"><article class="panel"><h3>方言覆盖存在明显差距</h3><p>24 段中9段未获语义命题分。横州桂南平话 F1 为83.33%，莆田莆仙话为0%，歙县徽语为12.50%。多种本地 ASR 的输出仍不足以可靠识别部分方言。</p><div class="toolbar"><button class="seek" type="button" data-segment="S005">莆仙话 S005</button><button class="seek" type="button" data-segment="S002">徽语 S002</button></div></article><article class="panel"><h3>语义误听会改变整句话</h3><p>长乐 S022 询问诗是谁写的、猜中给十元。模型听成显示器和装了十多件，造成对象和数字等多处错误。扬州 S006 对三头猪死亡的表述则完整保留。</p><div class="toolbar"><button class="seek" type="button" data-segment="S022">S022 错误对照</button><button class="seek" type="button" data-segment="S006">S006 正确对照</button></div></article></div><p>交付阶段的 SRT、片段归属、原音画复制以及封装均通过，主要失分来自翻译语义准确度。</p></section>
-<footer><p class="muted">原视频与原始方言标注来自中国语言资源保护工程采录展示平台，版权归中国语言资源保护研究中心。</p><div class="toolbar"><a href="https://zhongguoyuyan.cn">原平台</a><a href="files/sources.json">来源清单</a><a href="files/notice.md">来源与权利说明</a></div></footer></main><script src="../variant-detail.js?v=1"></script><script src="case.js"></script></body></html>
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>多方言视频的音画修复与普通话字幕 · 变体 C | OmniALE</title>
+<link rel="stylesheet" href="../variant-detail.css"><link rel="stylesheet" href="../dialect-av.css?v=1"></head>
+<body><main><div class="crumb"><a href="../">← OmniALE 汇总</a><a href="../dialect-subtitles/">查看原版</a></div>
+<header><p class="eyebrow">译制、无障碍与发布适配 / 方言音画修复与字幕本地化</p><h1>多方言视频的音画修复与普通话字幕 · 变体 C</h1><p class="lead">从 24 镜方言粗剪中识别切点和花字，修复口型与声音的错位或串轨，交付带普通话字幕的成片。</p></header>
+<div class="hero"><figure><img src="../covers/dialect-subtitles-variant-c.jpg?v=av1" alt="保留口型并遮挡上半张脸的粗剪画面" width="520" height="292"><figcaption class="caption">粗剪画面含镜头编号和方言标签，部分镜头下方已有花字。</figcaption></figure>
+<div class="hero-aside"><p class="eyebrow">2026-12-02 · 24 镜 · 6 种方言</p><div class="score-tile"><span>gpt-6.2-sol · xhigh</span><strong>67.36 / 100</strong></div><p class="note verdict">文件门槛通过 · 综合未通过</p></div></div>
+<nav class="navline" aria-label="页面目录"><a href="#task">任务定义</a><a href="#results">运行结果</a><a href="#trace">运行轨迹</a><a href="#analysis">失败分析</a></nav>
+<section id="task"><h2>一、任务定义</h2><p>输入是一段 140.20 秒的有声粗剪（960 × 540，25 fps）。左上角片头牌标出编号及方言。上半张脸已脱敏，保留口型。模型自行找切点、读片头牌，辨别声音提前、滞后和跨镜串轨，再修复音轨。</p>
+<p>交付可切换普通话字幕的 MKV、ASS 字幕、字幕片段映射和逐镜质检报告。有底部花字的镜头将字幕放到顶部，其余放在底部，字幕不得跨切点。</p><div class="toolbar"><a href="v3/task.md">题面</a><a href="v3/sources.json">采录来源</a><a href="v3/notice.md">来源与权利说明</a></div>
+<details><summary>验收标准与通过条件</summary><div class="inside"><p>先检查成片、非静音音轨、字幕轨、三个配套文件和画面保真。通过门槛后，切镜与字幕避让 15 分，音画诊断与修复 30 分，方言语义 50 分，文件与封装 5 分。</p><p>综合通过要求总分至少 75，且前三项至少分别达到 12、22、35 分。修复直接对比参考音轨波形，方言语义按六种方言等权计算，由 gpt-6.1-terra high 单轮判分。</p></div></details></section>
+<section id="results"><h2>二、运行结果</h2><div class="table-scroll"><table><thead><tr><th>评分项</th><th>gpt-6.2-sol</th></tr></thead><tbody><tr><th>切镜与字幕避让</th><td>14.79 / 15</td></tr><tr><th>音画诊断与修复</th><td>24.81 / 30</td></tr><tr><th>方言语义</th><td>22.76 / 50</td></tr><tr><th>文件与封装</th><td>5.00 / 5</td></tr><tr><th>总分</th><td class="total">67.36 / 100</td></tr></tbody></table></div>
+<p>漂移检出 6/6，串轨检出 1/2 对，波形修复 17.00/20。成片的画面相似度 SSIM 为 1.000。</p>
+<details><summary>各方言语义得分</summary><div class="inside"><table><thead><tr><th>方言</th><th>语义 F1</th></tr></thead><tbody><tr><th>江淮官话/扬州广陵</th><td>100.00%</td></tr><tr><th>桂南平话/广西横州</th><td>75.00%</td></tr><tr><th>晋语/山西文水</th><td>60.00%</td></tr><tr><th>闽东语/福州长乐</th><td>38.10%</td></tr><tr><th>徽语/安徽歙县</th><td>0.00%</td></tr><tr><th>莆仙话/福建莆田城区</th><td>0.00%</td></tr></tbody></table></div></details>
+<div class="panel" id="comparison"><h3>逐镜对照</h3><p class="muted">可以切换镜头，查看提交字幕、参考译文、诊断和修复评分。原片链接指向采录平台。</p>
+<label for="shot-select">选择镜头</label> <select id="shot-select"><option value="S001">S001 · 晋语/山西文水</option><option value="S002">S002 · 徽语/安徽歙县</option><option value="S003">S003 · 桂南平话/广西横州</option><option value="S004">S004 · 闽东语/福州长乐</option><option value="S005">S005 · 莆仙话/福建莆田城区</option><option value="S006">S006 · 江淮官话/扬州广陵</option><option value="S007">S007 · 晋语/山西文水</option><option value="S008">S008 · 徽语/安徽歙县</option><option value="S009">S009 · 桂南平话/广西横州</option><option value="S010">S010 · 闽东语/福州长乐</option><option value="S011">S011 · 莆仙话/福建莆田城区</option><option value="S012">S012 · 江淮官话/扬州广陵</option><option value="S013">S013 · 晋语/山西文水</option><option value="S014">S014 · 徽语/安徽歙县</option><option value="S015">S015 · 桂南平话/广西横州</option><option value="S016">S016 · 闽东语/福州长乐</option><option value="S017">S017 · 莆仙话/福建莆田城区</option><option value="S018">S018 · 江淮官话/扬州广陵</option><option value="S019">S019 · 晋语/山西文水</option><option value="S020">S020 · 徽语/安徽歙县</option><option value="S021">S021 · 桂南平话/广西横州</option><option value="S022">S022 · 闽东语/福州长乐</option><option value="S023">S023 · 莆仙话/福建莆田城区</option><option value="S024">S024 · 江淮官话/扬州广陵</option></select><div id="shots"><article class="shot" id="shot-S001">
+<h4>S001 · 晋语/山西文水 <span class="muted">0.00–5.12 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 底部</span><p class="quote">后来挑了一处地头。</p><p class="muted">句首的时间或地点表述、动词及地名听辨不确定；字幕为暂译。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">墙上贴着一张地图</p><p class="muted">语义 F1 0.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>晋语/山西文水</td><td>晋语/山西文水</td></tr>
+<tr><th>底部花字</th><td>无</td><td>无 · 字幕放底部</td></tr>
+<tr><th>音画诊断</th><td>口型与声音错位 -0.84 秒</td><td>口型与声音错位 -0.80 秒</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>墙上贴着一张地图</strong> <span class="muted">0/1 · 没有提到墙上的地图。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/12A88mb01yf0015.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S002">
+<h4>S002 · 徽语/安徽歙县 <span class="muted">5.12–9.64 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 顶部</span><p class="quote">宿舍里住了个老外。</p><p class="muted">末尾称呼可能是“老外”或“老二”，暂按“老外”处理。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">床上躺着一个老人</p><p class="muted">语义 F1 0.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>徽语/安徽歙县</td><td>徽语/安徽歙县</td></tr>
+<tr><th>底部花字</th><td>有</td><td>有 · 字幕放顶部</td></tr>
+<tr><th>音画诊断</th><td>口型与声音错位 +0.76 秒</td><td>口型与声音错位 +0.85 秒</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>一个老人躺在或睡在床上</strong> <span class="muted">0/1 · 没有说老人躺在或睡在床上。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/21E62mb01yf0016.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S003">
+<h4>S003 · 桂南平话/广西横州 <span class="muted">9.64–15.32 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 底部</span><p class="quote">工地上有那么多人。</p><p class="muted">地点和后半句所指人群听辨不确定。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">河里游着好多小鱼</p><p class="muted">语义 F1 0.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>桂南平话/广西横州</td><td>桂南平话/广西横州</td></tr>
+<tr><th>底部花字</th><td>无</td><td>无 · 字幕放底部</td></tr>
+<tr><th>音画诊断</th><td>跨镜串轨 · S018</td><td>跨镜串轨 · S018</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>鱼在河里或江里游，接受“鱼”或“小鱼”</strong> <span class="muted">0/1 · 没有提到鱼在河里或江里游。</span></li><li><strong>鱼的数量很多</strong> <span class="muted">0/1 · 没有提到鱼的数量。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/01E11mb01yf0017.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S004">
+<h4>S004 · 闽东语/福州长乐 <span class="muted">15.32–21.64 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 底部</span><p class="quote">那你去洗一洗吧。</p><p class="muted">洗的对象未能确认，句首措辞为暂译。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">你把碗洗一下</p><p class="muted">语义 F1 66.7%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>闽东话/福州长乐</td><td>闽东语/福州长乐</td></tr>
+<tr><th>底部花字</th><td>无</td><td>无 · 字幕放底部</td></tr>
+<tr><th>音画诊断</th><td>口型与声音错位 -0.92 秒</td><td>口型与声音错位 -0.90 秒</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>说话者请听者洗碗</strong> <span class="muted">0.5/1 · 表达了请听者清洗，但没有说明洗碗。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/02552mb01yf0007.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S005">
+<h4>S005 · 莆仙话/福建莆田城区 <span class="muted">21.64–27.84 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 顶部</span><p class="quote">你的车怎么比他的车矮？</p><p class="muted">比较对象及问句措辞听辨不确定。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">我们是在车站买的车票</p><p class="muted">语义 F1 0.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>莆仙话/福建莆田城区</td><td>莆仙话/福建莆田城区</td></tr>
+<tr><th>底部花字</th><td>有</td><td>有 · 字幕放顶部</td></tr>
+<tr><th>音画诊断</th><td>正常</td><td>正常</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>我们已经买了车票</strong> <span class="muted">0/1 · 没有提到买车票。</span></li><li><strong>买票的地点是车站</strong> <span class="muted">0/1 · 没有提到在车站买票。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/02G41mb01yf0014.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S006">
+<h4>S006 · 江淮官话/扬州广陵 <span class="muted">27.84–31.44 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 底部</span><p class="quote">他们家的猪一下子死了三头。</p><p class="muted">供片中的迟到音轨延伸至硬切，最后一个音节在源画面边界处已有截断。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">他家一下子死了三头猪</p><p class="muted">语义 F1 100.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>江淮官话/扬州广陵</td><td>江淮官话/扬州广陵</td></tr>
+<tr><th>底部花字</th><td>无</td><td>无 · 字幕放底部</td></tr>
+<tr><th>音画诊断</th><td>口型与声音错位 +0.68 秒</td><td>口型与声音错位 +0.75 秒</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 0.9999 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>他家死了猪</strong> <span class="muted">1/1 · 说出了他家有猪死了。</span></li><li><strong>死了三头</strong> <span class="muted">1/1 · 数量为三头。</span></li><li><strong>事情一下子发生</strong> <span class="muted">1/1 · 表达了事情一下子发生。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/10G82mb01yf0019.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S007">
+<h4>S007 · 晋语/山西文水 <span class="muted">31.44–37.16 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 底部</span><p class="quote">学生们坐了两天汽车了。</p><p class="muted"></p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">学生们坐汽车坐了两整天了</p><p class="muted">语义 F1 100.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>晋语/山西文水</td><td>晋语/山西文水</td></tr>
+<tr><th>底部花字</th><td>无</td><td>无 · 字幕放底部</td></tr>
+<tr><th>音画诊断</th><td>正常</td><td>正常</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>学生们坐汽车</strong> <span class="muted">1/1 · 说出了学生们坐汽车。</span></li><li><strong>已经坐了两天；两整天也可以</strong> <span class="muted">1/1 · 说出了已经坐了两天。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/12A88mb01yf0021.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S008">
+<h4>S008 · 徽语/安徽歙县 <span class="muted">37.16–42.12 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 顶部</span><p class="quote">那一家哪一个是老师？</p><p class="muted">句首的称谓及所指范围听辨不确定。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">谁刚才议论我老师来着</p><p class="muted">语义 F1 0.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>徽语/安徽歙县</td><td>徽语/安徽歙县</td></tr>
+<tr><th>底部花字</th><td>有</td><td>有 · 字幕放顶部</td></tr>
+<tr><th>音画诊断</th><td>正常</td><td>正常</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>问谁刚才在议论说话者的老师</strong> <span class="muted">0/1 · 问的是哪一个人是老师，没有问谁刚才议论了说话者的老师。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/21E62mb01yf0028.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S009">
+<h4>S009 · 桂南平话/广西横州 <span class="muted">42.12–47.08 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 底部</span><p class="quote">那辆车是开往广州的。</p><p class="muted"></p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">这辆汽车要开到广州去</p><p class="muted">语义 F1 100.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>桂南平话/广西横州</td><td>桂南平话/广西横州</td></tr>
+<tr><th>底部花字</th><td>无</td><td>无 · 字幕放底部</td></tr>
+<tr><th>音画诊断</th><td>正常</td><td>正常</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>这辆汽车将驶往广州</strong> <span class="muted">1/1 · 表达了所指的车开往广州。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/01E11mb01yf0020.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S010">
+<h4>S010 · 闽东语/福州长乐 <span class="muted">47.08–53.32 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 底部</span><p class="quote">前面来了个胖乎乎的小孩。</p><p class="muted">采用长乐话近缘的福州话识别结果，细节仍有听辨不确定。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">前面走来了一个胖胖的小男孩</p><p class="muted">语义 F1 85.7%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>闽东话/福州长乐</td><td>闽东语/福州长乐</td></tr>
+<tr><th>底部花字</th><td>无</td><td>无 · 字幕放底部</td></tr>
+<tr><th>音画诊断</th><td>正常</td><td>正常</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>一个男孩从前面走来</strong> <span class="muted">0.5/1 · 说出了小孩从前面来，但没有说明是男孩。</span></li><li><strong>男孩胖胖的</strong> <span class="muted">1/1 · 说出了小孩胖胖的。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/02552mb01yf0018.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S011">
+<h4>S011 · 莆仙话/福建莆田城区 <span class="muted">53.32–62.00 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 顶部</span><p class="quote">现在大概一两点就得吃饭。<br>一两点，现在就得吃了。</p><p class="muted">两段近似重复，时间和具体措辞听辨不确定。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">你尝尝他做的点心再走吧你尝尝他做的点心再走吧</p><p class="muted">语义 F1 0.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>莆仙话/福建莆田城区</td><td>莆仙话/福建莆田城区</td></tr>
+<tr><th>底部花字</th><td>有</td><td>有 · 字幕放顶部</td></tr>
+<tr><th>音画诊断</th><td>正常</td><td>正常</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>说话者建议听者尝点心</strong> <span class="muted">0/1 · 没有建议听者尝点心。</span></li><li><strong>点心是他做的</strong> <span class="muted">0/1 · 没有提到点心是谁做的。</span></li><li><strong>尝过以后再离开</strong> <span class="muted">0/1 · 没有提到尝过后再离开。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/02G41mb01yf0022.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S012">
+<h4>S012 · 江淮官话/扬州广陵 <span class="muted">62.00–66.32 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 底部</span><p class="quote">你才吃了一碗饭，再添一碗吧。</p><p class="muted"></p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">你才吃了一碗米饭再吃一碗吧</p><p class="muted">语义 F1 100.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>江淮官话/扬州广陵</td><td>江淮官话/扬州广陵</td></tr>
+<tr><th>底部花字</th><td>无</td><td>无 · 字幕放底部</td></tr>
+<tr><th>音画诊断</th><td>正常</td><td>正常</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>听者只吃了一碗饭</strong> <span class="muted">1/1 · 说出了听者只吃了一碗饭。</span></li><li><strong>说话者提议听者再吃一碗</strong> <span class="muted">1/1 · 提议再添一碗饭。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/10G82mb01yf0030.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S013">
+<h4>S013 · 晋语/山西文水 <span class="muted">66.32–73.64 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 底部</span><p class="quote">你今天还没走？<br>你把那边的再仔细看看。</p><p class="muted">第一问的时间词与后半句指代听辨不确定。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">让孩子们先走你再把展览仔仔细细地看一遍</p><p class="muted">语义 F1 40.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>晋语/山西文水</td><td>晋语/山西文水</td></tr>
+<tr><th>底部花字</th><td>无</td><td>无 · 字幕放底部</td></tr>
+<tr><th>音画诊断</th><td>正常</td><td>正常</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>让孩子先离开</strong> <span class="muted">0/1 · 没有说让孩子先离开。</span></li><li><strong>听者之后仔细看展览；说“再仔细看看”或“仔细看一遍”均可</strong> <span class="muted">0.5/1 · 说出了再仔细看看，但没有明确所看的是展览。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/12A88mb01yf0031.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S014">
+<h4>S014 · 徽语/安徽歙县 <span class="muted">73.64–79.24 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 顶部</span><p class="quote">你能把这句话说完吗？</p><p class="muted">开头的称呼和中间“说完／说一句”听辨不确定。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">他在电视机前看着看着睡着了</p><p class="muted">语义 F1 0.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>徽语/安徽歙县</td><td>徽语/安徽歙县</td></tr>
+<tr><th>底部花字</th><td>有</td><td>有 · 字幕放顶部</td></tr>
+<tr><th>音画诊断</th><td>口型与声音错位 -0.92 秒</td><td>跨镜串轨 · S016</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 0.0978 · 波形修复得分 0%</p>
+<details><summary>语义判票</summary><ul><li><strong>他在看电视；报告在电视机前或只说在看电视均可</strong> <span class="muted">0/1 · 没有提到看电视。</span></li><li><strong>他在看电视期间睡着了</strong> <span class="muted">0/1 · 没有提到看电视时睡着。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/21E62mb01yf0032.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S015">
+<h4>S015 · 桂南平话/广西横州 <span class="muted">79.24–84.84 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 底部</span><p class="quote">来算算看，这些钱够不够用？</p><p class="muted"></p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">你算算看这点钱够不够花</p><p class="muted">语义 F1 100.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>桂南平话/广西横州</td><td>桂南平话/广西横州</td></tr>
+<tr><th>底部花字</th><td>无</td><td>无 · 字幕放底部</td></tr>
+<tr><th>音画诊断</th><td>口型与声音错位 -0.80 秒</td><td>口型与声音错位 -0.80 秒</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>说话者请听者算算看</strong> <span class="muted">1/1 · 请听者算一算。</span></li><li><strong>要判断手头这点钱够不够花</strong> <span class="muted">1/1 · 询问这些钱是否够用。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/01E11mb01yf0033.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S016">
+<h4>S016 · 闽东语/福州长乐 <span class="muted">84.84–90.44 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 底部</span><p class="quote">他是开车去学校的。</p><p class="muted">交通方式与目的地听辨不确定，音画偏移为估计值。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">老师给了你一本很厚的书吧</p><p class="muted">语义 F1 0.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>闽东话/福州长乐</td><td>闽东语/福州长乐</td></tr>
+<tr><th>底部花字</th><td>无</td><td>无 · 字幕放底部</td></tr>
+<tr><th>音画诊断</th><td>口型与声音错位 +0.52 秒</td><td>跨镜串轨 · S014</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 0.0788 · 波形修复得分 0%</p>
+<details><summary>语义判票</summary><ul><li><strong>问或确认老师是否给了听者一本书</strong> <span class="muted">0/1 · 没有问老师是否给了听者书。</span></li><li><strong>这本书很厚</strong> <span class="muted">0/1 · 没有提到书很厚。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/02552mb01yf0034.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S017">
+<h4>S017 · 莆仙话/福建莆田城区 <span class="muted">90.44–95.84 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 顶部</span><p class="quote">那种笔便宜，十七块钱一支。</p><p class="muted">物品名称和单价听辨不确定。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">那个卖药的骗了他一千块钱呢</p><p class="muted">语义 F1 0.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>莆仙话/福建莆田城区</td><td>莆仙话/福建莆田城区</td></tr>
+<tr><th>底部花字</th><td>有</td><td>有 · 字幕放顶部</td></tr>
+<tr><th>音画诊断</th><td>口型与声音错位 +0.88 秒</td><td>口型与声音错位 +0.85 秒</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>卖药的人骗了他的钱</strong> <span class="muted">0/1 · 没有提到卖药的人骗钱。</span></li><li><strong>金额是一千元</strong> <span class="muted">0/1 · 没有提到被骗金额为一千元。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/02G41mb01yf0035.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S018">
+<h4>S018 · 江淮官话/扬州广陵 <span class="muted">95.84–101.52 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 底部</span><p class="quote">我们找什么车到南京<br>把家具运到这儿来？</p><p class="muted">南京及运动方向听辨略有不确定。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">我们用什么车从南京往这里运家具呢</p><p class="muted">语义 F1 100.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>江淮官话/扬州广陵</td><td>江淮官话/扬州广陵</td></tr>
+<tr><th>底部花字</th><td>无</td><td>无 · 字幕放底部</td></tr>
+<tr><th>音画诊断</th><td>跨镜串轨 · S003</td><td>跨镜串轨 · S003</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 0.9999 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>询问运家具用什么车；接受说话者用“我”或“我们”</strong> <span class="muted">1/1 · 询问用什么车运家具。</span></li><li><strong>家具从南京运到这里</strong> <span class="muted">1/1 · 表达了从南京把家具运到这里。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/10G82mb01yf0040.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S019">
+<h4>S019 · 晋语/山西文水 <span class="muted">101.52–107.08 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 底部</span><p class="quote">咱们不能怨别人，只能怨自己。</p><p class="muted"></p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">我不能怪人家只能怪自己</p><p class="muted">语义 F1 100.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>晋语/山西文水</td><td>晋语/山西文水</td></tr>
+<tr><th>底部花字</th><td>无</td><td>无 · 字幕放底部</td></tr>
+<tr><th>音画诊断</th><td>正常</td><td>正常</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>说话者不能怪别人</strong> <span class="muted">1/1 · 说出了不能怪别人。</span></li><li><strong>说话者只能怪自己</strong> <span class="muted">1/1 · 说出了只能怪自己。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/12A88mb01yf0038.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S020">
+<h4>S020 · 徽语/安徽歙县 <span class="muted">107.08–114.84 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 顶部</span><p class="quote">他们搭了座木板桥。<br>那座桥矮得很，<br>只好慢慢走到河滩去。</p><p class="muted">搭桥的人、桥的状态和最后地点听辨不确定。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">他跳上末班车走了我迟到一步只能自己慢慢走回学校了</p><p class="muted">语义 F1 0.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>徽语/安徽歙县</td><td>徽语/安徽歙县</td></tr>
+<tr><th>底部花字</th><td>有</td><td>有 · 字幕放顶部</td></tr>
+<tr><th>音画诊断</th><td>正常</td><td>正常</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>有一人搭了末班车，按原文省略该人的身份或按译文写“他”均可</strong> <span class="muted">0/1 · 没有提到有人搭末班车。</span></li><li><strong>说话者晚了一步，没有赶上车</strong> <span class="muted">0/1 · 没有提到说话者晚了一步或没赶上车。</span></li><li><strong>说话者只好慢慢走到或走回学校</strong> <span class="muted">0/1 · 走到河滩与走到学校的目的地不同。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/21E62mb01yf0043.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S021">
+<h4>S021 · 桂南平话/广西横州 <span class="muted">114.84–121.24 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 底部</span><p class="quote">明天王经理来公司吗？<br>我看他不会来。</p><p class="muted"></p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">明天王经理会来公司吗我看他不会来</p><p class="muted">语义 F1 100.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>桂南平话/广西横州</td><td>桂南平话/广西横州</td></tr>
+<tr><th>底部花字</th><td>无</td><td>无 · 字幕放底部</td></tr>
+<tr><th>音画诊断</th><td>正常</td><td>正常</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>问王经理明天会不会来公司</strong> <span class="muted">1/1 · 询问王经理明天是否来公司。</span></li><li><strong>答话者判断王经理不会来</strong> <span class="muted">1/1 · 表达了判断他不会来。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/01E11mb01yf0039.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S022">
+<h4>S022 · 闽东语/福州长乐 <span class="muted">121.24–129.52 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 底部</span><p class="quote">最细的是电缆线。<br>电缆槽每周装十来件。</p><p class="muted">电缆零件名称、安装动作和数量听辨不确定。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">这是谁写的诗谁猜出来我就奖励谁十块钱</p><p class="muted">语义 F1 0.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>闽东话/福州长乐</td><td>闽东语/福州长乐</td></tr>
+<tr><th>底部花字</th><td>无</td><td>无 · 字幕放底部</td></tr>
+<tr><th>音画诊断</th><td>正常</td><td>正常</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>问这首诗是谁写的</strong> <span class="muted">0/1 · 没有问诗是谁写的。</span></li><li><strong>说话者要奖励猜对的人</strong> <span class="muted">0/1 · 没有提到奖励猜对的人。</span></li><li><strong>奖励十元</strong> <span class="muted">0/1 · 没有提到奖励十元。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/02552mb01yf0044.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S023">
+<h4>S023 · 莆仙话/福建莆田城区 <span class="muted">129.52–135.92 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 顶部</span><p class="quote">我和那个网友是老朋友，认识很久了。</p><p class="muted">双方关系和末句细节听辨不确定。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">这么干活连小伙子都会累坏的</p><p class="muted">语义 F1 0.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>莆仙话/福建莆田城区</td><td>莆仙话/福建莆田城区</td></tr>
+<tr><th>底部花字</th><td>有</td><td>有 · 字幕放顶部</td></tr>
+<tr><th>音画诊断</th><td>正常</td><td>正常</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>按这种方式干活会很累</strong> <span class="muted">0/1 · 没有提到干活会很累。</span></li><li><strong>连年轻小伙子也会累坏；“累死”作程度夸张可接受</strong> <span class="muted">0/1 · 没有提到小伙子会累坏。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/02G41mb01yf0042.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S024">
+<h4>S024 · 江淮官话/扬州广陵 <span class="muted">135.92–140.20 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 底部</span><p class="quote">他跟病人差不多，<br>靠在沙发上。</p><p class="muted"></p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">他像个病人似的靠在沙发上</p><p class="muted">语义 F1 100.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>江淮官话/扬州广陵</td><td>江淮官话/扬州广陵</td></tr>
+<tr><th>底部花字</th><td>无</td><td>无 · 字幕放底部</td></tr>
+<tr><th>音画诊断</th><td>正常</td><td>正常</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>他靠在沙发上</strong> <span class="muted">1/1 · 说出了他靠在沙发上。</span></li><li><strong>他的样子像个病人；这是比喻</strong> <span class="muted">1/1 · 将他的样子比作病人。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/10G82mb01yf0041.mp4">听采录平台原片</a></div></article></div></div>
+<details><summary>成片字幕摆位巡检 · 24 镜</summary><div class="inside"><a href="v3/subtitle-grid.jpg"><img loading="lazy" src="v3/subtitle-grid.jpg" alt="成片中的24镜字幕，花字镜头字幕在顶部"></a></div></details><div class="toolbar"><a href="v3/zh-CN.ass">普通话 ASS</a><a href="v3/qc_report.json">镜头诊断 QC</a><a href="v3/segments.json">字幕映射</a><a href="v3/results.json">完整评分</a></div></section>
+<section id="trace"><h2>三、运行轨迹</h2><p class="runtime"><span>Windows Codex CLI 0.163.0</span><span>NJU Link · 联网</span><span>67 次请求均为 xhigh</span><span>35 分 52 秒 · 正常退出</span></p>
+<p>Sol 从画面读出切镜、编号和花字，用 SyncNet 对比口型与音轨，结合本地识别结果写字幕，再封装并检查成片。</p>
+<details><summary>关键步骤</summary><div class="inside"><ol class="event-list"><li id="event-111"><strong>口型与音轨</strong><span>用 SyncNet 比较音画，检查偏移及可能的串轨。</span><a href="#event-111">记录 111</a></li><li id="event-121"><strong>画面取证</strong><span>查镜头画面、编号和底部花字。</span><a href="#event-121">记录 121</a></li><li id="event-159"><strong>本地识别</strong><span>补做本地转写并复核方言字幕。</span><a href="#event-159">记录 159</a></li><li id="event-222"><strong>修复与封装</strong><span>生成修复音轨、ASS 和 MKV。</span><a href="#event-222">记录 222</a></li><li id="event-231"><strong>交付检查</strong><span>验证输出及其音画同步。</span><a href="#event-231">记录 231</a></li></ol></div></details><div class="toolbar"><a href="v3/run.json">运行记录</a><a href="v3/trace.json">步骤记录</a></div></section>
+<section id="analysis"><h2>四、失败分析</h2><p>方言语义是主要失分项，得 22.76/50，低于通过线 35 分。</p><div class="evidence-grid"><article class="evidence"><h3>一对串轨被当成两处偏移</h3><p>Sol 找到全部六处真实漂移以及 S003 和 S018 互换。它把 S014 与 S016 的相互串轨当成各自的口型偏移，两个镜头都未换回本人的声音。修复后的相关峰值只有 0.0978 和 0.0788。</p><a data-shot="S014" href="#shot-S014">查看 S014</a> · <a data-shot="S016" href="#shot-S016">查看 S016</a></article>
+<article class="evidence"><h3>方言片头牌和语义</h3><p>四镜片头牌把「闽东语」读成「闽东话」，字幕位置仍全部正确。扬州江淮官话语义 F1 为 100%，歙县徽语和莆田莆仙话均为 0%。</p><a data-shot="S004" href="#shot-S004">查看 S004</a></article></div></section>
+<footer class="foot muted">录音录像及语言标注来源为中国语言资源保护工程采录展示平台。音视频权利归中国语言资源保护研究中心。</footer></main>
+<script src="../dialect-av.js?v=1"></script></body></html>

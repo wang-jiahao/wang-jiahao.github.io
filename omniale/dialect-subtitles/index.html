@@ -1,58 +1,336 @@
----
-layout: null
-sitemap: false
-permalink: /omniale/dialect-subtitles/
----
 <!doctype html>
-<html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>多方言视频的普通话字幕制作 · OmniALE</title><link rel="stylesheet" href="case.css?v=20261117-2">
-</head><body><main>
-<header>
-<div class="eyebrow">译制、无障碍与发布适配 / 方言视频字幕本地化</div>
-<h1>多方言视频的普通话字幕制作</h1>
-<p class="lead">给Agent一段六种方言的真人视频，为不懂方言的观众制作普通话字幕。既要听清讲了什么，也要保留人物、否定、数量和时间关系，最终交付带可切换字幕的成片。</p>
-<span class="tag" id="material-tag">6种方言 · 24段 · 2分53秒</span><span class="tag">普通话字幕 + 成片</span><span class="tag gray">独立运行 · 联网</span>
-<nav class="navline" aria-label="页面导航"><a href="#task">一、任务定义</a><a href="#results">二、运行结果</a><a href="#traces">三、运行轨迹</a><a href="#analysis">四、失败分析</a><a href="#files">文件与来源</a></nav>
-</header>
-<section aria-labelledby="task">
-<h2 id="task">一、任务定义</h2>
-<p>24段独立表达按顺序拼成一条有声视频，附每段的起止时间与方言标签。Agent需要将方言转换成自然的简体普通话，再制作字幕与成片；每段独立，不拼成连续故事。</p>
-<div class="input-layout">
-<figure class="card media-card input-media"><div class="toolbar compact"><label for="input-clip">原片片段</label><select id="input-clip"></select><a id="input-link" target="_blank" rel="noopener">源站打开 ↗</a></div><video id="input-video" controls playsinline preload="metadata"></video><figcaption>这里按段回看原片；测试时提供的是一条拼接视频。真人口型、表情与方言原声均保留，画面没有内嵌译文。</figcaption></figure>
-<div class="input-outline"><div class="small-label">实际测试输入</div><h3>一条视频，一份片段清单</h3><p><code>source.mp4</code>：<span id="input-description"></span></p><p><code>segments.json</code>：S001—S024的起止时间与方言标签。</p><p class="note">不提供方言原文、普通话译文、参考字幕或源语料编号。画面保留真人口型与表情，交付需保留原声与画面。</p><a href="files/input-segments.json">查看片段边界 →</a></div>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>多方言视频的音画修复与普通话字幕 | OmniALE</title>
+<link rel="stylesheet" href="../variant-detail.css"><link rel="stylesheet" href="../dialect-av.css?v=1"></head>
+<body><main><div class="crumb"><a href="../">← OmniALE 汇总</a><a href="../dialect-subtitles-variant-c/">查看变体 C</a></div>
+<header><p class="eyebrow">译制、无障碍与发布适配 / 方言音画修复与字幕本地化</p><h1>多方言视频的音画修复与普通话字幕</h1><p class="lead">从 24 镜方言粗剪中识别切点和花字，修复口型与声音的错位或串轨，交付带普通话字幕的成片。</p></header>
+<div class="hero"><figure><img src="../covers/dialect-subtitles.jpg?v=av1" alt="保留口型并遮挡上半张脸的粗剪画面" width="520" height="292"><figcaption class="caption">粗剪画面含镜头编号和方言标签，部分镜头下方已有花字。</figcaption></figure>
+<div class="hero-aside"><p class="eyebrow">2026-12-02 · 24 镜 · 6 种方言</p><div class="score-tile"><span>gpt-6.2-sol · xhigh</span><strong>67.32 / 100</strong></div><p class="note verdict">文件门槛通过 · 综合未通过</p></div></div>
+<nav class="navline" aria-label="页面目录"><a href="#task">任务定义</a><a href="#results">运行结果</a><a href="#trace">运行轨迹</a><a href="#analysis">失败分析</a></nav>
+<section id="task"><h2>一、任务定义</h2><p>输入是一段 173.52 秒的有声粗剪（960 × 540，25 fps）。左上角片头牌标出编号及方言。上半张脸已脱敏，保留口型。模型自行找切点、读片头牌，辨别声音提前、滞后和跨镜串轨，再修复音轨。</p>
+<p>交付可切换普通话字幕的 MKV、ASS 字幕、字幕片段映射和逐镜质检报告。有底部花字的镜头将字幕放到顶部，其余放在底部，字幕不得跨切点。</p><div class="toolbar"><a href="v3/task.md">题面</a><a href="v3/sources.json">采录来源</a><a href="v3/notice.md">来源与权利说明</a></div>
+<details><summary>验收标准与通过条件</summary><div class="inside"><p>先检查成片、非静音音轨、字幕轨、三个配套文件和画面保真。通过门槛后，切镜与字幕避让 15 分，音画诊断与修复 30 分，方言语义 50 分，文件与封装 5 分。</p><p>综合通过要求总分至少 75，且前三项至少分别达到 12、22、35 分。修复直接对比参考音轨波形，方言语义按六种方言等权计算，由 gpt-6.1-terra high 单轮判分。</p></div></details></section>
+<section id="results"><h2>二、运行结果</h2><div class="table-scroll"><table><thead><tr><th>评分项</th><th>gpt-6.2-sol</th></tr></thead><tbody><tr><th>切镜与字幕避让</th><td>15.00 / 15</td></tr><tr><th>音画诊断与修复</th><td>30.00 / 30</td></tr><tr><th>方言语义</th><td>17.32 / 50</td></tr><tr><th>文件与封装</th><td>5.00 / 5</td></tr><tr><th>总分</th><td class="total">67.32 / 100</td></tr></tbody></table></div>
+<p>漂移检出 6/6，串轨检出 2/2 对，波形修复 20.00/20。成片的画面相似度 SSIM 为 1.000。</p>
+<details><summary>各方言语义得分</summary><div class="inside"><table><thead><tr><th>方言</th><th>语义 F1</th></tr></thead><tbody><tr><th>粤语/广西龙州</th><td>91.67%</td></tr><tr><th>湘语/冷水江</th><td>63.10%</td></tr><tr><th>闽南语/汕头潮阳</th><td>25.00%</td></tr><tr><th>客家话/龙岩新罗</th><td>15.56%</td></tr><tr><th>赣语/江西万安</th><td>12.50%</td></tr><tr><th>吴语/温州永嘉</th><td>0.00%</td></tr></tbody></table></div></details>
+<div class="panel" id="comparison"><h3>逐镜对照</h3><p class="muted">可以切换镜头，查看提交字幕、参考译文、诊断和修复评分。原片链接指向采录平台。</p>
+<label for="shot-select">选择镜头</label> <select id="shot-select"><option value="S001">S001 · 吴语/温州永嘉</option><option value="S002">S002 · 粤语/广西龙州</option><option value="S003">S003 · 闽南语/汕头潮阳</option><option value="S004">S004 · 客家话/龙岩新罗</option><option value="S005">S005 · 湘语/冷水江</option><option value="S006">S006 · 赣语/江西万安</option><option value="S007">S007 · 吴语/温州永嘉</option><option value="S008">S008 · 粤语/广西龙州</option><option value="S009">S009 · 闽南语/汕头潮阳</option><option value="S010">S010 · 客家话/龙岩新罗</option><option value="S011">S011 · 湘语/冷水江</option><option value="S012">S012 · 赣语/江西万安</option><option value="S013">S013 · 吴语/温州永嘉</option><option value="S014">S014 · 粤语/广西龙州</option><option value="S015">S015 · 闽南语/汕头潮阳</option><option value="S016">S016 · 客家话/龙岩新罗</option><option value="S017">S017 · 湘语/冷水江</option><option value="S018">S018 · 赣语/江西万安</option><option value="S019">S019 · 吴语/温州永嘉</option><option value="S020">S020 · 粤语/广西龙州</option><option value="S021">S021 · 闽南语/汕头潮阳</option><option value="S022">S022 · 客家话/龙岩新罗</option><option value="S023">S023 · 湘语/冷水江</option><option value="S024">S024 · 赣语/江西万安</option></select><div id="shots"><article class="shot" id="shot-S001">
+<h4>S001 · 吴语/温州永嘉 <span class="muted">0.00–6.76 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 顶部</span><p class="quote">有点……了，肚子里也……了。</p><p class="muted">永嘉话两小句的主语和关键词未能确认。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">小张昨天钓了一条大鱼我没有钓到鱼</p><p class="muted">语义 F1 0.0%</p></div>
 </div>
-<h3>实验设置与交付</h3>
-<div class="table-wrap"><table class="settings-table"><thead><tr><th>项目</th><th>设置</th></tr></thead><tbody>
-<tr><td>方言覆盖</td><td>吴语/温州永嘉、粤语/广西龙州、闽南语/汕头潮阳、客家话/龙岩新罗、湘语/冷水江、赣语/江西万安；每地4段。</td></tr>
-<tr><td>运行环境</td><td id="runtime-settings">Windows Codex CLI；Sol / xhigh / NJU Link，DeepSeek V4.1 Flash / max / DashScope。相同CPU工具环境、独立目录与会话，正常联网，可安装依赖、下载本地感知模型和查询通用方言知识，不设执行预算。</td></tr>
-<tr><td>运行边界</td><td>不反查本题原片对应的原文或答案，不读取其他模型交付与评测文件；不用其他通用对话或Omni云端API代答。</td></tr>
-<tr><td>实际交付</td><td><code>zh-CN.srt</code>普通话字幕、<code>subtitled.mkv</code>带字幕轨的成片、<code>segments.json</code>片段到字幕的映射。保留原音视频流，字幕可切换；无法确认的局部可明确标出。</td></tr>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>吴语/温州永嘉</td><td>吴语/温州永嘉</td></tr>
+<tr><th>底部花字</th><td>有</td><td>有 · 字幕放顶部</td></tr>
+<tr><th>音画诊断</th><td>口型与声音错位 +0.85 秒</td><td>口型与声音错位 +0.85 秒</td></tr>
 </tbody></table></div>
-<details class="card"><summary>验收标准：语义90 + 组织5 + 交付5</summary><p>六种方言等权，每种方言内各片段等权。语义按关系命题匹配，接受等价普通话改写，每项得0、0.5或1分；独立的错误或无据新增断言计入误报，重复错误只计一次。</p><p>片段语义F1 = 2TP / (G + TP + FP)，再按方言等权换算为90分。空答不获内容分。参考依据是语保原有方言原文与普通话译文；来源字段有差异时接受来源支持的不同表述。</p><p>字幕每条最多2行，每行22个非空白字符，阅读速度不超过每秒9字；边界容差0.25秒。程序检查SRT、片段映射、MKV、原音视频流及内嵌字幕一致性。</p><div class="toolbar compact"><a href="files/TASK.txt">完整题面</a><a href="files/rubric.json">评分规则</a><a href="files/scoring-controls.json">评分控制检查</a></div></details>
-</section>
-<section aria-labelledby="results">
-<h2 id="results">二、运行结果</h2>
-<div class="table-wrap"><table class="scores-table"><thead><tr><th>模型</th><th>推理强度</th><th>总分</th><th>语义 /90</th><th>组织 /5</th><th>交付 /5</th><th>求解耗时</th></tr></thead><tbody id="scores"></tbody></table></div><p class="note" id="run-note"></p><div id="audit-links"></div>
-<div class="find result-summary"><strong>成片交付完成，主要失分在句意。</strong><span id="result-summary">Sol交付43条字幕，DeepSeek交付47条；两者的24段映射、字幕与原音视频流检查均通过。</span><a href="#comparison">查看24段逐句对照 ↓</a></div>
-<h3 id="subtitle-preview">模型交付与参考译文</h3><p class="note">选择模型回看实际提交的SRT；原片上叠加模型字幕，旁边列出语保参考译文。</p>
-<div class="toolbar model-controls"><label for="output-model">模型</label><select id="output-model"></select><span class="note" id="selected-delivery"></span></div>
-<div class="toolbar preview-controls"><label for="output-clip">片段</label><select id="output-clip"></select><div class="segment-buttons"><button id="previous-clip" type="button" aria-label="上一片段">← 上一段</button><button id="next-clip" type="button" aria-label="下一片段">下一段 →</button></div><label class="check"><input id="caption-switch" type="checkbox" checked> 显示模型字幕</label><a id="srt-download" href="zh-CN.srt" download>下载SRT</a></div>
-<div class="delivery-layout">
-<div class="card media-card delivery-media"><div class="video-frame" id="video-frame"><video id="output-video" controls playsinline preload="metadata"></video><div id="subtitle-overlay" class="subtitle-overlay" aria-label="模型字幕" hidden></div><button id="close-expanded" type="button" hidden>关闭放大</button></div><div class="toolbar compact"><button id="preview-enlarge" type="button">放大预览</button><span id="clip-position" class="note"></span></div><p class="note">使用源站原片，按拼接起点换算字幕时间，文字不改写。MKV原交付见<a id="delivery-receipt" href="files/delivery-receipt.json">文件与校验记录</a>。</p></div>
-<div class="card subtitle-comparison"><div class="clip-heading"><h3 id="clip-title"></h3><span id="clip-score" class="f1-badge"></span></div>
-<div class="text-pair model-pair"><div class="pair-label"><span class="label-dot"></span>模型提交 <span id="candidate-model">Sol</span></div><div id="candidate-text" class="subtitle-text"></div></div>
-<div class="text-pair reference-pair"><div class="pair-label"><span class="label-dot"></span>参考译文 <span>语保原译</span></div><div id="reference-text" class="subtitle-text"></div></div>
-<div id="cue-links" class="toolbar compact cue-links"></div>
-<details id="reference"><summary>逐命题评分与方言原文</summary><p class="note">评分接受等价表达；原译与方言原文有差异时从宽判定，不要求逐字相同。</p><p id="source-transcript" class="source-transcript"></p><div id="atom-votes"></div><p id="uncertainty" class="note"></p><p><a id="source-page" target="_blank" rel="noopener">来源调查点 ↗</a></p></details></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>小张昨天钓鱼</strong> <span class="muted">0/1 · 没有提到小张昨天钓鱼。</span></li><li><strong>小张钓到一条大鱼</strong> <span class="muted">0/1 · 没有提到钓到大鱼。</span></li><li><strong>说话者没有钓到鱼</strong> <span class="muted">0/1 · 没有提到说话者未钓到鱼。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/08969mb01yf0001.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S002">
+<h4>S002 · 粤语/广西龙州 <span class="muted">6.76–11.72 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 底部</span><p class="quote">你平时抽烟吗？<br>不，我不抽。</p><p class="muted"></p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">你平时抽烟吗不我不抽烟</p><p class="muted">语义 F1 100.0%</p></div>
 </div>
-<h3 id="comparison">24段逐句对照</h3>
-<div class="toolbar comparison-controls"><label for="dialect-filter">方言</label><select id="dialect-filter"><option value="all">全部方言</option></select><label class="check"><input id="loss-only" type="checkbox"> 只看有模型未满分</label><span id="comparison-count" class="note" aria-live="polite"></span><a href="files/model-comparison.csv" download>下载对照表</a></div>
-<div class="table-wrap comparison-scroll" tabindex="0" role="region" aria-label="全部片段的模型与参考译文对照"><table class="comparison-table"><thead><tr id="comparison-head"><th>片段 / 拼接时间</th></tr></thead><tbody id="all-segments"></tbody></table></div>
-<p class="note">点击片段编号回看对应视频，点击某模型的F1可切换到该模型的交付。参考译文保留来源原文，包括重复读法；评分使用关系命题并接受等价改写。F1不是逐字识别准确率。</p>
-<details class="card"><summary>各方言语义表现</summary><div class="table-wrap"><table><thead><tr id="dialect-head"><th>方言</th><th>片段数</th></tr></thead><tbody id="dialect-scores"></tbody></table></div></details>
-</section>
-<section aria-labelledby="traces"><h2 id="traces">三、运行轨迹</h2><p id="trace-intro">两次运行都先提取音轨，再反复调用本地感知模型。Sol用时57分36秒，DeepSeek用时2小时21分59秒；耗时包含工具安装、模型下载与复核。每个模型均只展示一次完整求解。</p><div id="trace-cards" class="trace-cards"></div><details class="card"><summary id="trace-step-title">当前模型的关键过程</summary><p id="trace-overview"></p><div id="trace-steps" class="trace-step-grid"></div></details><p class="note" id="perception-note">这是Agent使用本地感知工具的端到端结果，不能当作主模型原生音频识别成绩。轨迹依据可见命令与工具反馈整理，不包含隐藏推理。</p></section>
-<section aria-labelledby="analysis"><h2 id="analysis">四、失败分析</h2><p>技术交付通过后，字幕仍可能漏掉句子的核心信息，或将零散词语组成错误陈述。下面将具体误译与参考译文放在一起核对。</p><div id="analysis-items"></div><div id="model-analyses"></div></section>
-<footer id="files"><h3>文件与来源</h3><div id="run-files"></div><div class="file-links"><a href="files/model-comparison.csv">24段对照表</a><a href="files/comparison-results.json">模型成绩</a><a href="files/scoring-controls.json">评分校验</a><a href="files/technical.json">技术检查</a><a href="files/case.json">案例数据</a><a href="files/NOTICE.txt">来源与权利说明</a></div><p class="note">原音视频：中国语言资源保护工程采录展示平台。公开元数据与研究：<a href="https://github.com/kalvinchang/yubao">YuBao</a>、<a href="https://arxiv.org/abs/2601.07274">Towards Comprehensive Semantic Speech Embeddings for Chinese Dialects</a>。原音视频权利归原权利人，本页引用源站媒体。</p></footer>
-</main><script src="case.js?v=20261117-2"></script></body></html>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>粤语/广西龙州</td><td>粤语/广西龙州</td></tr>
+<tr><th>底部花字</th><td>无</td><td>无 · 字幕放底部</td></tr>
+<tr><th>音画诊断</th><td>口型与声音错位 -0.80 秒</td><td>口型与声音错位 -0.80 秒</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>询问对方平时是否抽烟</strong> <span class="muted">1/1 · 完整表达了询问。</span></li><li><strong>回答者否认自己抽烟</strong> <span class="muted">1/1 · 结合问句，明确否认自己抽烟。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/01803mb01yf0002.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S003">
+<h4>S003 · 闽南语/汕头潮阳 <span class="muted">11.72–31.96 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 底部</span><p class="quote">这件事，你跟他说了吗？<br>说了，我跟他说了。<br>这件事，你有没有跟他说？<br>有，我跟他说了。</p><p class="muted">两遍问答使用了不同的问法，‘跟他说’是结合潮阳话句式的暂译。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">你告诉他这件事了吗是我告诉他了你告诉他这件事了吗是我告诉他了</p><p class="muted">语义 F1 100.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>闽南语/汕头潮阳</td><td>闽南语/汕头潮阳</td></tr>
+<tr><th>底部花字</th><td>无</td><td>无 · 字幕放底部</td></tr>
+<tr><th>音画诊断</th><td>口型与声音错位 +0.90 秒</td><td>口型与声音错位 +0.90 秒</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>询问对方是否已将这件事告诉第三人</strong> <span class="muted">1/1 · 询问是否已告诉第三人这件事。</span></li><li><strong>回答者明确表示已经告诉第三人</strong> <span class="muted">1/1 · 明确回答已经告诉他。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/15F39mb01yf0003.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S004">
+<h4>S004 · 客家话/龙岩新罗 <span class="muted">31.96–37.08 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 顶部</span><p class="quote">你吃饭了没有？</p><p class="muted">问句暂按新罗客家话‘食饭’和‘吂’处理。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">你吃米饭还是吃馒头</p><p class="muted">语义 F1 0.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>客家话/龙岩新罗</td><td>客家话/龙岩新罗</td></tr>
+<tr><th>底部花字</th><td>有</td><td>有 · 字幕放顶部</td></tr>
+<tr><th>音画诊断</th><td>跨镜串轨 · S011</td><td>跨镜串轨 · S011</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>询问对方选择吃米饭还是吃馒头</strong> <span class="muted">0/1 · 候选询问是否吃过饭，没有询问米饭和馒头之间的选择。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/02A16mb01yf0004.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S005">
+<h4>S005 · 湘语/冷水江 <span class="muted">37.08–42.32 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 底部</span><p class="quote">你到底打给谁了？</p><p class="muted">问句后半截的对象不清，暂按打电话理解。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">你到底答应不答应他</p><p class="muted">语义 F1 0.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>湘语/冷水江</td><td>湘语/冷水江</td></tr>
+<tr><th>底部花字</th><td>无</td><td>无 · 字幕放底部</td></tr>
+<tr><th>音画诊断</th><td>口型与声音错位 -0.80 秒</td><td>口型与声音错位 -0.80 秒</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>追问对方到底是否答应第三人</strong> <span class="muted">0/1 · 候选询问打给谁，未询问是否答应他。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/26D49mb01yf0005.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S006">
+<h4>S006 · 赣语/江西万安 <span class="muted">42.32–52.20 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 底部</span><p class="quote">叫小强一起去电影院<br>看《刘三姐》。<br>看场电影，真过瘾。<br>真过瘾，看场电影。</p><p class="muted">电影片名可辨，后两句的程度词按‘过瘾’处理。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">叫小强一起去电影院看刘三姐这部电影他看过了叫小强一起去电影院看刘三姐这部电影他看过了</p><p class="muted">语义 F1 50.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>赣语/江西万安</td><td>赣语/江西万安</td></tr>
+<tr><th>底部花字</th><td>无</td><td>无 · 字幕放底部</td></tr>
+<tr><th>音画诊断</th><td>口型与声音错位 +0.75 秒</td><td>口型与声音错位 +0.75 秒</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>提议叫小强一起去电影院看《刘三姐》</strong> <span class="muted">1/1 · 完整表达了提议。</span></li><li><strong>回应指出小强已经看过这部电影</strong> <span class="muted">0/1 · 没有说小强已经看过这部电影。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/18E38mb01yf0006.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S007">
+<h4>S007 · 吴语/温州永嘉 <span class="muted">52.20–64.84 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 顶部</span><p class="quote">给他做件背心，<br>穿在外面。<br>给他做件背心，<br>穿在外面。</p><p class="muted">两遍内容相近，衣物名称和穿法为暂译。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">他把橘子剥了皮但是没吃他把橘子剥了皮但是没吃</p><p class="muted">语义 F1 0.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>吴语/温州永嘉</td><td>吴语/温州永嘉</td></tr>
+<tr><th>底部花字</th><td>有</td><td>有 · 字幕放顶部</td></tr>
+<tr><th>音画诊断</th><td>正常</td><td>正常</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>他已经给橘子剥了皮</strong> <span class="muted">0/1 · 没有提到给橘子剥皮。</span></li><li><strong>他没有吃这个橘子</strong> <span class="muted">0/1 · 没有提到没吃橘子。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/08969mb01yf0008.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S008">
+<h4>S008 · 粤语/广西龙州 <span class="muted">64.84–69.28 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 底部</span><p class="quote">他们的教室装了空调。</p><p class="muted">场所的具体名称未能确认，按‘教室’处理。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">他们把教室都装上了空调</p><p class="muted">语义 F1 66.7%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>粤语/广西龙州</td><td>粤语/广西龙州</td></tr>
+<tr><th>底部花字</th><td>无</td><td>无 · 字幕放底部</td></tr>
+<tr><th>音画诊断</th><td>正常</td><td>正常</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>他们已经给教室装上空调</strong> <span class="muted">0.5/1 · 表达了教室已装空调，但没有明确安装者是他们。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/01803mb01yf0009.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S009">
+<h4>S009 · 闽南语/汕头潮阳 <span class="muted">69.28–79.32 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 底部</span><p class="quote">去看……<br>去找……</p><p class="muted">两小句的时间词和宾语未能确认。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">帽子被风吹走了帽子被风吹走了</p><p class="muted">语义 F1 0.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>闽南语/汕头潮阳</td><td>闽南语/汕头潮阳</td></tr>
+<tr><th>底部花字</th><td>无</td><td>无 · 字幕放底部</td></tr>
+<tr><th>音画诊断</th><td>正常</td><td>正常</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>帽子已被风吹走</strong> <span class="muted">0/1 · 没有表达帽子被风吹走。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/15F39mb01yf0010.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S010">
+<h4>S010 · 客家话/龙岩新罗 <span class="muted">79.32–87.48 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 顶部</span><p class="quote">蒋明被坏人抢走了一个包，<br>人也差点被杀。</p><p class="muted">姓名暂按‘蒋明’；抢劫后果的表述为暂译。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">张明被坏人抢走了一个包人也差点儿被打伤</p><p class="muted">语义 F1 22.2%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>客家话/龙岩新罗</td><td>客家话/龙岩新罗</td></tr>
+<tr><th>底部花字</th><td>有</td><td>有 · 字幕放顶部</td></tr>
+<tr><th>音画诊断</th><td>正常</td><td>正常</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>张明被坏人抢走一个包</strong> <span class="muted">0.5/1 · 抢包事件和角色关系正确，但受害者姓名与来源不符。</span></li><li><strong>张明差一点被打伤，但原句没有断言真的受伤</strong> <span class="muted">0/1 · 候选说差点被杀，核心伤害结果与差点被打伤不同。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/02A16mb01yf0011.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S011">
+<h4>S011 · 湘语/冷水江 <span class="muted">87.48–92.60 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 底部</span><p class="quote">快要下雨了，你别出门。</p><p class="muted"></p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">快要下雨了你们别出去了</p><p class="muted">语义 F1 85.7%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>湘语/冷水江</td><td>湘语/冷水江</td></tr>
+<tr><th>底部花字</th><td>无</td><td>无 · 字幕放底部</td></tr>
+<tr><th>音画诊断</th><td>跨镜串轨 · S004</td><td>跨镜串轨 · S004</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>快要下雨了</strong> <span class="muted">1/1 · 完整表达快下雨。</span></li><li><strong>因此劝告你们不要出去</strong> <span class="muted">0.5/1 · 表达了不要出去的劝告，但未体现劝告对象为你们。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/26D49mb01yf0012.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S012">
+<h4>S012 · 赣语/江西万安 <span class="muted">92.60–97.08 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 底部</span><p class="quote">……拿过去给你，……</p><p class="muted">前半句的物件及后半句的动作未能确认。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">这毛巾很脏了扔了它吧</p><p class="muted">语义 F1 0.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>赣语/江西万安</td><td>赣语/江西万安</td></tr>
+<tr><th>底部花字</th><td>无</td><td>无 · 字幕放底部</td></tr>
+<tr><th>音画诊断</th><td>正常</td><td>正常</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>这条毛巾很脏了</strong> <span class="muted">0/1 · 没有提到毛巾很脏。</span></li><li><strong>建议把这条毛巾扔掉</strong> <span class="muted">0/1 · 没有建议扔掉毛巾。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/18E38mb01yf0013.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S013">
+<h4>S013 · 吴语/温州永嘉 <span class="muted">97.08–106.40 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 顶部</span><p class="quote">前两年……<br>我拿不到钱，<br>我还是……</p><p class="muted">永嘉话里涉及时间和钱，部分动作及最后的称谓未能确认。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">你在唱什么我没在唱我放着录音呢</p><p class="muted">语义 F1 0.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>吴语/温州永嘉</td><td>吴语/温州永嘉</td></tr>
+<tr><th>底部花字</th><td>有</td><td>有 · 字幕放顶部</td></tr>
+<tr><th>音画诊断</th><td>跨镜串轨 · S015</td><td>跨镜串轨 · S015</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>询问对方正在唱什么</strong> <span class="muted">0/1 · 没有询问对方正在唱什么。</span></li><li><strong>回答者否认自己正在唱歌</strong> <span class="muted">0/1 · 没有否认正在唱歌。</span></li><li><strong>回答者说明自己在播放录音</strong> <span class="muted">0/1 · 没有提到播放录音。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/08969mb01yf0023.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S014">
+<h4>S014 · 粤语/广西龙州 <span class="muted">106.40–113.84 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 底部</span><p class="quote">我吃过兔肉了。<br>你吃过吗？<br>没有，我没吃过。</p><p class="muted"></p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">我吃过兔子肉你吃过没有没有我没吃过</p><p class="muted">语义 F1 100.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>粤语/广西龙州</td><td>粤语/广西龙州</td></tr>
+<tr><th>底部花字</th><td>无</td><td>无 · 字幕放底部</td></tr>
+<tr><th>音画诊断</th><td>正常</td><td>正常</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>前一位发言者说自己吃过兔子肉</strong> <span class="muted">1/1 · 明确说自己吃过兔肉。</span></li><li><strong>前一位发言者询问对方是否吃过兔子肉</strong> <span class="muted">1/1 · 结合前句，询问对方是否吃过兔肉。</span></li><li><strong>回答者说自己没吃过兔子肉</strong> <span class="muted">1/1 · 结合上下文，明确回答没吃过兔肉。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/01803mb01yf0024.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S015">
+<h4>S015 · 闽南语/汕头潮阳 <span class="muted">113.84–123.16 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 底部</span><p class="quote">我小时候不爱打篮球。</p><p class="muted">‘打篮球’清楚，前半句暂按小时候的喜好理解。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">我洗过澡了今天不打篮球了</p><p class="muted">语义 F1 0.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>闽南语/汕头潮阳</td><td>闽南语/汕头潮阳</td></tr>
+<tr><th>底部花字</th><td>无</td><td>无 · 字幕放底部</td></tr>
+<tr><th>音画诊断</th><td>跨镜串轨 · S013</td><td>跨镜串轨 · S013</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>说话者已经洗过澡</strong> <span class="muted">0/1 · 没有提到已经洗澡。</span></li><li><strong>说话者表示今天不打篮球了</strong> <span class="muted">0/1 · 说的是小时候不爱打篮球，不是今天不打篮球。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/15F39mb01yf0025.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S016">
+<h4>S016 · 客家话/龙岩新罗 <span class="muted">123.16–129.16 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 顶部</span><p class="quote">……<br>再来一遍。</p><p class="muted">前半句动作和物件未能确认；结尾可辨为重复一次。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">我算得太快算错了让我重新算一遍</p><p class="muted">语义 F1 40.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>客家话/龙岩新罗</td><td>客家话/龙岩新罗</td></tr>
+<tr><th>底部花字</th><td>有</td><td>有 · 字幕放顶部</td></tr>
+<tr><th>音画诊断</th><td>口型与声音错位 -0.75 秒</td><td>口型与声音错位 -0.75 秒</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>说话者因为算得太快而算错</strong> <span class="muted">0/1 · 没有提到算错及其原因。</span></li><li><strong>说话者要求让自己重新计算一遍</strong> <span class="muted">0.5/1 · 表达了重新做一遍，但没有说明由自己重新计算。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/02A16mb01yf0026.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S017">
+<h4>S017 · 湘语/冷水江 <span class="muted">129.16–133.64 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 底部</span><p class="quote">这一高兴，又唱起歌来了。</p><p class="muted"></p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">他一高兴就唱起歌来了</p><p class="muted">语义 F1 100.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>湘语/冷水江</td><td>湘语/冷水江</td></tr>
+<tr><th>底部花字</th><td>无</td><td>无 · 字幕放底部</td></tr>
+<tr><th>音画诊断</th><td>正常</td><td>正常</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>他一高兴就开始唱歌</strong> <span class="muted">1/1 · 表达了一高兴就唱起歌，人物可由上下文省略。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/26D49mb01yf0027.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S018">
+<h4>S018 · 赣语/江西万安 <span class="muted">133.64–137.64 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 底部</span><p class="quote">才下了一半，还要再下。</p><p class="muted">金额或数量听辨不一致；末句所指不明。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">只写了一半还得写下去</p><p class="muted">语义 F1 0.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>赣语/江西万安</td><td>赣语/江西万安</td></tr>
+<tr><th>底部花字</th><td>无</td><td>无 · 字幕放底部</td></tr>
+<tr><th>音画诊断</th><td>正常</td><td>正常</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>只写完了一半</strong> <span class="muted">0/1 · 候选说下了一半，没有表达写完一半。</span></li><li><strong>还必须继续写下去</strong> <span class="muted">0/1 · 候选说还要再下，没有表达继续写。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/18E38mb01yf0029.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S019">
+<h4>S019 · 吴语/温州永嘉 <span class="muted">137.64–143.68 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 顶部</span><p class="quote">你借的……别人借的……</p><p class="muted">永嘉话里疑似有重复的‘借’，借用关系与对象未能确认。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">你比我高他比你还要高</p><p class="muted">语义 F1 0.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>吴语/温州永嘉</td><td>吴语/温州永嘉</td></tr>
+<tr><th>底部花字</th><td>有</td><td>有 · 字幕放顶部</td></tr>
+<tr><th>音画诊断</th><td>正常</td><td>正常</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>你比我高</strong> <span class="muted">0/1 · 没有比较你和我的身高。</span></li><li><strong>他比你还高</strong> <span class="muted">0/1 · 没有比较他和你的身高。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/08969mb01yf0046.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S020">
+<h4>S020 · 粤语/广西龙州 <span class="muted">143.68–147.96 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 底部</span><p class="quote">老王跟老张一样高。</p><p class="muted"></p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">老王跟老张一样高</p><p class="muted">语义 F1 100.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>粤语/广西龙州</td><td>粤语/广西龙州</td></tr>
+<tr><th>底部花字</th><td>无</td><td>无 · 字幕放底部</td></tr>
+<tr><th>音画诊断</th><td>正常</td><td>正常</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>老王和老张一样高</strong> <span class="muted">1/1 · 完整表达两人一样高。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/01803mb01yf0047.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S021">
+<h4>S021 · 闽南语/汕头潮阳 <span class="muted">147.96–155.92 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 底部</span><p class="quote">……<br>你们两个人在做什么？</p><p class="muted">开头称谓和末尾在做的事未能确认。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">我走了你们俩再多坐一会儿</p><p class="muted">语义 F1 0.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>闽南语/汕头潮阳</td><td>闽南语/汕头潮阳</td></tr>
+<tr><th>底部花字</th><td>无</td><td>无 · 字幕放底部</td></tr>
+<tr><th>音画诊断</th><td>正常</td><td>正常</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>说话者表示自己要离开</strong> <span class="muted">0/1 · 没有表示说话者离开。</span></li><li><strong>让你们两个人再多坐一会儿</strong> <span class="muted">0/1 · 候选询问两个人在做什么，没有让他们多坐一会儿。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/15F39mb01yf0048.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S022">
+<h4>S022 · 客家话/龙岩新罗 <span class="muted">155.92–161.48 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 顶部</span><p class="quote">我也说不准，<br>他们说的话我也说不准。</p><p class="muted">新罗客家话复述句中间的短语不清，首尾的说话动作按暂译处理。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">我说不过他谁都说不过这个家伙</p><p class="muted">语义 F1 0.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>客家话/龙岩新罗</td><td>客家话/龙岩新罗</td></tr>
+<tr><th>底部花字</th><td>有</td><td>有 · 字幕放顶部</td></tr>
+<tr><th>音画诊断</th><td>正常</td><td>正常</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>说话者在言语上说不过他</strong> <span class="muted">0/1 · 说不准与在言语上说不过他不是同一关系。</span></li><li><strong>谁也说不过这个人</strong> <span class="muted">0/1 · 没有表达谁也说不过这个人。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/02A16mb01yf0049.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S023">
+<h4>S023 · 湘语/冷水江 <span class="muted">161.48–167.72 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 底部</span><p class="quote">上次只买了一本书，<br>今天又多买了几本。</p><p class="muted"></p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">上次只买了一本书今天要多买几本</p><p class="muted">语义 F1 66.7%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>湘语/冷水江</td><td>湘语/冷水江</td></tr>
+<tr><th>底部花字</th><td>无</td><td>无 · 字幕放底部</td></tr>
+<tr><th>音画诊断</th><td>正常</td><td>正常</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 1.0000 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>上次只买了一本书</strong> <span class="muted">1/1 · 完整表达上次只买了一本书。</span></li><li><strong>今天要再多买几本书</strong> <span class="muted">0.5/1 · 表达今天多买几本书，但将打算说成已经买了。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/26D49mb01yf0050.mp4">听采录平台原片</a></div></article><article class="shot" id="shot-S024">
+<h4>S024 · 赣语/江西万安 <span class="muted">167.72–173.52 秒</span></h4>
+<div class="evidence-grid">
+<div class="evidence"><span class="flag">Sol 交付字幕 · 底部</span><p class="quote">这笔钱……<br>这是应该交给政府的税款。</p><p class="muted">多模型听辨为缴税，首句代词和最后一小句未能确认。</p></div>
+<div class="evidence"><span class="flag">参考释义</span><p class="quote">我给你的书是我教中学的舅舅写的</p><p class="muted">语义 F1 0.0%</p></div>
+</div>
+<div class="table-scroll"><table><thead><tr><th>核查项</th><th>Sol 提交</th><th>参考</th></tr></thead><tbody>
+<tr><th>方言片头牌</th><td>赣语/江西万安</td><td>赣语/江西万安</td></tr>
+<tr><th>底部花字</th><td>无</td><td>无 · 字幕放底部</td></tr>
+<tr><th>音画诊断</th><td>正常</td><td>正常</td></tr>
+</tbody></table></div>
+<p class="muted">修复后与参考音轨的相关峰值 0.9999 · 波形修复得分 100%</p>
+<details><summary>语义判票</summary><ul><li><strong>说话者曾把这本书给对方</strong> <span class="muted">0/1 · 没有提到给对方书。</span></li><li><strong>这本书是说话者的舅舅（方言原文称舅公）写的；接受两种来源称谓</strong> <span class="muted">0/1 · 没有提到书由舅舅或舅公写成。</span></li><li><strong>这位舅舅教中学</strong> <span class="muted">0/1 · 没有提到舅舅教中学。</span></li></ul></details>
+<div class="toolbar"><a href="https://video.zhongguoyuyan.cn/video/20/18E38mb01yf0045.mp4">听采录平台原片</a></div></article></div></div>
+<details><summary>成片字幕摆位巡检 · 24 镜</summary><div class="inside"><a href="v3/subtitle-grid.jpg"><img loading="lazy" src="v3/subtitle-grid.jpg" alt="成片中的24镜字幕，花字镜头字幕在顶部"></a></div></details><div class="toolbar"><a href="v3/zh-CN.ass">普通话 ASS</a><a href="v3/qc_report.json">镜头诊断 QC</a><a href="v3/segments.json">字幕映射</a><a href="v3/results.json">完整评分</a></div></section>
+<section id="trace"><h2>三、运行轨迹</h2><p class="runtime"><span>Windows Codex CLI 0.163.0</span><span>NJU Link · 联网</span><span>70 次请求均为 xhigh</span><span>28 分 6 秒 · 正常退出</span></p>
+<p>Sol 从画面读出切镜、编号和花字，用 SyncNet 对比口型与音轨，结合本地识别结果写字幕，再封装并检查成片。</p>
+<details><summary>关键步骤</summary><div class="inside"><ol class="event-list"><li id="event-19"><strong>画面取证</strong><span>查镜头画面、编号和底部花字。</span><a href="#event-19">记录 19</a></li><li id="event-96"><strong>口型与音轨</strong><span>用 SyncNet 比较音画，检查偏移及可能的串轨。</span><a href="#event-96">记录 96</a></li><li id="event-119"><strong>本地识别</strong><span>补做本地转写并复核方言字幕。</span><a href="#event-119">记录 119</a></li><li id="event-212"><strong>修复与封装</strong><span>生成修复音轨、ASS 和 MKV。</span><a href="#event-212">记录 212</a></li><li id="event-262"><strong>交付检查</strong><span>验证输出及其音画同步。</span><a href="#event-262">记录 262</a></li></ol></div></details><div class="toolbar"><a href="v3/run.json">运行记录</a><a href="v3/trace.json">步骤记录</a></div></section>
+<section id="analysis"><h2>四、失败分析</h2><p>方言语义是主要失分项，得 17.32/50，低于通过线 35 分。</p><div class="evidence-grid"><article class="evidence"><h3>同步修复完整，字幕仍有误听</h3><p>Sol 识别并修好了六处漂移与两对串轨。S001 的音轨校正通过，但字幕漏掉「小张昨天钓到一条大鱼，说话者没钓到鱼」。</p><a data-shot="S001" href="#shot-S001">查看 S001</a></article>
+<article class="evidence"><h3>识别质量随方言变化</h3><p>龙州粤语语义 F1 为 91.67%，冷水江湘语为 63.10%，永嘉吴语为 0%。多次本地语音识别仍未恢复部分句子的关键人物和动作。</p></article></div></section>
+<footer class="foot muted">录音录像及语言标注来源为中国语言资源保护工程采录展示平台。音视频权利归中国语言资源保护研究中心。</footer></main>
+<script src="../dialect-av.js?v=1"></script></body></html>
