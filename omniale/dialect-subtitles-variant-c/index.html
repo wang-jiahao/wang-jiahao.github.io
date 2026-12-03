@@ -4,7 +4,7 @@
 <body><main><div class="crumb"><a href="../">← OmniALE 汇总</a><a href="../dialect-subtitles/">查看原版</a></div>
 <header><p class="eyebrow">译制、无障碍与发布适配 / 方言音画修复与字幕本地化</p><h1>多方言视频的音画修复与普通话字幕 · 变体 C</h1><p class="lead">从 24 镜方言粗剪中识别切点和花字，修复口型与声音的错位或串轨，交付带普通话字幕的成片。</p></header>
 <div class="hero"><figure><img src="../covers/dialect-subtitles-variant-c.jpg?v=av1" alt="保留口型并遮挡上半张脸的粗剪画面" width="520" height="292"><figcaption class="caption">粗剪画面含镜头编号和方言标签，部分镜头下方已有花字。</figcaption></figure>
-<div class="hero-aside"><p class="eyebrow">2026-12-02 · 24 镜 · 6 种方言</p><div class="score-tile"><span>gpt-6.2-sol · xhigh</span><strong>67.36 / 100</strong></div><p class="note verdict">文件门槛通过 · 综合未通过</p></div></div>
+<div class="hero-aside"><p class="eyebrow">2026-12-02 · 24 镜 · 6 种方言</p><div class="score-tile"><span>gpt-6.2-sol</span><strong>40.52</strong></div><p class="note verdict">文件门槛通过 · 综合未通过</p></div></div>
 <nav class="navline" aria-label="页面目录"><a href="#task">任务定义</a><a href="#results">运行结果</a><a href="#trace">运行轨迹</a><a href="#analysis">失败分析</a></nav>
 <section id="task"><h2>一、任务定义</h2>
 <div class="input-file"><span class="file-format" aria-hidden="true">MP4</span><div><h3>输入文件 <code>rough_cut.mp4</code></h3>
@@ -25,7 +25,7 @@
 <figure><figcaption><span class="media-role">输入</span> <code>rough_cut.mp4</code></figcaption><video class="preview-video" controls playsinline preload="none" poster="v3/preview/S016.jpg" aria-label="S016 输入粗剪"><source src="v3/preview/S016-input.mp4" type="video/mp4"></video></figure>
 <figure><figcaption><span class="media-role output-role">输出</span> <code>repaired_subtitled.mkv</code></figcaption><video class="preview-video" controls playsinline preload="none" poster="v3/preview/S016.jpg" aria-label="S016 Sol 交付成片"><source src="v3/preview/S016-output.mp4" type="video/mp4"><track src="v3/preview/S016.vtt" label="普通话 · Sol 提交" kind="subtitles" srclang="zh" default></video></figure>
 </div><div class="preview-links"><span>右侧播放器可切换 Sol 字幕。</span><a data-shot="S016" href="#shot-S016">查看这镜的字幕和诊断 →</a></div></div></div><div class="toolbar"><a href="v3/sources.json">采录来源</a><a href="v3/notice.md">来源与权利说明</a></div>
-<details><summary>验收标准与通过条件</summary><div class="inside"><p>先检查成片、非静音音轨、字幕轨、三个配套文件和画面保真。通过门槛后，切镜与字幕避让 15 分，音画诊断与修复 30 分，方言语义 50 分，文件与封装 5 分。</p><p>综合通过要求总分至少 75，且前三项至少分别达到 12、22、35 分。修复直接对比参考音轨波形，方言语义按六种方言等权计算，由 gpt-6.1-terra high 单轮判分。</p></div></details></section>
+<details><summary>验收标准与计分</summary><div class="inside"><p>先检查成片、非静音音轨、字幕轨、三个配套文件和画面保真。通过文件门槛后，语义比例乘以音画修复与画面封装系数。<a href="#scoring-method">查看新版计分方法</a></p></div></details></section>
 <section id="results"><h2>二、运行结果</h2>
 <!-- dec03-regrade:start -->
 <style>

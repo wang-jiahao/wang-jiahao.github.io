@@ -83,7 +83,7 @@ figcaption{color:var(--muted);font-size:12.5px;margin-top:5px}
 </table></div>
 <p class="note">区间 IoU ≥ 0.5 或两端误差均 ≤0.2 秒；类别、人物归属及事件引用需匹配。人物 ID 按匿名一对一映射判定。可用 <code>unresolved</code> 弃答，该题不得分。</p>
 </details>
-<details class="card" id="acceptance-criteria"><summary>验收标准：内容 50 ＋ 实现 48 ＋ 审查 2</summary>
+<details class="card" id="acceptance-criteria"><summary>旧版验收标准（R3）</summary>
 <div class="table-scroll"><table><tr><th>桶</th><th>权重</th><th>怎么算</th></tr>
 <tr><td><b>类别时序 F1</b></td><td class="num">12</td><td>每 100ms 判断哪些类别正在发声，<b>宏平均</b>——每类等权，漏掉或虚报稀有类别都明显扣分</td></tr>
 <tr><td><b>类别＋方向 F1</b></td><td class="num">12</td><td>每 100ms 对活跃预测与真值做一对一最大匹配，类别相同且三维球面角误差 ≤25° 才算匹配</td></tr>
