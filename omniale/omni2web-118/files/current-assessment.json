@@ -1,0 +1,44 @@
+{
+  "task_id": "omni2web-118",
+  "version": "omni2web-118-det-v5",
+  "assessment": "existing-deliverables-regraded",
+  "judge": null,
+  "description": "22 项全部由浏览器断言，最后乘无损系数",
+  "gate": "Chromium 成功加载、正文可见，且没有致命 JavaScript 错误。",
+  "method": [
+    [
+      "目标定位 · 20%",
+      "核查被编辑的元素是否为指令指定的对象。"
+    ],
+    [
+      "实际修改 · 55%",
+      "用 Chromium 检查最终 DOM、计算样式、交互和资源是否符合本步指令。"
+    ],
+    [
+      "撤回与修订 · 25%",
+      "检查要求撤回的改动是否恢复，且其他改动仍保留。修订须通过实际改动门控。三项加权后乘以无损系数。"
+    ],
+    [
+      "资源等价",
+      "指定背景图可用经内容核验的等价本地资源替换。"
+    ]
+  ],
+  "rows": [
+    {
+      "model": "gpt-6.1-sol",
+      "score": 47.26,
+      "metrics": {}
+    },
+    {
+      "model": "gpt-6-astra",
+      "score": 44.01,
+      "metrics": {}
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "score": 23.71,
+      "metrics": {}
+    }
+  ],
+  "findings": "Sol 与 Astra 各命中 15/22 项，Sol 的无损系数为 0.800，Astra 为 0.745。最终分同时反映改动质量和顺手改坏的内容。"
+}

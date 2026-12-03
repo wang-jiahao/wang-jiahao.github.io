@@ -1,0 +1,42 @@
+{
+  "task_id": "omni2web-464",
+  "version": "omni2web-464-det-v3-gemini4",
+  "assessment": "existing-deliverables-regraded",
+  "judge": {
+    "model": "gemini-4-hydrogen",
+    "thinking_level": "HIGH"
+  },
+  "description": "26 项中 24 项由浏览器核验，2 项由截图裁判核验",
+  "gate": "Chromium 成功加载、正文可见，且没有致命 JavaScript 错误。",
+  "method": [
+    [
+      "目标定位 · 20%",
+      "核查被编辑的元素是否为指令指定的对象。"
+    ],
+    [
+      "实际修改 · 55%",
+      "用 Chromium 检查最终 DOM、计算样式、交互和资源是否符合本步指令。"
+    ],
+    [
+      "撤回与修订 · 25%",
+      "检查要求撤回的改动是否恢复，且其他改动仍保留。修订须通过实际改动门控。三项加权后乘以无损系数。"
+    ],
+    [
+      "皮革纹理截图",
+      "Playwright 截取指定元素；程序先排除与原图几乎相同的结果，再由 Gemini 4 Hydrogen 判断是否为深棕色皮革纹理特写。"
+    ]
+  ],
+  "rows": [
+    {
+      "model": "gpt-6.2-sol",
+      "score": 63.35,
+      "metrics": {}
+    },
+    {
+      "model": "DeepSeek V4.1 Flash",
+      "score": 24.12,
+      "metrics": {}
+    }
+  ],
+  "findings": "Sol 命中 20/26 项、无损系数 0.879；DeepSeek 命中 17/26 项、无损系数 0.364。可用同一页面的交付截图对比指定修改与周边布局。"
+}

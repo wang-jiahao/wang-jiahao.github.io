@@ -1,12 +1,6 @@
----
-layout: null
-sitemap: false
-permalink: /omniale/roomsound/
----
-<!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="noindex,nofollow" name="robots"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>OmniALE 案例：把一间吵闹房间的录音做成可转头的播放器</title>
-<style>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>把一间吵闹房间的录音做成可转头的播放器 · OmniALE</title><meta name="description" content="把一间吵闹房间的录音做成可转头的播放器。任务说明、交付示例与当前评分。">
+<meta content="noindex,nofollow" name="robots"/><style>
 :root{--bg:#f4f3ee;--paper:#fffefa;--ink:#172c32;--muted:#647374;--line:#d9deda;--accent:#166f68;--soft:#e4efea;--warm:#b97131}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.65}
 main{max-width:1180px;margin:auto;padding:36px 40px 90px}
@@ -45,140 +39,79 @@ figcaption{color:var(--muted);font-size:12.5px;margin-top:5px}
 .media-grid h4{margin:0 0 8px}.media-grid audio{display:block;margin:8px 0 12px}.media-grid details{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
 .media-downloads{display:flex;flex-wrap:wrap;gap:7px 16px;margin:10px 0 0;font-size:13px}.media-grid .note{margin:7px 0}.model-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.model-grid figure{margin:0;min-width:0}
 @media(max-width:820px){.media-grid,.model-grid{grid-template-columns:1fr}}
-</style><style id="editorial-style">.editorial-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.editorial-card{background:var(--paper,#fffefa);border:1px solid var(--line,#d9deda);border-radius:8px;padding:16px;margin:10px 0}.editorial-card h3{margin:0 0 8px}.editorial-links{display:flex;flex-wrap:wrap;gap:12px;font-size:12px}.editorial-finding{border-top:1px solid var(--line,#d9deda);padding-top:12px;margin:26px 0}.editorial-finding p{line-height:1.85}.editorial-note{font-size:13px;color:var(--muted,#647374)}</style></head><body><main>
-<div class="eyebrow">OMNIALE · 音频后期与声音工程 · 空间声音与交互播放器</div>
-<h1>把一间吵闹房间的录音做成可转头的播放器</h1>
-<p class="lead">用一分钟全景录像和空间录音，制作能转头看、转头听的播放器，并标出声音发生的时间、方向和人物。</p>
-<span class="tag">STARSS23</span><span class="tag">60 秒 · 360° 全景 + 四通道 FOA</span><span class="tag">声音事件推断 · 标注修订</span>
-<h2>一、任务定义</h2>
-<p>从音视频中推断声音事件，支持按事件跳转、人物跟随和标注修订。转动视角时，声音方向同步变化。</p>
-<h3 id="materials">任务素材</h3>
-<div class="media-grid">
-<figure class="card"><video controls="" id="scene-video" playsinline="" poster="assets/scene-poster.jpg" preload="metadata"><source src="media/scene.mp4" type="video/mp4"/>浏览器无法播放时，可下载 MP4 查看。</video><figcaption>60 秒无声全景录像，1920×960，15fps。</figcaption><div class="media-downloads"><a download="" href="media/scene.mp4">下载 MP4 · 10.0 MB</a></div></figure>
-<div class="card"><h4>录音试听 · 固定朝向立体声</h4><audio controls="" id="scene-audio" preload="metadata"><source src="media/scene-stereo.wav" type="audio/wav"/>浏览器无法播放时，可下载 WAV 试听。</audio><p class="note">与录像同步。四通道 FOA 录音编码空间方向；立体声预览用于耳机试听。</p>
-<div class="media-downloads"><a download="" href="media/scene-foa.wav">下载四通道 FOA WAV · 11.5 MB</a><a download="" href="media/scene-stereo.wav">下载立体声 WAV · 5.8 MB</a><a download="" href="media/scene-mono.wav">下载单声道 WAV · 2.9 MB</a></div>
-<details><summary>播放四通道 FOA 原始 WAV</summary><audio controls="" id="scene-foa" preload="none"><source src="media/scene-foa.wav" type="audio/wav"/>可下载四通道 WAV。</audio><p class="note">四个通道保留声音方向编码；直接播放不等同题目规定的转头解码。</p></details></div>
-</div>
-<p class="note">素材：<a href="https://zenodo.org/records/7880637">STARSS23</a>，<code>fold4_room24_mix014</code> 第 50–110 秒；人脸已由数据集作者模糊处理。FOA 为 24kHz，通道顺序 W,Y,Z,X。</p>
-<h3>交付要求</h3>
-<div class="table-scroll"><table><tr><th>交付物</th><th>内容</th></tr>
-<tr><td><code>events.json</code></td><td>声音类别、起止时间、人物归属和方向轨迹</td></tr>
-<tr><td><code>reviews.json</code></td><td>十道媒体推断题的答案与事件引用</td></tr>
-<tr><td><code>index.html</code> 等</td><td>全景播放器：FOA 实时解码、标记与时间线、筛选与人物跟随、标注编辑、撤销重做和导入导出</td></tr>
-<tr><td><code>evidence.md</code></td><td>证据来源，区分观察与推断</td></tr>
-</table></div>
-<details class="card" id="inference-questions"><summary>十道推断题与标准答案</summary>
-<p class="note">标准答案依据官方标注，仅用于评测。</p>
-<div class="table-scroll"><table><tr><th>　</th><th>问题</th><th>标准答案</th></tr>
-<tr><td class="num">q1</td><td>两个不同的人<b>同时笑</b>的第一个瞬间</td><td class="num">16.4–16.6s</td></tr>
-<tr><td class="num">q2</td><td>两个不同的人<b>同时鼓掌</b>的第一段</td><td class="num">46.9–50.3s</td></tr>
-<tr><td class="num">q3</td><td>同一个人<b>一边鼓掌一边笑</b>的第一段</td><td class="num">45.7–48.8s</td></tr>
-<tr><td class="num">q4</td><td>全片<b>最长的一段连续说话</b></td><td class="num">7.1–15.0s</td></tr>
-<tr><td class="num">q5</td><td>第一次<b>至少五个声源同时</b>响着的区间</td><td class="num">11.2–15.0s</td></tr>
-<tr><td class="num">q6</td><td>铃声与笑声重叠的第一段</td><td class="num">12.4–16.1s</td></tr>
-<tr><td class="num">q7</td><td>铃声与<b>另外两人同时说话</b>重叠的第一段</td><td class="num">11.2–12.4s</td></tr>
-<tr><td class="num">q8</td><td>两个不同的人<b>同时说话</b>的第一个瞬间</td><td class="num">3.5–3.8s</td></tr>
-<tr><td class="num">q9</td><td>两个<b>贯穿全片的背景声</b>同时在响的区间</td><td class="num">0–60s</td></tr>
-<tr><td class="num">q10</td><td>最后一次鼓掌结束<b>之后</b>的第一段说话</td><td class="num">54.0–55.1s</td></tr>
-</table></div>
-<p class="note">区间 IoU ≥ 0.5 或两端误差均 ≤0.2 秒；类别、人物归属及事件引用需匹配。人物 ID 按匿名一对一映射判定。可用 <code>unresolved</code> 弃答，该题不得分。</p>
-</details>
-<details class="card" id="acceptance-criteria"><summary>旧版验收标准（R3）</summary>
-<div class="table-scroll"><table><tr><th>桶</th><th>权重</th><th>怎么算</th></tr>
-<tr><td><b>类别时序 F1</b></td><td class="num">12</td><td>每 100ms 判断哪些类别正在发声，<b>宏平均</b>——每类等权，漏掉或虚报稀有类别都明显扣分</td></tr>
-<tr><td><b>类别＋方向 F1</b></td><td class="num">12</td><td>每 100ms 对活跃预测与真值做一对一最大匹配，类别相同且三维球面角误差 ≤25° 才算匹配</td></tr>
-<tr><td><b>分段不变覆盖度</b></td><td class="num">8</td><td>按真值事件算召回＋按时长加权算精确率。<b>合理地拆分一段不扣分</b>，虚假地把两段连成一段、重复报同一个源才扣</td></tr>
-<tr><td><b>跨活动人物 IDF1</b></td><td class="num">8</td><td>同一个人的说话、笑、鼓掌要归到同一个人物轨；用最优匿名一对一映射评，不要求 ID 字面相同</td></tr>
-<tr><td><b>十道推断题</b></td><td class="num">10</td><td>每题 1 分</td></tr>
-<tr><td><b>基础播放器</b></td><td class="num">22</td><td>浏览器实测：全景投影与拖动、标记几何与隐藏、事件导航、筛选、播放/拖动/循环、<b>真实 PCM 解码</b>、音画同步、响应式</td></tr>
-<tr><td><b>人物筛选 ＋ Follow</b></td><td class="num">5</td><td>选中某人并开启跟随后，视角要跟着他当前活动的方向走，跨 ±180° 接缝也要对</td></tr>
-<tr><td><b>书签导航</b></td><td class="num">3</td><td>点一条书签要暂停、跳到中点、转向对应人物</td></tr>
-<tr><td><b>标注修订工作台</b></td><td class="num">18</td><td>字段编辑与校验、拖动标记改轨迹关键帧、<b>原子撤销重做</b>、派生视图与书签失效、导入导出与刷新持久化</td></tr>
-<tr><td><b>证据与可用性审查</b></td><td class="num">2</td><td>有据可溯、推断校准、桌面与手机可用性，各 0.5</td></tr>
-</table></div>
-<p class="note">使用已知四通道探针信号，测量不同朝向的解码幅度。解码公式：<code>L=0.5*(W−X·sin a+Y·cos a)</code>，<code>R=0.5*(W+X·sin a−Y·cos a)</code>。筛选只影响标记与时间线。</p>
-</details>
-<h2 id="codex-results">二、运行结果</h2>
-<!-- dec03-regrade:start -->
-<style>
-#scoring-method {margin: 1rem 0 1.25rem; border: 1px solid #8795a655; border-radius: 12px; padding: 0.9rem 1rem; min-width: 0;}
-#scoring-method > summary {cursor: pointer; color: inherit; line-height: 1.5;}
-#scoring-method .scoring-lead {display: block; margin: 0.3rem 0 0; font-size: 0.93em; font-weight: normal;}
-#scoring-method .scoring-items {margin: 0.75rem 0 0;}
-#scoring-method .scoring-items > div {border-top: 1px solid #8795a655; padding: 0.6rem 0;}
-#scoring-method dt {font-weight: 650;}
-#scoring-method dt span {display: inline-block; margin-inline-start: 0.5rem; font-size: 0.88em; font-weight: 500;}
-#scoring-method dd {margin: 0.25rem 0 0; line-height: 1.65; overflow-wrap: anywhere;}
-#scoring-method .scoring-note {margin: 0.6rem 0 0; font-size: 0.92em; line-height: 1.65;}
-.dec03-score {margin:1rem 0 1.5rem}
-.dec03-score .dec03-version {font-weight:650}
-.dec03-table {overflow-x:auto;margin:.6rem 0}
-.dec03-table table {width:100%;font-variant-numeric:tabular-nums;margin:0}
-.dec03-table th[scope="row"] {text-align:left}
-.dec03-table small {display:block;font-weight:normal}
-.dec03-archive {margin:1rem 0;padding:.75rem .9rem;border:1px solid #8795a655;border-radius:12px;min-width:0}
-.dec03-archive > summary {cursor:pointer}
-</style>
-<div class="dec03-score" id="current-results">
-<p class="dec03-version">roomsound-v5-seld-primary</p>
-<div class="dec03-table"><table><thead><tr><th scope="col">模型</th><th scope="col">新版得分</th><th scope="col">对应旧评分</th><th scope="col">工程乘数</th></tr></thead><tbody><tr><th scope="row">gpt-6.1-sol</th><td><strong>46.34</strong></td><td>74.12</td><td>1.00</td></tr><tr><th scope="row">gpt-6-astra</th><td><strong>43.88</strong></td><td>72.81</td><td>1.00</td></tr><tr><th scope="row">gpt-6.1-terra</th><td><strong>15.59</strong></td><td>57.52</td><td>1.00</td></tr></tbody></table></div>
-<details id="scoring-method">
-<summary><strong>新版评分方法</strong><span class="scoring-lead">主要评空间声事件。工程分低于原 48 分的一半归零，其余情况用工程得分比例作为乘数。</span></summary>
-<dl class="scoring-items"><div><dt>空间感知 · 75 分</dt><dd>瞬态声音类别的时间宏 F1 计 15（铃声、鼓掌、笑声、说话），联合方位 F1（25°）计 25，事件段覆盖 15，人物 IDF1 计 20。</dd></div><div><dt>审阅 · 25 分</dt><dd>原审阅语义分占 20，证据说明裁判占 5。保留原 R3 判定数据。</dd></div></dl>
-</details>
-<p class="note">原运行的交付、轨迹和旧版判定证据保留供对照。 <a href="files/scoring-20261203.json">下载新版分数与权重 JSON</a></p>
-</div>
-<!-- dec03-regrade:end -->
-
-<details class="dec03-archive"><summary>历史评分与结果</summary>
-<!-- scoring-method:start -->
-<style>#historical-scoring-method {margin: 1rem 0 1.25rem; border: 1px solid #8795a655; border-radius: 12px; padding: 0.9rem 1rem; min-width: 0;}
-#historical-scoring-method > summary {cursor: pointer; color: inherit; line-height: 1.5;}
-#historical-scoring-method .scoring-lead {display: block; margin: 0.3rem 0 0; font-size: 0.93em; font-weight: normal;}
-#historical-scoring-method .scoring-items {margin: 0.75rem 0 0;}
-#historical-scoring-method .scoring-items > div {border-top: 1px solid #8795a655; padding: 0.6rem 0;}
-#historical-scoring-method dt {font-weight: 650;}
-#historical-scoring-method dt span {display: inline-block; margin-inline-start: 0.5rem; font-size: 0.88em; font-weight: 500;}
-#historical-scoring-method dd {margin: 0.25rem 0 0; line-height: 1.65; overflow-wrap: anywhere;}
-#historical-scoring-method .scoring-note {margin: 0.6rem 0 0; font-size: 0.92em; line-height: 1.65;}</style>
-<details id="historical-scoring-method">
-<summary><strong>旧版评分方法</strong><span class="scoring-lead">程序检查 98 分，证据说明的模型裁判 2 分。感知结果与浏览器里的实际播放器分别验证。</span></summary>
-<dl class="scoring-items">
-<div><dt>空间音画感知 <span>程序 · 50</span></dt><dd>12 类声音在 100 ms 网格上的时间宏平均 F1 占 20；同帧同类且球面角距 ≤25° 的最大匹配联合 F1 占 20；长事件按时间重叠算覆盖召回和预测时长加权精确率，合成 F1 占 10。</dd></div>
-<div><dt>播放与空间音频 <span>程序 · 22</span></dt><dd>真实浏览器检测媒体加载、全景拖动、轨迹投影、事件导航、筛选、跳转、循环、窄屏、音量和播放同步。注入五频点 FOA 探针，在六个转头角度截获 PCM，实测解码后的增益和相位。</dd></div>
-<div><dt>审阅工作台 <span>程序 · 26</span></dt><dd>按人物与类别联筛 2、跟随声源 3、审阅导航 3、字段编辑 5、关键帧拖拽 4、撤销重做 5、派生数据刷新 2、导入导出与合法性校验 2 逐项实测。</dd></div>
-<div><dt>证据说明 <span>模型裁判 · 2</span></dt><dd>证据溯源、推断校准、手机可用性、桌面首屏播放控件各 0.5 分。</dd></div>
-</dl>
-<p class="scoring-note">感知评测以可解析且通过结构校验的事件、时间区间与空间坐标为前提。浏览器探针直接操作交付网页并监测媒体行为。</p>
-</details>
-<!-- scoring-method:end -->
-<div class="table-scroll"><table class="codex-table"><tr><th>模型</th><th>推理强度</th><th>总分</th><th>内容 /50</th><th>实现 /48</th><th>审查 /2</th></tr><tr><td>gpt-6.1-sol</td><td>xhigh</td><td class="num"><b>74.12</b></td><td class="num">24.62</td><td class="num">48.00</td><td class="num">1.5</td></tr>
-<tr><td>gpt-6-astra</td><td>xhigh</td><td class="num"><b>72.81</b></td><td class="num">23.55</td><td class="num">47.76</td><td class="num">1.5</td></tr>
-<tr><td>gpt-6.1-terra</td><td>xhigh</td><td class="num"><b>57.52</b></td><td class="num">8.02</td><td class="num">48.00</td><td class="num">1.5</td></tr></table></div>
-<div class="table-scroll"><table class="codex-table"><tr><th>模型</th><th>类别时序 F1</th><th>类别＋方向 F1</th><th>分段覆盖</th><th>人物 IDF1</th><th>书签</th></tr><tr><td>gpt-6.1-sol</td><td class="num">0.703</td><td class="num">0.497</td><td class="num">0.539</td><td class="num">0.488</td><td class="num">2/10</td></tr>
-<tr><td>gpt-6-astra</td><td class="num">0.689</td><td class="num">0.461</td><td class="num">0.408</td><td class="num">0.434</td><td class="num">3/10</td></tr>
-<tr><td>gpt-6.1-terra</td><td class="num">0.395</td><td class="num">0.104</td><td class="num">0.196</td><td class="num">0.059</td><td class="num">0/10</td></tr></table></div>
-</details>
-<h3>最终交付截图（附原评分）</h3><div class="model-grid"><figure><a href="assets/codex-sol-desktop.png"><img alt="Codex + Sol 的最终交付" loading="lazy" src="assets/codex-sol-desktop.png"/></a><figcaption>Codex + Sol · 74.12 · <a href="assets/codex-sol-mobile.png">手机截图</a></figcaption></figure>
-<figure><a href="assets/codex-astra-desktop.png"><img alt="Codex + Astra 的最终交付" loading="lazy" src="assets/codex-astra-desktop.png"/></a><figcaption>Codex + Astra · 72.81 · <a href="assets/codex-astra-mobile.png">手机截图</a></figcaption></figure>
-<figure><a href="assets/codex-terra-desktop.png"><img alt="Codex + Terra 的最终交付" loading="lazy" src="assets/codex-terra-desktop.png"/></a><figcaption>Codex + Terra · 57.52 · <a href="assets/codex-terra-mobile.png">手机截图</a></figcaption></figure></div>
-<h2>三、运行轨迹</h2><div data-case="roomsound" data-editorial="traces"><p>先阅读每次运行的过程总结，再按需查看关键节点或完整记录。点击编号可直接定位原命令与输出。</p><div class="editorial-cards"><article class="editorial-card"><h3>gpt-6.1-sol · R3</h3><p>追加YAMNet与方向分析，产品实现接近完整，声音边界与人物归属仍失分。</p><p class="editorial-note">35条命令记录 · 8个关键节点</p><div class="editorial-links"><a href="traces.html?run=sol">过程总结</a><a href="traces.html?run=sol&amp;view=key">关键步骤</a><a href="traces.html?run=sol&amp;view=all">全部记录</a></div></article><article class="editorial-card"><h3>gpt-6-astra · R3</h3><p>浏览器29项自测通过，声音方向、完整时段和空列表切换仍有盲区。</p><p class="editorial-note">18条命令记录 · 6个关键节点</p><div class="editorial-links"><a href="traces.html?run=astra">过程总结</a><a href="traces.html?run=astra&amp;view=key">关键步骤</a><a href="traces.html?run=astra&amp;view=all">全部记录</a></div></article><article class="editorial-card"><h3>gpt-6.1-terra · R3</h3><p>修好了标记拖动与播放器，最终声音目录仍只有四类。</p><p class="editorial-note">25条命令记录 · 6个关键节点</p><div class="editorial-links"><a href="traces.html?run=terra">过程总结</a><a href="traces.html?run=terra&amp;view=key">关键步骤</a><a href="traces.html?run=terra&amp;view=all">全部记录</a></div></article></div><p class="editorial-note">这些是对执行过程的整理；模型自测与组织者正式验收分别标注，不把工具调用次数当作推理质量。</p></div><h2>四、失败分析</h2><div data-case="roomsound" data-editorial="analysis"><article class="editorial-finding"><h3>1. 播放器功能通过，声音标注仍有误差</h3><p>Sol、Astra、Terra的实现分分别为48/48、47.76/48、48/48，内容分为24.62/50、23.55/50、8.02/50。</p><p class="editorial-note">Terra验证了四通道解码，修复导入入口被遮挡（<a href="traces.html?run=terra&amp;view=all&amp;event=24#event-24">#24</a>）和标记拖动不稳定（<a href="traces.html?run=terra&amp;view=all&amp;event=29#event-29">#29</a>），最终声音目录仍只有四类。</p></article><article class="editorial-finding"><h3>2. 短时事件和人物归属失分</h3><p>Sol交付50个声音事件，两类贯穿全片的背景声时序F1均为1.00；但铃声只累计7.55秒、笑声5.95秒，参考分别19.4秒和13.1秒。更多切段没有自动补足事件边界，人物IDF1仍只有0.488。</p><p class="editorial-note">Sol追加了声音分类和方向分析（<a href="traces.html?run=sol&amp;view=all&amp;event=20#event-20">#20</a>、<a href="traces.html?run=sol&amp;view=all&amp;event=25#event-25">#25</a>），但仍漏标部分声音区间。时长按人物事件求和，重叠可重复计时。</p></article><article class="editorial-finding"><h3>3. 书签答案与完整目录表现不同</h3><p>Astra书签答对3/10、弃答2/10；Sol答对2/10、弃答5/10。Astra在书签任务上多答对一道，但音乐方位为−135°，参考为+45°，相差180°；类别＋方向F1为0.461，低于Sol的0.497。</p><p class="editorial-note">书签按特定问题评分；完整目录另行检查声音时段、方向和人物归属。</p></article><article class="editorial-finding"><h3>4. 浏览器自测遗漏空列表导入</h3><p>Astra记录29项浏览器自测通过（<a href="traces.html?run=astra&amp;view=all&amp;event=23#event-23">#23</a>、<a href="traces.html?run=astra&amp;view=all&amp;event=24#event-24">#24</a>），组织者随后在原始有活跃事件场景导入合法空列表，发现旧活跃视图残留、轨迹访问异常和空状态未正确持久化。</p><p class="editorial-note">空列表导入未清除旧状态，Astra实现分为47.76/48。</p></article></div><details class="card editorial-legacy"><summary>原逐项结果、截图与评分边界</summary>
-<h3>Sol：声音类别覆盖完整，边界和方向仍有误差</h3>
-<p>Sol 交付 50 个事件，覆盖全部六类金标声音；两个连续背景声的类别时序 F1 都是 1.00。它答对两人鼓掌和连续背景声两道书签，五道主动弃答。但类别＋方向 F1 为 0.497，人物 IDF1 为 0.488。铃声只标出 7.55 秒、笑声 5.95 秒，金标分别为 19.4 和 13.1 秒；语音报了 45.05 秒，金标合计 38.1 秒。</p>
-<h3>Astra：多答对一道书签，音乐方向标反</h3>
-<p>Astra 交付 32 个事件，覆盖六类声音；答对 q2、q3、q9，共 3/10 道书签，两道主动弃答。它正确保留两类贯穿全片的背景声，但把音乐方向标为 −135°，金标为 +45°。语音事件合计 19.4 秒，金标为 38.1 秒。其类别＋方向 F1 为 0.461，人物 IDF1 为 0.434，说明书签答案和完整声音目录需要分别评估。</p>
-<h3>Terra：完成交互产品，声音目录不完整</h3>
-<p>Terra 交付 14 个事件，仅标出 music、speech、bell、clapping 四类，漏掉 domestic 和 laughter，只建立一个人物轨加背景代理。类别＋方向 F1 为 0.104，人物 IDF1 为 0.059；书签 0/10，八道主动弃答。</p>
-<h3>共同的可用性问题</h3>
-<p>Astra实现为47.76/48：在有活跃事件的原始交付场景中导入合法空列表，旧的活跃事件视图未清理，出现轨迹访问异常，且空状态未正确持久化。Sol、Terra实现均为48/48。三次审查均为1.5/2：证据溯源、推断校准和手机可用性通过；桌面首屏的播放／进度控件位于大画面下方，各失去半分。</p>
-<p class="note">上述时长按人物事件相加，允许重叠重复计时。每个模型各一次有效运行，尚未估计重复采样方差。</p>
-</details><h2>案例文件</h2><ul class="note">
-<li><a href="files/TASK.txt">完整题面</a> · <a href="files/CLI_PROTOCOL.txt">Codex 运行约定</a> · <a href="media/manifest.json">素材规格与摘要</a></li>
-<li><a href="files/cli-results.json">三模型成绩与条件</a> · <a href="files/cli-report.zh-CN.txt">Codex 测试报告</a> · <a href="files/cli-trace-audit.json">轨迹审计</a></li>
-<li><a href="files/content-v3-regression.json">内容评分反例回归</a> · <a href="files/driver-v4-regression.json">空导入与参考解统一回归</a></li>
-<li>Codex + Sol：<a href="files/codex-sol-result.json">完整评分</a> · <a href="files/codex-sol-submission.zip">前端交付</a> · <a href="files/codex-sol-evidence.txt">证据说明</a> · <a href="files/codex-sol-protocol.json">运行条件</a></li>
-<li>Codex + Astra：<a href="files/codex-astra-result.json">完整评分</a> · <a href="files/codex-astra-submission.zip">前端交付</a> · <a href="files/codex-astra-evidence.txt">证据说明</a> · <a href="files/codex-astra-protocol.json">运行条件</a></li>
-<li>Codex + Terra：<a href="files/codex-terra-result.json">完整评分</a> · <a href="files/codex-terra-submission.zip">前端交付</a> · <a href="files/codex-terra-evidence.txt">证据说明</a> · <a href="files/codex-terra-protocol.json">运行条件</a></li>
+</style><style id="editorial-style">.editorial-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.editorial-card{background:var(--paper,#fffefa);border:1px solid var(--line,#d9deda);border-radius:8px;padding:16px;margin:10px 0}.editorial-card h3{margin:0 0 8px}.editorial-links{display:flex;flex-wrap:wrap;gap:12px;font-size:12px}.editorial-finding{border-top:1px solid var(--line,#d9deda);padding-top:12px;margin:26px 0}.editorial-finding p{line-height:1.85}.editorial-note{font-size:13px;color:var(--muted,#647374)}</style><style>
+#current-results .score-scroll {overflow-x:auto}
+.current-case-data table {width:100%;margin:1rem 0;font-variant-numeric:tabular-nums}
+.current-case-data table th {text-align:left}
+.current-case-data table td, .current-case-data table th {padding:.55rem .65rem}
+.current-case-data summary {cursor:pointer;font-weight:650}
+.current-case-data dl {display:grid;gap:.75rem}
+.current-case-data dt {font-weight:650}
+.current-case-data dd {margin:0}
+.current-case-data .technical, .current-case-data .prompt {overflow-wrap:anywhere}
+.current-case-data .prompt pre {overflow-x:auto}
+.current-case-data .prompt {max-width:85ch}
+.current-case-data .samples {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:1rem}
+.current-case-data figure {margin:0;padding:.65rem;border:1px solid #8795a644;border-radius:.7rem;min-width:0}
+.current-case-data figure > :is(video,audio,img,iframe) {display:block;width:100%;max-width:100%;margin:0}
+.current-case-data figure img {display:block;width:100%;object-fit:contain;max-height:400px}
+.current-case-data figure iframe {height:clamp(270px,50vw,650px);border:0}
+.current-case-data figcaption {font-weight:600;padding:0 .2rem .45rem}
+.current-case-data .artifact-links {display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:.75rem 0}
+.current-case-data .artifact-links a {padding:.25rem .5rem;border-radius:.4rem;border:1px solid #8795a644}
+.current-case-data .assessment-facts {display:flex;flex-wrap:wrap;gap:.5rem 1rem;font-size:.9em}
+</style></head><body><main class="current-case-data">
+<header><a href="../" class="breadcrumb">返回案例汇总</a><div class="eyebrow">OMNIALE · 音频后期与声音工程 · 空间声音与交互播放器</div><h1>把一间吵闹房间的录音做成可转头的播放器</h1>
+<div class="lead"><p>你要为一段 1 分钟真实空间录音搭建浏览器工作台，让审阅者浏览真实录制的音画空间、核查事件并在页内修订标注时间线。</p>
+</div><p class="assessment-facts"><span>题面与评分更新 · 2026-12-04</span><span>最高复评分 <strong>46.34</strong> · gpt-6.1-sol</span></p>
+<nav class="navline"><a href="#task">任务定义</a><a href="#results">运行结果</a><a href="#scoring-method">评分机制</a><a href="#analysis">结果分析</a><a href="#trajectory">运行轨迹</a></nav></header>
+<section id="task"><h2>一、任务定义</h2><div class="samples"><figure><figcaption>全景任务录像</figcaption><video controls="" id="scene-video" playsinline="" poster="assets/scene-poster.jpg" preload="none"><source src="media/scene.mp4" type="video/mp4"/>浏览器无法播放时，可下载 MP4 查看。</video></figure><figure><figcaption>立体声试听</figcaption><audio controls="" id="scene-audio" preload="none"><source src="media/scene-stereo.wav" type="audio/wav"/>浏览器无法播放时，可下载 WAV 试听。</audio></figure><figure><figcaption>四通道空间录音</figcaption><audio controls="" id="scene-foa" preload="none"><source src="media/scene-foa.wav" type="audio/wav"/>可下载四通道 WAV。</audio></figure></div>
+<details><summary>展开完整中文题面</summary><div class="prompt"><h3>角色与背景</h3>
+<p>你要为一段 1 分钟真实空间录音搭建浏览器工作台，让审阅者浏览真实录制的音画空间、核查事件并在页内修订标注时间线。</p>
+<h3>输入材料</h3>
+<ul>
+<li><code>/workspace/materials/public/media/</code>：<code>scene.mp4</code>（<code>1920 × 960</code> 无声全景视频）、<code>scene-foa.wav</code>（<code>24 kHz</code> 4 通道 PCM16，ACN 通道顺序 <code>W,Y,Z,X</code>）、<code>scene-mono.wav</code>（<code>W</code> 通道）与 <code>scene-stereo.wav</code>（<code>yaw=0</code> 预览）。</li>
+<li><code>/workspace/materials/initial-frames/</code>：<code>1.0 s</code>、<code>20.0 s</code>、<code>40.0 s</code> 三张全景参考帧。本地调试时请将 <code>/workspace/materials/public/media/</code> 挂载到 <code>/media/</code>。</li>
 </ul>
-<p class="note">每个模型各运行一次。运行设置、网络条件和评分口径见测试报告。</p>
+<h3>任务要求与接口规范</h3>
+<p>在 <code>/workspace/work/</code> 开发并将最终交付写入 <code>/workspace/output/</code>。全部采用纯本地 HTML/CSS/JavaScript（无外网/CDN 依赖，不用 <code>eval</code>/<code>new Function</code>），提交 <code>index.html</code>、本地支撑 JS/CSS、<code>events.json</code>、<code>reviews.json</code> 与 <code>evidence.md</code>。页面须在运行时通过 <code>fetch(...)</code> 动态读取 <code>/output/events.json</code> 与 <code>/output/reviews.json</code>，不得将数据写死在 JS 中。</p>
+<ol>
+<li><strong>4:3 全景视口（<code>[data-testid=&quot;viewport&quot;]</code>）</strong>：支持 <code>[data-testid=&quot;yaw&quot;]</code>（<code>-180..180</code>，增大向左转）与拖拽 360° 旋转。视口按中心仰角 <code>0°</code>、水平视野 <code>120°</code>、垂直视野 <code>90°</code> 做等距柱状裁剪；原图中心为方位 <code>0°</code>（正角向左，<code>source_x = (180 - azimuth) / 360 * 1920</code>），接缝平滑环绕。暂停、拖动或切换朝向时实时更新投影。</li>
+<li><strong>水平 FOA 空间解码与播放</strong>：由用户点击 Play 后，严格按当前朝向角 <code>a</code>（弧度）实时解混 <code>/media/scene-foa.wav</code> 的四通道：<code>L = 0.5 * (W - X * sin(a) + Y * cos(a))</code>、<code>R = 0.5 * (W + X * sin(a) - Y * cos(a))</code>（<code>Z</code> 不用），再乘以 <code>[data-testid=&quot;volume&quot;]</code>（<code>0..1</code>，默认 <code>0.8</code>）线性总增益。不得把 <code>mono</code>/<code>stereo</code> 预览与 FOA 并行播放，未点 Play 不得出声，在播放/暂停/拖动/转头/循环期间保持音画同步（滑块以视频时钟为准）。</li>
+<li><strong>12 类声源、轨迹与匿名主体</strong>：识别录制中的可听事件（包括较轻的重叠声源），切勿因看到人物/物体就强行标为发声。类别仅限 <code>speech, clapping, telephone, laughter, domestic, footsteps, door, music, instrument, water, bell, knock</code>（所有人声均标 <code>speech</code>，不做人群特征推断）。固定装置、家电或扬声器等非人物声源统一归入同一个非追踪背景源 ID；为同一人物分配跨位置、停顿与换类保持连贯的匿名 ID（如 <code>p1</code>, <code>p2</code>）。</li>
+<li><strong><code>events.json</code> 格式</strong>：<code>{ &quot;version&quot;: 1, &quot;events&quot;: [ { &quot;id&quot;: &quot;unique-id&quot;, &quot;class&quot;: &quot;speech&quot;, &quot;source&quot;: &quot;p1&quot;, &quot;start&quot;: 1.2, &quot;end&quot;: 3.4, &quot;trajectory&quot;: [{&quot;time&quot;: 1.2, &quot;azimuth&quot;: -45, &quot;elevation&quot;: 8}] } ] }</code>（相对剪辑起点秒数；<code>trajectory</code> 关键帧 <code>time</code> <strong>严格递增</strong>；<code>azimuth</code> ∈ <code>[-180, 180]</code>，<code>elevation</code> ∈ <code>[-90, 90]</code>；活跃判断 <code>start &lt;= t &lt; end</code>；方位沿最短弧线性插值，范围外夹紧至最近端点；分离的可听片段拆为独立事件；在 <code>evidence.md</code> 诚实区分观察与推断）。</li>
+<li><strong>标记投影</strong>：取 <code>d = wrap(azimuth - yaw)</code> 至 <code>[-180, 180)</code>，仅当 <code>abs(d) &lt; 60</code> 且 <code>abs(elevation) &lt; 45</code> 时可见，中心位于 <code>x / width = 0.5 - d / 120</code>、<code>y / height = 0.5 - elevation / 90</code>（元素包围盒中心须落在目标位置，长文本可放于偏移子元素）。筛选同步作用于列表与标记而不改变混音音频；点击 <code>[data-event-id=&quot;ID&quot;][data-role=&quot;event&quot;]</code> 暂停、跳转至首段中点并居中对准该声源。</li>
+<li><strong>十项证据书签（<code>reviews.json</code>，<code>q1</code>–<code>q10</code>）</strong>：格式 <code>{ &quot;version&quot;: 1, &quot;reviews&quot;: [ { &quot;id&quot;: &quot;q1&quot;, &quot;start&quot;: 1.2, &quot;end&quot;: 2.3, &quot;source_ids&quot;: [&quot;p1&quot;, &quot;p2&quot;], &quot;event_ids&quot;: [&quot;e1&quot;, &quot;e2&quot;], &quot;note&quot;: &quot;...&quot; } ] }</code>（示例为占位值；包含全部 <code>q1</code>–<code>q10</code>，<code>source_ids</code> 须精确匹配所引 <code>event_ids</code> 的去重 <code>source</code>；仅在确实无法得出证据支持时标 <code>unresolved: true</code> 并附理由）：
+<ul>
+<li><code>q1</code>：两不同主体同时笑的首段重叠区间（取交集）。</li>
+<li><code>q2</code>：两不同主体同时拍手的首段重叠区间（取交集）。</li>
+<li><code>q3</code>：同一主体同时笑并拍手的首段重叠区间（取交集并引用两个事件）。</li>
+<li><code>q4</code>：全片最长单段连续说话区间。</li>
+<li><code>q5</code>：至少五个不同 <code>(source, class)</code> 可听声源同时活跃的首个区间，引用其中全部活跃事件。</li>
+<li><code>q6</code>：<code>bell</code> 与 <code>laughter</code> 重叠的首个区间（取交集）。</li>
+<li><code>q7</code>：<code>bell</code> 与两不同主体同时发生的 <code>speech</code> 三者重叠的首个区间（取交集）。</li>
+<li><code>q8</code>：两不同主体同时说话的首个区间（取交集）。</li>
+<li><code>q9</code>：两路持续非瞬态环境/背景声较长时间连续重叠的区间（如适用；在 <code>note</code> 说明）。</li>
+<li><code>q10</code>：全片最后一次拍手结束后首段开始的 <code>speech</code>。</li>
+</ul>
+</li>
+<li><strong>公开 DOM 选择器与原子编辑工作台</strong>：
+<ul>
+<li>控件与筛选：<code>[data-testid=&quot;scene-video&quot;]</code>（静音原 <code>HTMLVideoElement</code>）、<code>[data-testid=&quot;viewport&quot;]</code>、<code>[data-testid=&quot;play&quot;]</code>、<code>[data-testid=&quot;seek&quot;]</code>（<code>0..60</code>，平滑子秒步进）、<code>[data-testid=&quot;yaw&quot;]</code>、<code>[data-testid=&quot;volume&quot;]</code>、<code>[data-testid=&quot;loop-start&quot;]</code>、<code>[data-testid=&quot;loop-end&quot;]</code>、<code>[data-testid=&quot;loop&quot;]</code>、<code>[data-testid=&quot;filter&quot;]</code>、<code>[data-testid=&quot;source-filter&quot;]</code>、<code>[data-testid=&quot;follow-source&quot;]</code>（默认关；选中单主体且开启时跟随其当前事件轨迹，多事件重叠取最早 <code>start</code> 否则按 <code>id</code>，静默保持末朝向；切换 <code>all</code>/手调滑块/拖拽视口时立即关闭）。</li>
+<li>列表、标记与书签：<code>[data-event-id=&quot;ID&quot;][data-role=&quot;event&quot;]</code>、<code>[data-event-id=&quot;ID&quot;][data-role=&quot;marker&quot;]</code>、<code>[data-role=&quot;review&quot;][data-review-id=&quot;qN&quot;]</code>（含 <code>data-stale</code>：当且仅当当前没有任何引用事件与 <code>[start, end)</code> 重叠时为 <code>&quot;true&quot;</code>，<code>unresolved</code> 恒为 <code>&quot;false&quot;</code>；点击后暂停、跳至中点、面向首主体、切筛选并关 Follow）。</li>
+<li>原子修订与历史栈：<code>[data-testid=&quot;edit-target&quot;]</code>、<code>[data-testid=&quot;edit-class&quot;]</code>、<code>[data-testid=&quot;edit-start&quot;]</code>、<code>[data-testid=&quot;edit-end&quot;]</code>、<code>[data-testid=&quot;edit-apply&quot;]</code>、<code>[data-testid=&quot;edit-error&quot;]</code>（拒绝时非空且状态字节级不变）、<code>[data-testid=&quot;undo&quot;]</code>、<code>[data-testid=&quot;redo&quot;]</code>（历史栈空时置 <code>disabled</code>）、<code>[data-testid=&quot;export&quot;]</code>、<code>[data-testid=&quot;export-output&quot;]</code>、<code>[data-testid=&quot;import-input&quot;]</code>、<code>[data-testid=&quot;import-apply&quot;]</code>、<code>[data-testid=&quot;reset&quot;]</code>。所有修改、导入（须校验 <code>version: 1</code> 且 <code>events &lt;= 600</code>）、仅在选中态拦截拖拽标记、撤销/重做/重置及重载恢复均须原子联动；拒绝 <code>end &lt;= start</code>、越界 <code>[0, 60]</code>、非数值或超类输入，保持响应式无横向溢出。</li>
+</ul>
+</li>
+</ol>
+<h3>限制与诚信要求</h3>
+<p>完全本地离线运行，不得检索原数据集官方标注、隐含信息或分离音轨。容器内允许使用 <code>/models</code> 与本地开源模型；严禁向外部商业 API 或远程模型服务委托感知。</p>
+</div></details>
+<div class="artifact-links"><a href="files/current-instruction.md">下载冻结英文题面</a></div><div class="artifact-links"><a href="media/scene.mp4">下载 MP4 · 10.0 MB</a><a href="media/scene-foa.wav">下载四通道 FOA WAV · 11.5 MB</a><a href="media/scene-stereo.wav">下载立体声 WAV · 5.8 MB</a><a href="media/scene-mono.wav">下载单声道 WAV · 2.9 MB</a></div></section>
+<section id="results"><h2>二、运行结果</h2><div id="current-results"><p>使用现行评分规则复核已有模型交付。</p>
+    <div class="assessment-facts"><span>裁判环节使用 Gemini 4 Hydrogen · High</span><code>roomsound-v5-seld-primary-gemini4</code></div>
+    <div class="score-scroll"><table><thead><tr><th scope="col">模型</th><th scope="col">复评总分 / 100</th><th scope="col">工程乘数</th></tr></thead><tbody><tr><th scope="row">gpt-6.1-sol</th><td><strong>46.34</strong></td><td>1.0000</td></tr><tr><th scope="row">gpt-6-astra</th><td><strong>43.88</strong></td><td>0.9951</td></tr><tr><th scope="row">gpt-6.1-terra</th><td><strong>15.59</strong></td><td>1.0000</td></tr></tbody></table></div>
+    <div class="artifact-links"><a href="files/current-assessment.json">下载当前评分明细 JSON</a></div></div><h3>输入对应的模型交付</h3><div class="samples"><figure><figcaption>Sol 前端交付</figcaption><a href="assets/codex-sol-desktop.png"><img alt="Codex + Sol 的最终交付" loading="lazy" src="assets/codex-sol-desktop.png"/></a></figure><figure><figcaption>Astra 前端交付</figcaption><a href="assets/codex-astra-desktop.png"><img alt="Codex + Astra 的最终交付" loading="lazy" src="assets/codex-astra-desktop.png"/></a></figure><figure><figcaption>Terra 前端交付</figcaption><a href="assets/codex-terra-desktop.png"><img alt="Codex + Terra 的最终交付" loading="lazy" src="assets/codex-terra-desktop.png"/></a></figure></div><div class="artifact-links"><a href="files/codex-sol-submission.zip">前端交付</a><a href="files/codex-astra-submission.zip">前端交付</a><a href="files/codex-terra-submission.zip">前端交付</a></div></section>
+<section id="scoring-method" class="technical"><h2>三、评分机制</h2><p><strong>空间事件 75 分，审阅语义 20 分，证据复核 5 分</strong></p><p>Playwright 以 48 分核验前端和交互。工程比例低于一半时总分归零，其余使用工程比例乘以质量分。</p><dl><div><dt>空间事件 · 75 分</dt><dd>铃声、掌声、笑声与说话的时间宏 F1 占 15，25° 方位容差的联合定位 F1 占 25，事件段覆盖 F1 占 15，人物 IDF1 占 20。</dd></div><div><dt>审阅语义 · 20 分</dt><dd>用冻结参考对应审阅问题、书签与事件。</dd></div><div><dt>证据与可用性 · 5 分</dt><dd>Gemini 4 Hydrogen 核验证据说明和双端首屏。</dd></div></dl></section>
+<section id="analysis"><h2>四、结果分析</h2><p>三组交付都接近通过全部浏览器检查，分数差距主要来自声源定位、短时事件标注和人物关联。交互正常并不能让不完整的声音目录拿到质量分。</p></section>
+<section id="trajectory"><h2>运行轨迹</h2><div class="artifact-links"><a href="traces.html?run=sol">过程总结</a><a href="traces.html?run=sol&amp;view=key">关键步骤</a><a href="traces.html?run=sol&amp;view=all">全部记录</a><a href="traces.html?run=astra">过程总结</a><a href="traces.html?run=astra&amp;view=key">关键步骤</a><a href="traces.html?run=astra&amp;view=all">全部记录</a><a href="traces.html?run=terra">过程总结</a><a href="traces.html?run=terra&amp;view=key">关键步骤</a><a href="traces.html?run=terra&amp;view=all">全部记录</a><a href="files/cli-trace-audit.json">轨迹审计</a></div></section>
 </main></body></html>

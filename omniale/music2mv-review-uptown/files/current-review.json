@@ -1,0 +1,180 @@
+{
+  "checks": [
+    {
+      "id": "G01", "source_id": "mv_uptown", "dimension": "editing_technical", "criterion_id": "A1", "decision": "revise", "priority": "major",
+      "intervals": [{"start_s": 22.40, "end_s": 23.02}],
+      "finding": "第一段主歌中间双声道硬断音。",
+      "audio_evidence": "男主唱第一组 girls 近旁的句子和鼓、低频一起被切掉，约 0.6 秒后曲子直接接回。22.425–23.000 s 多个连续 25 ms 窗的两声道均低于测量下限 -180 dBFS，断口前后同尺度约 -19/-20 dBFS。",
+      "visual_evidence": "游戏厅四人继续迎面走来、摆臂，灯光和镜头推进延续。",
+      "reason": "全混音近乎归零，位置在连续主歌内部。同镜头也没有支持突然停声的动作或切换。92.87–93.11 s 的呼语停拍具有不同的上下文。",
+      "suggestion": "从连续音乐轨补回该半秒，保留原时长和鼓拍相位，并核对两个拼点。"
+    },
+    {
+      "id": "G02", "source_id": "mv_uptown", "dimension": "editing_technical", "criterion_id": "A1", "decision": "revise", "priority": "major",
+      "intervals": [{"start_s": 110.80, "end_s": 111.87}],
+      "finding": "消防站段出现约 350 ms 一次的数字卡顿重复。",
+      "audio_evidence": "Call the police 一句被切成近似 po/hold 的短音节反复，随声一起重复的还有底鼓和伴奏。110.825–111.475 s 内多数 25 ms 双声道折中波形与其后 15,435 个采样点（0.350 s）的波形相关系数接近 1，第三次重复后恢复连续的 fireman 句。",
+      "visual_evidence": "消防员和中央红衣领舞继续跳步，摄像机持续移动。",
+      "reason": "重复单元短于约 0.522 s 的主节拍，重置了整个混音并截断人声。35–37.5 s 的同类歌词按正常拍点发展。",
+      "suggestion": "换回未截成循环的句段，在同长度内保持主唱咬字与节拍连续。"
+    },
+    {
+      "id": "G03", "source_id": "mv_uptown", "dimension": "editing_technical", "criterion_id": "A1", "decision": "revise", "priority": "major",
+      "intervals": [{"start_s": 225.32, "end_s": 229.79}],
+      "finding": "整段混音突变为偏左的电话带宽，两项变化共用起止点。",
+      "audio_evidence": "同一句副歌及伴奏突然失去低频重量和高频清晰度，几乎只在左边。10 ms 窗内平均左右差约 35 dB，段内左右约 -14.5/-49.3 dBFS。有效频带主要约 300 Hz–3.4 kHz。229.78 s 左右全频和双声道同步恢复。",
+      "visual_evidence": "舞池镜头持续推进至戴圆眼镜的舞者指向镜头。",
+      "reason": "突变贯穿整个混音，进出都在同一舞池镜头内部。镜头没有收听电话、遮挡扬声器或听觉主观视角切换。",
+      "suggestion": "恢复原立体声全频混音，检查区间滤波、声像和声道增益自动化，并在耳机上核对两个边界。"
+    },
+    {
+      "id": "G04", "source_id": "mv_uptown", "dimension": "editing_technical", "criterion_id": "A1", "decision": "revise", "priority": "major",
+      "intervals": [{"start_s": 242.30, "end_s": 246.22}],
+      "finding": "尾段反复的歌声和有音高的伴奏突然整体升高约两个半音，几秒后回落。",
+      "audio_evidence": "同一反复段的嗓音及伴奏同时抬高，鼓与段落长度大体延续。按约 8.348 s 位移对照本片 234–238 s 和 250–254 s 的同节奏乐句，目标段的时频轮廓以约 +2 半音匹配更好，242.4–243.5 s 和 244.4–245.9 s 结果一致，246.2 s 后恢复原音高匹配。",
+      "visual_evidence": "从街头集体指向镜头持续至下一镜游行画面。",
+      "reason": "整混在反复段内部跳高并在短时间内切回，既跨画面切口也没有音乐的调性过渡。",
+      "suggestion": "移除该区间的变调，保留原速度。返修后比较三个重复乐句的人声和配器。"
+    },
+    {
+      "id": "G05", "source_id": "mv_uptown", "dimension": "editing_technical", "criterion_id": "A1", "decision": "revise", "priority": "minor",
+      "intervals": [{"start_s": 21.71, "end_s": 21.74}, {"start_s": 232.22, "end_s": 232.25}, {"start_s": 242.93, "end_s": 243.00}, {"start_s": 243.97, "end_s": 244.01}],
+      "finding": "成片 AAC 解码后有满刻度以上的瞬态，交付电平需留真峰值余量。",
+      "audio_evidence": "所列均为鼓或混音强瞬态的复查点。全片解码样本峰值 L/R 约 +0.74/+1.21 dBFS，共有 43/61 个样本达到或超过满刻度，过采样真峰约 +1.2 dBTP。超限短且分散。",
+      "visual_evidence": "",
+      "reason": "满幅整数输出或再次有损编码可能把这些瞬态削顶。现有证据支持超限风险，尚不足以认定存在长段可闻的削波失真。",
+      "suggestion": "先修复其余音轨缺陷，再压低总增益并留出真峰值余量。以编码后的文件复测并检查强拍。"
+    },
+    {
+      "id": "G06", "source_id": "mv_uptown", "dimension": "structure_contact", "criterion_id": "V2,V3", "decision": "revise", "priority": "major",
+      "intervals": [{"start_s": 18.37, "end_s": 19.17}],
+      "finding": "举杯人物撤走持杯手后，满杯直立上浮，再回到另一侧手中。",
+      "audio_evidence": "",
+      "visual_evidence": "18.33 s 酒杯还在伸出的手上。18.46–18.92 s 手明显回落，杯脚、杯底与手之间有空隙，杯子保持直立并往上走。19.08 左右另一侧手才从下方伸到杯脚。栏杆在杯底下方。",
+      "reason": "同一敬酒动作内部失去支撑。前一只手朝下收走，杯体和液面未表现与向上抛掷对应的运动。若保留魔术表演，这个意图需要在动作中读得出来。",
+      "suggestion": "保持同一只手托住杯脚，或补出抛接的动作路径与反应。"
+    },
+    {
+      "id": "G07", "source_id": "mv_uptown", "dimension": "text", "criterion_id": "V5", "decision": "revise", "priority": "minor",
+      "intervals": [{"start_s": 15.00, "end_s": 15.38}, {"start_s": 18.46, "end_s": 20.00}],
+      "finding": "酒吧中承担店招作用的霓虹字出现形似字母但无法连读的笔画。",
+      "audio_evidence": "",
+      "visual_evidence": "举杯镜头推开后，人物头后方三段高亮手写体可见。首段近似 Tunk，中间近似 fang，末端近似 toccky，橙色连笔与青色字互穿，字形在连续帧里无法落成一致词组。",
+      "reason": "主背景店招在清晰、反复暴露的位置。虚焦可以解释中段暂时不清楚，不能解释清晰时的伪字形。",
+      "suggestion": "重绘成一个固定的虚构店名，并为镜面和台面的反光使用同一字形。"
+    },
+    {
+      "id": "G09", "source_id": "mv_uptown", "dimension": "text", "criterion_id": "V5", "decision": "revise", "priority": "minor",
+      "intervals": [{"start_s": 40.00, "end_s": 45.00}, {"start_s": 115.08, "end_s": 120.92}],
+      "finding": "剧院正面高亮节目牌保留显眼的占位式伪文字，两次回切沿用。",
+      "audio_evidence": "",
+      "visual_evidence": "牌面在金色机械造型和表演者头顶，40.50 s 右侧可读出近似 MAHECTHARD / ENTM YIHEAS，左侧为 MTM / ELAGL。117.25–119 s 同一组行字再次清晰出现。",
+      "reason": "牌是画面中最大的平整亮面，清晰字母组合反复进入观众视线，足以被当作街景信息阅读。",
+      "suggestion": "替换为统一的戏院及节目名，或清除整行文字保留灯箱。两次出现使用同一版本。"
+    },
+    {
+      "id": "G11", "source_id": "mv_uptown", "dimension": "editing_technical", "criterion_id": "V6", "decision": "revise", "priority": "minor",
+      "intervals": [{"start_s": 82.34, "end_s": 84.72}, {"start_s": 222.43, "end_s": 224.81}],
+      "finding": "门框前的四人舞段两次出现持续两秒多的局部近定格。",
+      "audio_evidence": "",
+      "visual_evidence": "从弯腰和转身迅速切入同时指向镜头的姿势。随后四人的指尖、身体轮廓、衣褶与鞋几乎锁住，顶灯颜色及地面光斑继续变化。约 84.65–84.8 s 突然解锁，222–225 s 的回用重现同一过程。",
+      "reason": "短暂齐停可以读作编舞。这里人物长时间像静态图层，身体和反射缺少维持姿态所需的微动，且恢复时过渡很短。",
+      "suggestion": "缩短定点，或恢复保持姿态期间的呼吸、衣摆和眼神微动。两处同步修正。"
+    },
+    {
+      "id": "G12", "source_id": "mv_uptown", "dimension": "audio_visual", "criterion_id": "AV3", "decision": "revise", "priority": "major",
+      "intervals": [{"start_s": 85.31, "end_s": 85.81}, {"start_s": 87.46, "end_s": 87.92}],
+      "finding": "三支话筒前的近景歌唱口形越过了副歌间的明显人声休止。",
+      "audio_evidence": "两次 Don't believe me, just watch 之间鼓组和伴奏继续。约 85.50–85.75 s、87.50–87.75 s 的分离人声能量降至约 -41 dBFS，下一句进入后迅速回到约 -18 dBFS，并能在原混音上辨出分句。",
+      "visual_evidence": "85.33–85.83 s 左、中的表演者仍对着话筒维持并反复改变大的开口。87.50–87.83 s 镜头移至较正面，仍能看到类似的开口和抬颌，没有随副歌间隙收声。",
+      "reason": "晚收口一两帧、留嘴呼吸或短促和声都可以成立。两处空窗中仍摆出清楚的唱腔口形，削弱了画面作为当前人声表演的可信度。",
+      "suggestion": "对实际两次收句与重启逐人修口形。把离话筒的侧身或换气安排在人声间隙。"
+    },
+    {
+      "id": "G13", "source_id": "mv_uptown", "dimension": "continuity", "criterion_id": "V2,V3", "decision": "revise", "priority": "major",
+      "intervals": [{"start_s": 96.92, "end_s": 97.29}],
+      "finding": "签单特写中男子手里的直壁酒杯在落桌途中融掉。",
+      "audio_evidence": "",
+      "visual_evidence": "96.92–97.04 s 戴金表的手握着玻璃杯，杯沿、杯底和暗黄液体都清楚。97.08–97.17 s 随手下降杯身高度迅速塌掉。手指摊开压住纸面后，原位只余指间高光，无完整杯口或杯底。持笔的另一只手与纸面贯穿同镜。",
+      "reason": "杯在前景清晰可见，既未被挡严，也未出框或递给别人。左边出框的切花杯是另一只。",
+      "suggestion": "补全放杯和移手的全过程，或在酒杯落到选定的桌面位置后再接签单特写。"
+    },
+    {
+      "id": "G14", "source_id": "mv_uptown", "dimension": "structure_contact", "criterion_id": "V2", "decision": "revise", "priority": "minor",
+      "intervals": [{"start_s": 105.56, "end_s": 106.87}],
+      "finding": "唱机唱头扫过盘面后落到唱片外缘之外。",
+      "audio_evidence": "",
+      "visual_evidence": "105.625–105.875 s 唱头横扫到右下方。106.0–106.75 s 唱针尖反复清楚地位于黑色唱片沟槽外、露出的金色底板上方，唱片本身仍在旋转。",
+      "reason": "若是预备提示，唱头可悬于唱片上等着落下。这个特写用完整扫动建立落针预期，但最后停在盘外位置。",
+      "suggestion": "把唱臂转轴、唱头与针尖按唱片外缘重配，让最后几帧清楚落到引入沟槽上。"
+    },
+    {
+      "id": "G15", "source_id": "mv_uptown", "dimension": "audio_visual", "criterion_id": "AV1,AV3", "decision": "revise", "priority": "major",
+      "intervals": [{"start_s": 142.30, "end_s": 144.93}],
+      "finding": "主歌手式的正面出场持续对口形，而此时音乐已经进入器乐段。",
+      "audio_evidence": "约 141.8–142.23 s 的最后一声 Come on 收掉。接着是突出的铜管型短句、低音及鼓；143.0–144.0 s 分离人声约 -55 到 -71 dBFS，没有对应的新演唱词句。",
+      "visual_evidence": "镜头下摇并推向场中酒红衣男子。他从 142.33 s 起面朝镜头多次大开口、收口和再开口，143.50、144.0、144.17、144.33、144.83 s 可逐帧查到；不是一次张口定格。",
+      "reason": "画面用独立前景人物和反复构音来呈现演唱，持续时间跨过最后喊句和人声余尾。群舞中的笑容或舞动不需要这样处理。",
+      "suggestion": "将开口动作接到 Come on 或下一个有词句的段落。保留器乐时可用闭口表演、楼上吹奏者或人群反打。"
+    },
+    {
+      "id": "G16", "source_id": "mv_uptown", "dimension": "continuity", "criterion_id": "V1,V2,V4", "decision": "revise", "priority": "major",
+      "intervals": [{"start_s": 156.63, "end_s": 157.09}],
+      "finding": "镜厅的近侧镜边错遮挡，把蓝衣舞者分成不连续的腿和身体，一度与银衣身影叠成一人。",
+      "audio_evidence": "",
+      "visual_evidence": "156.63–156.79 s 中央偏右竖边的近侧地面露出蓝裤鞋与越来越长的小腿，腿的上端被竖边直切，边的另一侧一直可见银衣舞者。156.92–157.00 s 银衣轮廓与蓝色上身局部重叠，157.08 s 才呈现完整蓝衣背影。",
+      "reason": "移动相机经过镜边可以有逐步揭示。这里近地腿、银衣躯干和蓝衣上半身的遮挡顺序对不起来，反射空间与实景地面出现不连续拼合。",
+      "suggestion": "重做经过镜边的遮挡层，锁定蓝衣舞者完整轮廓，按镜面几何重排对应反射。"
+    },
+    {
+      "id": "G17", "source_id": "mv_uptown", "dimension": "continuity", "criterion_id": "V4", "decision": "revise", "priority": "major",
+      "intervals": [{"start_s": 158.55, "end_s": 158.93}],
+      "finding": "镜厅前景舞者的银色两件套在同一转身里变成米白西装，反射层没有同步。",
+      "audio_evidence": "",
+      "visual_evidence": "蓝衣男子右侧舞者在 158.50 s 穿亮银长袖短上衣和银裤，158.67 s 先出现浅色领肩而腿仍是镜面银。158.79–158.88 s 同一张脸和站位已是米白袖口与裤腿，左侧镜区依然同时展示银衣身影。",
+      "reason": "动作及构图连续，灯光和其他衣料没有同样跳变。变的是袖型、翻领及面料，单纯的高光迁移解释不了。",
+      "suggestion": "为贴身推进的舞者锁定一套服装，并将镜内版本与主实景同步。若设计为变装，需要统一完成变装的遮挡或转场。"
+    },
+    {
+      "id": "G18", "source_id": "mv_uptown", "dimension": "audio_visual", "criterion_id": "AV1,AV3", "decision": "revise", "priority": "major",
+      "intervals": [{"start_s": 171.83, "end_s": 174.90}],
+      "finding": "巷口对听众说话的两个声句与画面说话者的起止错开。",
+      "audio_evidence": "Before we leave 在约 171.8 s 前后收句。172.0–173.1 s 只剩伴奏拍点，人声分离窗最低约 -79 dBFS。Let me tell y'all 一句约 173.25 s 开始，持续到约 174.9 s。",
+      "visual_evidence": "171.9–172.42 s 红衣男子仍对围观者近距离作开合嘴、举手说话，172.58 s 起从左侧退走。173.25 s 后贴近的是四个等候、瞪眼和笑的听众，原来举指说话的人已无法承担同期构音。",
+      "reason": "后半句单独放在反应镜头上可成立为画外延续。当前剪法在前一句之后的空窗还显示近距离说话动作，到重启说话时却先拿走该表演，破坏了镜头里已建立的说听关系。",
+      "suggestion": "对齐举指者的构音和真实呼语。保留第二句句首的说话镜头，再切听众反应。"
+    },
+    {
+      "id": "G19", "source_id": "mv_uptown", "dimension": "continuity", "criterion_id": "V1,V3,V4", "decision": "revise", "priority": "major",
+      "intervals": [{"start_s": 187.16, "end_s": 187.55}],
+      "finding": "圆台中央的亮片裙舞者在连续运动中变成黑西装长号手，长号从身体前方长出。",
+      "audio_evidence": "",
+      "visual_evidence": "187.17–187.29 s 中央人物还是两臂外摆的亮片裙舞者，号口在肩侧和胸前出现，手未持住。187.33–187.42 s 号口与原躯干重叠，原裙摆及腿转成黑色裤装。187.46–187.54 s 同位置变成吹号的西装人物，左侧仍是原来的另一位女舞者。圆台及收音机同一运动连续。",
+      "reason": "旋台可以让后排走到前方，但在这段过渡中没有能遮住正面身体的独立人物，也没有两人实际交错离场的路径。",
+      "suggestion": "将舞者和长号手作为两个主体保留，给出可见交错路径，或在旋台灯光转暗处硬切。"
+    },
+    {
+      "id": "G23", "source_id": "mv_uptown", "dimension": "audio_visual", "criterion_id": "AV1,AV2", "decision": "revise", "priority": "major",
+      "intervals": [{"start_s": 267.16, "end_s": 269.35}],
+      "finding": "片尾用关收音机收束，但音乐明显先结束，手随后才碰按钮，面板更晚熄灭。",
+      "audio_evidence": "最后一次音乐重音约 267.12–267.21 s，随后余音急降；267.4 s 双声道约 -39 dBFS、268.2 s 已约 -61 dBFS，269.25 s 只有约 -78 dBFS 的余底。",
+      "visual_evidence": "267.2 s 人还在迈步。267.75–268.08 s 手下伸，约 268.25–268.42 s 指尖才碰到机器上沿；面板直到约 269.2–269.3 s 才从红亮转暗。",
+      "reason": "余响和灯光淡出可作为美术选择。此处开场与片尾都把亮屏收音机作为声源意象，片尾特意特写触碰与灭灯，但声音在两项动作之前就已经收完，反向呈现了因果。",
+      "suggestion": "把最后一击或实质性音量关断落到按键动作，贴近面板灭灯。保留短余响与原淡黑。"
+    }
+  ],
+  "uncertain_observations": [
+    {"start_s": 13.62, "end_s": 14.71, "criterion_id": "V6", "finding": "门口后排保持歪头定点，前排手指和背景仍在动。可能是刻意的齐停，未判冻结。"},
+    {"start_s": 31.42, "end_s": 34.67, "criterion_id": "AV6", "finding": "歌词在约 31.5–32.2 s 提到亲吻。画中人先整衣，约 33.17 s 才噘嘴飞吻，彼时已转入下一句。动作也可读作延后回应上一句的喜剧表演。"},
+    {"start_s": 40.00, "end_s": 45.00, "criterion_id": "V6", "finding": "机械造型镜头左边有竖向黄字及黑边，115.08–120.92 s 回切仍在。235.08–240.08 s 鼓队另用圆角胶片框和左上数字。这几处可解释为模拟胶片样式，需结合实际交付规范确认。"},
+    {"start_s": 45.32, "end_s": 46.86, "criterion_id": "V2,V3", "finding": "金片在 46.08 s 触台后再次升起，约 46.83 s 镜头拉远时已难追踪。第二次弹跳有变小迹象，金片也可能以薄边朝向镜头。"},
+    {"start_s": 77.16, "end_s": 79.91, "criterion_id": "AV4", "finding": "粉黑五人跳舞在 217.24–219.99 s 复用同一画面，两次相对音乐脉冲的相位约差半拍。217.2–220.0 s 局部有两次明显起落，但可能在切分拍上，缺乏持续漂移证据。"},
+    {"start_s": 120.92, "end_s": 124.95, "criterion_id": "AV3", "finding": "领舞整理袖口后对镜头开口。121 s 左右若与 I'm too hot 及随后应答比对，局部开口较松，镜头转头、伴唱交替和大致同步的重音使固定延迟值难以确证。"},
+    {"start_s": 165.08, "end_s": 167.12, "criterion_id": "AV4,V6", "finding": "舞者长时间在空中，之后逐人落地。中央领舞始终举掌，灯光和身体小量连续变化，可合理读为有意的慢动作及时间暂停。"},
+    {"start_s": 187.75, "end_s": 189.75, "criterion_id": "V2,V3", "finding": "圆台朝左两支长号的管口和滑轨在投影中交叠，188.42 s 左侧手与滑轨邻近。镜头深度不足以区分真实的穿插与前后遮挡。"},
+    {"start_s": 187.78, "end_s": 190.08, "criterion_id": "AV1,AV2", "finding": "圆台多支长号持续贴口，原混音前景主要是反复人声和鼓。音轨有亮色伴奏，缺乏足够依据把具体铜管起止唯一归给画中长号手。"},
+    {"start_s": 235.08, "end_s": 237.71, "criterion_id": "AV2,AV4", "finding": "行进小军鼓挥槌很密、部分触点被运动模糊遮住，原声清楚的固定后拍与混音细碎瞬态难以逐一分配给画中打击手。未据此判定缺现场拟音或固定脱拍。"},
+    {"start_s": 242.83, "end_s": 244.83, "criterion_id": "V6", "finding": "街舞队伍由交叉步进入约两秒的指向定点，灯光继续移动，部分舞者有轻微重心变化，约 244.83 s 开始松开。可能是有意持姿。"},
+    {"start_s": 248.19, "end_s": 249.53, "criterion_id": "AV3", "finding": "白车上中、右持麦者在 248.25–248.50 s 和 249.25–249.50 s 人声低谷时仍作相近的开口姿势。游行中带笑挥手、欢呼与演唱表情相似，距离也影响对唇部细节的判断。"}
+  ]
+}

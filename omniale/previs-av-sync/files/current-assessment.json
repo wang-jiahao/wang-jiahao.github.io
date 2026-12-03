@@ -1,0 +1,46 @@
+{
+  "task_id": "previs-av-sync",
+  "version": "previs-av-sync-v1-pvscore54-gemini4-sync20",
+  "assessment": "existing-deliverables-regraded",
+  "judge": {
+    "model": "gemini-4-hydrogen",
+    "thinking_level": "HIGH"
+  },
+  "description": "场景重放与声画同步 60 分，画面复核 40 分",
+  "gate": "隔离环境重跑 solution.py。程序核验依赖、冻结工具、帧范围、成片规格和 Blender 工程可重开性。",
+  "method": [
+    [
+      "三维场景 · 40 分",
+      "Blender 导出几何、相机和轨迹。pvscore 5.4 检查资产清单、相对摆位、空间几何、像素级几何缓冲、运动轨迹、动作姿态、相机、剪辑和物理合理性。"
+    ],
+    [
+      "现场声 · 20 分",
+      "可编辑 VSE 声轨占 4 分。成片波形和参考起点的同步占 16 分，按音频对齐质量给分。"
+    ],
+    [
+      "画面复核 · 40 分",
+      "Gemini 4 Hydrogen 对参考画面与提交画面做两轮盲视对照，核对构图、运动与可见动作。"
+    ]
+  ],
+  "rows": [
+    {
+      "model": "gpt-6.2-sol",
+      "score": 66.0531,
+      "metrics": {
+        "场景 / 40": 19.6448,
+        "画面 / 40": 27.2083,
+        "现场声 / 20": 19.2
+      }
+    },
+    {
+      "model": "DeepSeek V4.1 Flash",
+      "score": 35.7333,
+      "metrics": {
+        "场景 / 40": 15.9,
+        "画面 / 40": 15.8333,
+        "现场声 / 20": 4.0
+      }
+    }
+  ],
+  "findings": "Sol 的现场声分接近满分，DeepSeek 的现场声分为 4/20。两组画面也存在差距，成片对照可直接回看跨镜素材和主体动作。"
+}

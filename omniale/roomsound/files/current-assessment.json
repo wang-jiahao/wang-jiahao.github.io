@@ -1,0 +1,49 @@
+{
+  "task_id": "roomsound",
+  "version": "roomsound-v5-seld-primary-gemini4",
+  "assessment": "existing-deliverables-regraded",
+  "judge": {
+    "model": "gemini-4-hydrogen",
+    "thinking_level": "HIGH"
+  },
+  "description": "空间事件 75 分，审阅语义 20 分，证据复核 5 分",
+  "gate": "Playwright 以 48 分核验前端和交互。工程比例低于一半时总分归零，其余使用工程比例乘以质量分。",
+  "method": [
+    [
+      "空间事件 · 75 分",
+      "铃声、掌声、笑声与说话的时间宏 F1 占 15，25° 方位容差的联合定位 F1 占 25，事件段覆盖 F1 占 15，人物 IDF1 占 20。"
+    ],
+    [
+      "审阅语义 · 20 分",
+      "用冻结参考对应审阅问题、书签与事件。"
+    ],
+    [
+      "证据与可用性 · 5 分",
+      "Gemini 4 Hydrogen 核验证据说明和双端首屏。"
+    ]
+  ],
+  "rows": [
+    {
+      "model": "gpt-6.1-sol",
+      "score": 46.34,
+      "metrics": {
+        "工程乘数": 1.0
+      }
+    },
+    {
+      "model": "gpt-6-astra",
+      "score": 43.88,
+      "metrics": {
+        "工程乘数": 0.995098
+      }
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "score": 15.59,
+      "metrics": {
+        "工程乘数": 1.0
+      }
+    }
+  ],
+  "findings": "三组交付都接近通过全部浏览器检查，分数差距主要来自声源定位、短时事件标注和人物关联。交互正常并不能让不完整的声音目录拿到质量分。"
+}

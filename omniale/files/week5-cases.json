@@ -11,10 +11,10 @@
     "adr-take360",
     "voice-reconstruction",
     "dialect-subtitles",
+    "aerobics-review",
     "adr-scene",
     "assembly-manual",
     "music-locked-picture",
-    "aerobics-review",
     "wr-bughouse-reconstruction"
   ],
   "cases": [
@@ -51,19 +51,18 @@
       "title": "音乐 MV 审片 · Uptown Funk",
       "desc": "独立审看《Uptown Funk》的声画同步与镜头连续性，交付带时间码、证据和返修建议的问题清单。",
       "scores": {
-        "Sol 6.2": 19.86
+        "gpt-6.2-sol": 33.51
       },
-      "score": "Sol 6.2 19.86",
-      "score_source": "music2mv-review-uptown/files/scoring-20261203.json",
-      "max_model_score": 19.86,
+      "score": "gpt-6.2-sol 33.5",
+      "score_source": "../music2mv-review-uptown/files/current-assessment.json",
+      "max_model_score": 33.51,
       "classification": {
         "week": "5",
         "domain": 4,
         "scenario": "生成 MV 的声画与连续性核查",
         "show_in_summary": true
       },
-      "score_version": "music2mv-v10.1-hungarian-text-judge",
-      "score_note": "v10 素材试跑，v10.1 评分。"
+      "score_version": "music2mv-v10.2-hungarian-bin-rp-gemini4"
     },
     {
       "id": "low-light-restoration",
@@ -255,18 +254,48 @@
       "title": "多方言视频的普通话字幕制作",
       "desc": "把六地方言的 24 段真人讲话译成普通话字幕，对齐原片并交付可切换字幕的成片。译文要说清谁做了什么，不能把“差点发生”译成“已经发生”。",
       "scores": {
-        "gpt-6.2-sol": 34.64
+        "gpt-6.2-sol": 35.43
       },
-      "score_source": "dialect-subtitles/files/scoring-20261203.json",
-      "max_model_score": 34.64,
-      "score": "gpt-6.2-sol 34.64",
+      "score_source": "../dialect-subtitles/files/current-assessment.json",
+      "max_model_score": 35.43,
+      "score": "gpt-6.2-sol 35.4",
       "classification": {
         "week": "5",
         "domain": 5,
         "scenario": "方言视频字幕本地化",
         "show_in_summary": true
       },
-      "score_version": "dialect-v3.1-av-gated-semantic"
+      "score_version": "dialect-v3.1-av-gated-semantic-gemini4"
+    },
+    {
+      "id": "aerobics-review",
+      "url": "aerobics-review/",
+      "cover": "aerobics-review.jpg",
+      "title": "健美操动作台账与口头申诉复核",
+      "desc": "看两段健美操录像，给八个动作逐一查规则、记代码和基础分。再听教练的十二项口头申诉，分清争议和撤回事项，用画面说明每项裁决。",
+      "scores": {
+        "Qwen 3.8 Omni Flash": 50.8333,
+        "gpt-6.1-sol": 18.3333
+      },
+      "score_source": "../aerobics-review/files/current-assessment.json",
+      "max_model_score": 50.8333,
+      "score": "Qwen 3.8 Omni Flash 50.8 · gpt-6.1-sol 18.3",
+      "classification": {
+        "week": "5",
+        "domain": 6,
+        "scenario": "体育训练复盘与规则复核",
+        "show_in_summary": true,
+        "cross_platform": {
+          "confirmed": true,
+          "environments": [
+            "命令行",
+            "浏览器"
+          ],
+          "basis": "Qwen 3.8 Omni Flash 在命令行调用 Playwright，读取真实浏览器中的报告表格、媒体时长及页面宽度。",
+          "evidence_url": "https://wang-jiahao.github.io/omniale/aerobics-review/traces-qwen.html?event=event-572"
+        }
+      },
+      "score_version": "aerobics-v2.1-ale-aligned"
     },
     {
       "id": "adr-scene",
@@ -349,36 +378,6 @@
           "REAPER"
         ]
       }
-    },
-    {
-      "id": "aerobics-review",
-      "url": "aerobics-review/",
-      "cover": "aerobics-review.jpg",
-      "title": "健美操动作台账与口头申诉复核",
-      "desc": "看两段健美操录像，给八个动作逐一查规则、记代码和基础分。再听教练的十二项口头申诉，分清争议和撤回事项，用画面说明每项裁决。",
-      "scores": {
-        "Qwen 3.8 Omni Flash": 50.8333,
-        "gpt-6.1-sol": 18.3333
-      },
-      "score_source": "aerobics-review/files/scoring-20261203.json",
-      "max_model_score": 50.8333,
-      "score": "Qwen 3.8 Omni Flash 50.8333 · gpt-6.1-sol 18.3333",
-      "classification": {
-        "week": "5",
-        "domain": 6,
-        "scenario": "体育训练复盘与规则复核",
-        "show_in_summary": true,
-        "cross_platform": {
-          "confirmed": true,
-          "environments": [
-            "命令行",
-            "浏览器"
-          ],
-          "basis": "Qwen 3.8 Omni Flash 在命令行调用 Playwright，读取真实浏览器中的报告表格、媒体时长及页面宽度。",
-          "evidence_url": "https://wang-jiahao.github.io/omniale/aerobics-review/traces-qwen.html?event=event-572"
-        }
-      },
-      "score_version": "aerobics-v2.1-ale-aligned"
     },
     {
       "id": "wr-bughouse-reconstruction",

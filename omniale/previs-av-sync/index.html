@@ -1,65 +1,89 @@
----
-layout: null
-sitemap: false
----
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>多镜头灰模预演与现场声同步 · OmniALE</title><link rel="stylesheet" href="../variant-detail.css?v=1"><link rel="stylesheet" href="assets/previs-media.css?v=2"><script defer src="assets/previs-media.js?v=2"></script></head>
-<body><main>
-<div class="crumb"><a href="../#week-6">← OmniALE 案例汇总</a><span>三维动画与产品可视化 / 影视动态分镜预演与声画合板</span></div>
-<header><p class="eyebrow">OMNIALE · WEEK 6</p><h1>多镜头灰模预演与现场声同步</h1><p class="lead">从一段 45 秒的多机位马术录像重建可编辑的灰模场景，再从 210 秒连续录音中对齐同一轮比赛的现场声。</p></header>
-<nav class="navline" aria-label="案例章节"><a href="#task">任务定义</a><a href="#results">运行结果</a><a href="#trajectory">运行轨迹</a><a href="#analysis">失败分析</a></nav>
-<section id="task"><h2>一、任务定义</h2>
-<div class="previs-inputs" id="inputs">
-<article class="media-card"><h3>无声参考视频</h3><p class="meta">45 秒 · 11 个镜头 · 1050 × 592 · 25 fps</p>
-<video id="reference-video" controls playsinline preload="none" src="assets/reference.mp4" poster="assets/reference.jpg" aria-label="45 秒无声马术比赛参考视频"></video>
-<p class="media-note">跟着切镜观察马匹的路线、起跳和落地，以及场边团队的反应。</p>
-<div class="toolbar"><a href="assets/reference.mp4" download>下载输入视频 MP4</a></div></article>
-<article class="media-card"><h3>连续现场录音</h3><p class="meta">3 分 30 秒 · 48 kHz · 立体声</p>
-<div class="waveform" aria-hidden="true"><div class="wave-bars"><i style="--level:83%"></i><i style="--level:82%"></i><i style="--level:86%"></i><i style="--level:80%"></i><i style="--level:96%"></i><i style="--level:76%"></i><i style="--level:93%"></i><i style="--level:90%"></i><i style="--level:84%"></i><i style="--level:74%"></i><i style="--level:15%"></i><i style="--level:15%"></i><i style="--level:13%"></i><i style="--level:12%"></i><i style="--level:15%"></i><i style="--level:83%"></i><i style="--level:76%"></i><i style="--level:66%"></i><i style="--level:74%"></i><i style="--level:100%"></i><i style="--level:77%"></i><i style="--level:87%"></i><i style="--level:87%"></i><i style="--level:65%"></i><i style="--level:57%"></i><i style="--level:22%"></i><i style="--level:34%"></i><i style="--level:26%"></i><i style="--level:18%"></i><i style="--level:8%"></i><i style="--level:7%"></i><i style="--level:8%"></i><i style="--level:47%"></i><i style="--level:35%"></i><i style="--level:12%"></i><i style="--level:15%"></i><i style="--level:15%"></i><i style="--level:26%"></i><i style="--level:26%"></i><i style="--level:28%"></i><i style="--level:74%"></i><i style="--level:76%"></i><i style="--level:86%"></i><i style="--level:71%"></i><i style="--level:77%"></i><i style="--level:79%"></i><i style="--level:87%"></i><i style="--level:82%"></i><i style="--level:85%"></i><i style="--level:100%"></i><i style="--level:25%"></i><i style="--level:35%"></i><i style="--level:45%"></i><i style="--level:48%"></i><i style="--level:46%"></i><i style="--level:95%"></i><i style="--level:28%"></i><i style="--level:72%"></i><i style="--level:89%"></i><i style="--level:100%"></i><i style="--level:100%"></i><i style="--level:100%"></i><i style="--level:83%"></i><i style="--level:82%"></i><i style="--level:78%"></i><i style="--level:71%"></i><i style="--level:100%"></i><i style="--level:73%"></i><i style="--level:82%"></i><i style="--level:55%"></i><i style="--level:82%"></i><i style="--level:77%"></i><i style="--level:86%"></i><i style="--level:69%"></i><i style="--level:82%"></i><i style="--level:85%"></i><i style="--level:17%"></i><i style="--level:18%"></i><i style="--level:81%"></i><i style="--level:82%"></i><i style="--level:100%"></i><i style="--level:92%"></i><i style="--level:71%"></i><i style="--level:78%"></i><i style="--level:91%"></i><i style="--level:74%"></i><i style="--level:92%"></i><i style="--level:45%"></i><i style="--level:85%"></i><i style="--level:100%"></i><i style="--level:87%"></i><i style="--level:83%"></i><i style="--level:48%"></i><i style="--level:64%"></i><i style="--level:61%"></i><i style="--level:46%"></i><i style="--level:43%"></i><i style="--level:32%"></i><i style="--level:59%"></i><i style="--level:57%"></i></div><div class="wave-time"><span>0:00</span><span>1:10</span><span>2:20</span><span>3:30</span></div></div>
-<audio id="location-audio" controls preload="metadata" src="assets/location-audio.m4a" aria-label="3 分 30 秒赛场现场录音"></audio>
-<p class="media-note">录音包含多轮比赛。听起跑铃、马蹄、完赛播报和欢呼，判断哪一段对应参考画面。</p>
-<div class="toolbar"><a href="assets/location-audio.m4a" download>下载网页播放版 M4A</a></div></article>
-</div>
-<p>用基础几何体重建马匹、骑手、障碍赛场和场边团队区，复现动作、各机位和剪辑节拍。结合落地、完赛、欢呼等声画线索，从长录音中找到同一轮比赛，把同期声挂入可编辑的 Blender 剪辑轨。</p>
-<p>交付可独立运行的 Blender Python 脚本、可重开的 Blender 5.2.2 工程、45 秒有声成片和同步说明。评测会在干净目录重跑脚本，再检查场景规则（40 分）、画面盲看（40 分）和可编辑音轨及同步精度（20 分）。</p>
-<div class="task-details"><details><summary>查看交付文件与验收条件</summary><div class="inside"><ul><li><code>solution.py</code> 从空场景生成几何体、标注、镜头及剪辑轨。</li><li><code>scene.blend</code> 可重开编辑，现场声保留在 Blender 的剪辑轨上。</li><li><code>video.mp4</code> 为 640×360、24 fps 的有声成片，共 1080 帧。</li><li><code>sync_report.json</code> 记录录音起点、对齐方法和声画锚点。</li></ul></div></details></div>
-<div class="source-note"><p>以 VibePrevisBench 的马术样本为基础，增加长录音检索、同期声对齐和可编辑音轨交付。上游代码采用 Apache-2.0，标注采用 CC BY-NC-SA 4.0，赛事画面与录音见原发布页。</p><div class="toolbar"><a href="https://huggingface.co/datasets/Kling-Keye/vibeprevisbench">VibePrevisBench · B250_191</a><a href="https://arxiv.org/abs/2611.15789">论文</a><a href="https://www.bilibili.com/video/av114281244789133">赛事录像原页</a></div></div></section>
-<section id="results"><h2>二、运行结果</h2>
-<!-- scoring-method:start -->
-<style>#scoring-method {margin: 1rem 0 1.25rem; border: 1px solid #8795a655; border-radius: 12px; padding: 0.9rem 1rem; min-width: 0;}
-#scoring-method > summary {cursor: pointer; color: inherit; line-height: 1.5;}
-#scoring-method .scoring-lead {display: block; margin: 0.3rem 0 0; font-size: 0.93em; font-weight: normal;}
-#scoring-method .scoring-items {margin: 0.75rem 0 0;}
-#scoring-method .scoring-items > div {border-top: 1px solid #8795a655; padding: 0.6rem 0;}
-#scoring-method dt {font-weight: 650;}
-#scoring-method dt span {display: inline-block; margin-inline-start: 0.5rem; font-size: 0.88em; font-weight: 500;}
-#scoring-method dd {margin: 0.25rem 0 0; line-height: 1.65; overflow-wrap: anywhere;}
-#scoring-method .scoring-note {margin: 0.6rem 0 0; font-size: 0.92em; line-height: 1.65;}</style>
-<details id="scoring-method">
-<summary><strong>评分方法</strong><span class="scoring-lead">程序检查 60 分，画面裁判 40 分。隔离重跑或交付规格检查失败时，总分为 0。</span></summary>
-<dl class="scoring-items">
-<div><dt>场景规则 <span>程序 · 40</span></dt><dd>从 Blender 导出几何、运动和相机数据，与参考逐项比对。九维内部权重为资产 8、布局 15、空间轮廓和连通 10、像素几何 15、轨迹 14、动作与姿态 14、相机与构图 10、剪辑 9、物理合理性 5。不适用维度重新归一化。</dd></div>
-<div><dt>画面可读性 <span>模型裁判 · 40</span></dt><dd>Qwen3.8 Omni Flash（high）先只看成片，记录看见了什么；再结合题面和参考核对场地与物体辨识、动作和接触、关键时刻可见性、故事节拍。四维等权，每项判 1／0.5／0，不适用项剔除。故事节拍只比对第一次盲看记录，其他核对聚焦场景规则已经判对的要素。</dd></div>
-<div><dt>可编辑音轨 <span>程序 · 4</span></dt><dd>Blender VSE 有有效声音条且覆盖至少 95% 得满分。存在有效条但覆盖不足时按覆盖比例给分。</dd></div>
-<div><dt>音画同步 <span>程序 · 16</span></dt><dd>取成片中段，以 8 kHz 单声道与现场长音轨做 FFT 归一化互相关。峰值低于 0.35 得 0；误差不超过 0.125 秒得满分，0.50／2／8 秒分别为 10／4／1 分，区间内线性衰减，超过 8 秒为 0。</dd></div>
-</dl>
-<p class="scoring-note">重跑检查包括脚本执行和阶段状态、依赖及 pvtools.py 完整性、场景重开和视频规格。帧范围 1–1080，成片 45 秒（±0.15 秒），640 × 360、H.264、yuv420p。</p>
-</details>
-<!-- scoring-method:end -->
-<p class="section-intro">两模型各独立跑一次，使用同一版材料和规则，画面由 Qwen3.8 Omni Flash（high）进行两轮盲看评审。</p><div class="table-scroll"><table class="score-detail"><thead><tr><th scope="col">模型</th><th scope="col">场景规则 / 40</th><th scope="col">画面盲看 / 40</th><th scope="col">可编辑音轨 / 4</th><th scope="col">同步精度 / 16</th><th scope="col">总分 / 100</th></tr></thead><tbody><tr><td>Sol 6.2</td><td>19.64</td><td>27.25</td><td>4.00</td><td>15.20</td><td><strong class='total'>66.09</strong></td></tr><tr><td>DeepSeek V4.1 Flash</td><td>15.90</td><td>25.00</td><td>4.00</td><td>0.00</td><td><strong class='total'>44.90</strong></td></tr></tbody></table></div>
-<div id="deliveries"><h3>实际交付</h3><p class="media-note">两份成片均来自隔离重跑，保留各自对齐的现场声。每次播放一份，便于比较同一处声画。</p>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多镜头灰模预演与现场声同步 · OmniALE</title><meta name="description" content="多镜头灰模预演与现场声同步。任务说明、交付示例与当前评分。">
+<meta content="noindex,nofollow" name="robots"/><link href="../variant-detail.css?v=1" rel="stylesheet"/><link href="assets/previs-media.css?v=2" rel="stylesheet"/><style>
+#current-results .score-scroll {overflow-x:auto}
+.current-case-data table {width:100%;margin:1rem 0;font-variant-numeric:tabular-nums}
+.current-case-data table th {text-align:left}
+.current-case-data table td, .current-case-data table th {padding:.55rem .65rem}
+.current-case-data summary {cursor:pointer;font-weight:650}
+.current-case-data dl {display:grid;gap:.75rem}
+.current-case-data dt {font-weight:650}
+.current-case-data dd {margin:0}
+.current-case-data .technical, .current-case-data .prompt {overflow-wrap:anywhere}
+.current-case-data .prompt pre {overflow-x:auto}
+.current-case-data .prompt {max-width:85ch}
+.current-case-data .samples {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:1rem}
+.current-case-data figure {margin:0;padding:.65rem;border:1px solid #8795a644;border-radius:.7rem;min-width:0}
+.current-case-data figure > :is(video,audio,img,iframe) {display:block;width:100%;max-width:100%;margin:0}
+.current-case-data figure img {display:block;width:100%;object-fit:contain;max-height:400px}
+.current-case-data figure iframe {height:clamp(270px,50vw,650px);border:0}
+.current-case-data figcaption {font-weight:600;padding:0 .2rem .45rem}
+.current-case-data .artifact-links {display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:.75rem 0}
+.current-case-data .artifact-links a {padding:.25rem .5rem;border-radius:.4rem;border:1px solid #8795a644}
+.current-case-data .assessment-facts {display:flex;flex-wrap:wrap;gap:.5rem 1rem;font-size:.9em}
+</style><script defer src="assets/previs-media.js?v=2"></script></head><body><main class="current-case-data">
+<header><a href="../" class="breadcrumb">返回案例汇总</a><div class="eyebrow">OMNIALE · WEEK 6</div><h1>多镜头灰模预演与现场声同步</h1>
+<div class="lead"><p>你是一名预演技术导演，拿到一场室内马术场地障碍赛的分离画面和现场录音。请交付一份可编辑的重建工程，以及一段现场声正确对齐的审阅视频。</p>
+</div><p class="assessment-facts"><span>题面与评分更新 · 2026-12-04</span><span>最高复评分 <strong>66.05</strong> · gpt-6.2-sol</span></p>
+<nav class="navline"><a href="#task">任务定义</a><a href="#results">运行结果</a><a href="#scoring-method">评分机制</a><a href="#analysis">结果分析</a><a href="#trajectory">运行轨迹</a></nav></header>
+<section id="task"><h2>一、任务定义</h2><div class="samples"><figure><figcaption>45 秒无声马术比赛参考视频</figcaption><video aria-label="45 秒无声马术比赛参考视频" controls="" id="reference-video" playsinline="" poster="assets/reference.jpg" preload="none" src="assets/reference.mp4"></video></figure><figure><figcaption>3 分 30 秒赛场现场录音</figcaption><audio aria-label="3 分 30 秒赛场现场录音" controls="" id="location-audio" preload="none" src="assets/location-audio.m4a"></audio></figure></div>
+<details><summary>展开完整中文题面</summary><div class="prompt"><h3>角色与背景</h3>
+<p>你是一名预演技术导演，拿到一场室内马术场地障碍赛的分离画面和现场录音。请交付一份可编辑的重建工程，以及一段现场声正确对齐的审阅视频。</p>
+<h3>输入材料</h3>
+<ul>
+<li><code>/workspace/materials/input/reference.mp4</code> 是一段无声多镜头参考视频（<code>45.000 s</code>，<code>1050 × 592</code>，<code>25 fps</code>）。</li>
+<li><code>/workspace/materials/input/location_audio.wav</code> 是 <code>210.00 s</code> 立体声现场录音，48 kHz PCM。</li>
+<li><code>/workspace/materials/input/entities.json</code> 和 <code>/workspace/materials/input/categories.json</code> 定义实体 ID 与类别。</li>
+<li><code>/workspace/materials/lib/pvtools.py</code> 提供标注与场景自检 API；导入 <code>pvtools</code> 前请将 <code>/workspace/materials/lib/</code> 加入 <code>sys.path</code>（或同时兼容 <code>/workspace/materials/lib/</code> 与 <code>./lib</code>）。<code>/workspace/materials/tools/render_previs.py</code> 是官方渲染封装脚本，<code>/workspace/materials/tools/asr.py</code> 是本地语音识别辅助工具。</li>
+</ul>
+<h3>任务要求</h3>
+<ol>
+<li>用程序化灰模代理重建可见空间和主体轨迹，按 <code>25 fps -&gt; 24 fps</code>（<code>t = (f - 1) / 24</code>）对齐第 <code>1</code> 帧（<code>t = 0.00 s</code>）至第 <code>1080</code> 帧（<code>45.00 s</code>）的镜头、切镜、构图、朝向、关键动作与支撑接触关系。物体放置须符合真实物理，不得悬空、互相穿插或让相机穿入几何体内部。
+<ul>
+<li><strong>场所</strong>（使用 <code>tag_space</code> 标注）：<code>S01</code>（<code>indoor equestrian arena</code>）、<code>S02</code>（<code>team sideline area</code>）。</li>
+<li><strong>主体</strong>（严格采用以下 ID，与 <code>/workspace/materials/input/entities.json</code> 一致）：
+<ul>
+<li><code>P01</code>（<code>person</code>）：男性骑手，穿灰色外套、白色马裤、黑色马靴、黑色头盔。</li>
+<li><code>P02</code>（<code>person</code>）：棕色马尾女性，深色绗缝背心内搭灰色长袖上衣。</li>
+<li><code>P03</code>（<code>person</code>）：棕色短发男性，深色外套配白色有领衬衫与领带。</li>
+<li><code>O01</code>（<code>horse</code>）：灰马，配深色护耳套、马笼头与深色鞍垫。</li>
+</ul>
+</li>
+<li>构成场所的其他可见物体（场边墙体/围挡、障碍横栏、绿植道具、场边背景、地面沙地等）均须用几何基元搭建，按 <code>categories.json</code> 标注（未列出类别用 <code>other:&lt;word&gt;</code>）。</li>
+</ul>
+</li>
+<li>使用 Workbench 渲染，不得残留辅助线或画面文字。<strong>必须通过几何不对称或明确命名正面子部件（如 <code>nose</code>、<code>chest</code>、<code>front</code>）清晰表达主体正面朝向，不能仅靠颜色区标。</strong> 使用 <code>tag</code>、<code>tag_faces</code>、<code>tag_space</code> 标注（遵循就近继承规则），设置有效的活动 <code>scene.camera</code>，并运行 <code>pv_check()</code> 自检。</li>
+<li>依据所给音画素材中的可见与可听线索，将参考视频的 <code>t = 0</code> 精确对齐到完整现场录音中对应的起剪时间偏移。在可编辑 Blender VSE（<code>sequence_editor</code>）中直接挂载 <code>/workspace/materials/input/location_audio.wav</code>（或重放工作目录下的 <code>input/location_audio.wav</code>），设置对应 <code>sound_offset</code> 且在全片 <code>[1..1080]</code> 内保持未静音完整播放，不要依赖裁剪出的临时音频文件。</li>
+</ol>
+<h3>交付与规格</h3>
+<p>将四个文件写入 <code>/workspace/output/</code>。评测会在干净复制目录中使用 <code>/workspace/materials/tools/render_previs.py</code> 从空场景重放 <code>/workspace/output/solution.py</code>（要求 <code>frame_start=1</code>、<code>frame_end=1080</code> 且有活动 <code>scene.camera</code>），因此请确保脚本可独立运行并完整保留 VSE 音轨：</p>
+<ul>
+<li><code>solution.py</code>：可独立运行的 Blender 5.2.2 <code>bpy</code> 脚本，顶层包含非空 <code>REPRESENTATION</code> 文档串，说明场景布局、坐标系、代理体、镜头及同步锚点；代码内的 <code>pvtools</code> 导入与 VSE 音频路径须同时兼容 <code>/workspace/materials/</code> 与官方重放目录下的 <code>./input</code>、<code>./lib</code>、<code>./tools</code>。</li>
+<li><code>scene.blend</code>：运行 <code>solution.py</code> 生成的可编辑 Blender 5.2.2 工程，含未静音并指向 <code>location_audio.wav</code> 的 VSE 音轨。</li>
+<li><code>video.mp4</code>：<code>1080</code> 帧（<code>1..1080</code>）、<code>24 fps</code>、<code>640 × 360</code> H.264 + <code>48 kHz</code> AAC 同步审阅视频。</li>
+<li><code>sync_report.json</code>：含 <code>audio_offset_s</code>（相对完整现场录音起点的秒偏移）、字符串 <code>method</code>、<code>anchors</code>（<code>[{&quot;video_t_s&quot;, &quot;audio_t_s&quot;, &quot;cue&quot;}]</code>）与 <code>notes</code>。</li>
+</ul>
+<p>本地测试时，请在 <code>/workspace/work/</code> 下新建干净工作目录并链接 <code>/workspace/materials/</code> 中的 <code>input</code>、<code>lib</code>、<code>tools</code>，调用 <code>/workspace/materials/tools/render_previs.py</code> 显式传入 <code>--script</code> 与 <code>--out</code>。</p>
+<h3>限制与诚信要求</h3>
+<p>采用米制真实尺度与纯程序化几何基元，不得导入外部 3D 模型、纹理或除标准库与 <code>pvtools</code> 外的辅助模块。严格依据所给素材完成；允许查阅通用软件文档。不得搜索任何上游基准、原活动广播视频、同一活动其他机位或既定时间/场景标注。容器内允许运行 <code>/models</code> 与本地开源权重；严禁向外部商业 API 或远程模型服务发送素材或委托感知与决策。</p>
+<h3>执行与提交</h3>
+<p>环境、工具与时限见 <code>/workspace/ENVIRONMENT.md</code>。在 <code>/workspace/output/</code> 写出全部交付物后，发出最终回复即结束本次评测。</p>
+</div></details>
+<div class="artifact-links"><a href="files/current-instruction.md">下载冻结英文题面</a></div><div class="artifact-links"><a href="assets/reference.mp4">下载输入视频 MP4</a></div></section>
+<section id="results"><h2>二、运行结果</h2><div id="current-results"><p>使用现行评分规则复核已有模型交付。</p>
+    <div class="assessment-facts"><span>裁判环节使用 Gemini 4 Hydrogen · High</span><code>previs-av-sync-v1-pvscore54-gemini4-sync20</code></div>
+    <div class="score-scroll"><table><thead><tr><th scope="col">模型</th><th scope="col">复评总分 / 100</th><th scope="col">场景 / 40</th><th scope="col">画面 / 40</th><th scope="col">现场声 / 20</th></tr></thead><tbody><tr><th scope="row">gpt-6.2-sol</th><td><strong>66.05</strong></td><td>19.64</td><td>27.21</td><td>19.20</td></tr><tr><th scope="row">DeepSeek V4.1 Flash</th><td><strong>35.73</strong></td><td>15.90</td><td>15.83</td><td>4.00</td></tr></tbody></table></div>
+    <div class="artifact-links"><a href="files/current-assessment.json">下载当前评分明细 JSON</a></div></div><h3>输入对应的模型交付</h3><div id="deliveries"><h3>实际交付</h3><p class="media-note">两份成片均来自隔离重跑，保留各自对齐的现场声。每次播放一份，便于比较同一处声画。</p>
 <div class="compare-tools"><p>将两份成片跳到同一时间</p><div class="toolbar">
-<button class="seek" type="button" data-compare-time="29.5" aria-pressed="false">29.5 秒 · 最后一道障碍</button>
-<button class="seek" type="button" data-compare-time="31" aria-pressed="false">31 秒 · 场边庆祝</button>
-<button class="seek" type="button" data-compare-time="39" aria-pressed="false">39 秒 · 离场慢镜</button>
+<button aria-pressed="false" class="seek" data-compare-time="29.5" type="button">29.5 秒 · 最后一道障碍</button>
+<button aria-pressed="false" class="seek" data-compare-time="31" type="button">31 秒 · 场边庆祝</button>
+<button aria-pressed="false" class="seek" data-compare-time="39" type="button">39 秒 · 离场慢镜</button>
 </div></div><div class="comparison"><article class="media-card"><h3>Sol 6.2</h3>
-<p class="meta"><span>录音起点 96.375 秒</span><span>初评 66.09 分</span></p>
-<video id="sol-preview" controls playsinline preload="none" src="assets/sol.mp4?v=2" poster="assets/sol.jpg" aria-label="Sol 6.2 有声重跑成片"></video><p class="takeaway">以解说和马蹄落地为锚点，现场声起点晚于参考 0.175 秒。</p></article><article class="media-card"><h3>DeepSeek V4.1 Flash</h3>
-<p class="meta"><span>录音起点 88.000 秒</span><span>初评 44.90 分</span></p>
-<video id="deepseek-preview" controls playsinline preload="none" src="assets/deepseek.mp4?v=2" poster="assets/deepseek.jpg" aria-label="DeepSeek V4.1 Flash 有声重跑成片"></video><p class="takeaway">现场声起点提前了 8.2 秒。切到场边庆祝时，录音仍停留在比赛中段。</p></article></div></div><details><summary>场景规则检查</summary><div class="inside"><div class="table-scroll"><table class="score-detail"><thead><tr><th scope="col">指标</th><th scope="col">Sol 6.2</th><th scope="col">DeepSeek V4.1 Flash</th></tr></thead><tbody><tr><td>A1 · 实体</td><td>100.0%</td><td>100.0%</td></tr><tr><td>A2 · 场地布局</td><td>53.3%</td><td>28.2%</td></tr><tr><td>P1 · 构图</td><td>46.1%</td><td>14.7%</td></tr><tr><td>B1 · 主体路线</td><td>1.8%</td><td>0.0%</td></tr><tr><td>B2 · 事件时机</td><td>46.8%</td><td>28.4%</td></tr><tr><td>C1 · 相机与运镜</td><td>45.6%</td><td>29.9%</td></tr><tr><td>C2 · 切镜</td><td>83.9%</td><td>87.6%</td></tr><tr><td>D1 · 物理有效性</td><td>15.4%</td><td>29.1%</td></tr></tbody></table></div></div></details><details><summary>画面盲看检查</summary><div class="inside"><div class="table-scroll"><table class="score-detail"><thead><tr><th scope="col">指标</th><th scope="col">Sol 6.2</th><th scope="col">DeepSeek V4.1 Flash</th></tr></thead><tbody><tr><td>V1 · 人物与场所</td><td>91.7%</td><td>100.0%</td></tr><tr><td>V2 · 动作可读性</td><td>60.0%</td><td>0.0%</td></tr><tr><td>V3 · 关键时刻可见性</td><td>87.5%</td><td>100.0%</td></tr><tr><td>V4 · 叙事节拍</td><td>33.3%</td><td>50.0%</td></tr></tbody></table></div></div></details>
-<details><summary>评分审计</summary><div class="inside"><p>DeepSeek 的画面识别判票漏写两个场所 ID 的前缀，导致评分器跳过这两项，估计多计约 0.83 分。页面保留原始初评 44.90。</p></div></details><div class="toolbar"><a href="files/results.json">初评结果 JSON</a></div></section>
-<section id="trajectory"><h2>三、运行轨迹</h2><p class="section-intro">两次均在联网的 Windows Codex CLI 完成，退出状态为 0。下表使用实测请求档位。</p><div class="table-scroll"><table class="score-detail"><thead><tr><th scope="col">求解模型</th><th scope="col">实际思考强度</th><th scope="col">耗时</th><th scope="col">请求</th><th scope="col">预演渲染</th><th scope="col">语音转写</th></tr></thead><tbody><tr><td>Sol 6.2</td><td>xhigh</td><td>33 分 08 秒</td><td>64</td><td>10</td><td>4</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>max</td><td>40 分 47 秒</td><td>172</td><td>17</td><td>7</td></tr></tbody></table></div>
-<div class="evidence-grid"><article class="evidence"><h3>Sol 6.2</h3><ol><li>用转写和完赛播报定位目标轮次。</li><li>从实拍画面找落地帧，与录音里的低频马蹄瞬态对照，拟合同期声起点。</li><li>反复渲染核对赛场布局、弧线转向和机位，提交可重跑工程。</li></ol></article><article class="evidence"><h3>DeepSeek V4.1 Flash</h3><ol><li>用多轮转写与频谱分析筛查长录音中的候选区间。</li><li>根据解说词选择 88 秒作为起点，用剪辑轨挂载原声。</li><li>经过多轮灰模渲染完成切镜，提交工程及同步说明。</li></ol></article></div></section>
-<section id="analysis"><h2>四、失败分析</h2><h3>同期声对齐拉开 15.2 分</h3><div class="table-scroll"><table class="score-detail"><thead><tr><th scope="col">模型</th><th scope="col">实测起点</th><th scope="col">与参考偏差</th><th scope="col">同期声 / 20</th></tr></thead><tbody><tr><td>Sol 6.2</td><td>96.375 秒</td><td>0.175 秒</td><td>19.20</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>88.000 秒</td><td>8.200 秒</td><td>4.00</td></tr></tbody></table></div><p>参考起点为 96.200 秒。Sol 通过落地帧和马蹄声配对，将误差缩至 0.175 秒。DeepSeek 选到了提前 8.2 秒的片段，场边庆祝镜头开始时，音轨仍处于比赛中段。</p>
-<div class="evidence-grid"><article class="evidence"><h3>场地布局影响动作是否读得懂</h3><p>Sol 将障碍分布在不同方位，俯拍里能辨认弧线转向，动作可读性为 60%。DeepSeek 将障碍排成一条直线，画面判票未命中三处受评动作。</p></article><article class="evidence"><h3>镜头切得到位，主体路线仍难还原</h3><p>两模型的切镜指标均超过 80%，主体路线却只有 1.8% 和 0%。机位切换可以从输入直接标出，要从不同角度重建马匹在同一坐标系的路线和接地关系更难。</p></article></div>
-</section><div class="foot"><a href="../#week-6">返回 Week 6</a></div></main></body></html>
+<p class="meta"><span>录音起点 96.375 秒</span><span></span></p>
+<video aria-label="Sol 6.2 有声重跑成片" controls="" id="sol-preview" playsinline="" poster="assets/sol.jpg" preload="none" src="assets/sol.mp4?v=2"></video><p class="takeaway">以解说和马蹄落地为锚点，现场声起点晚于参考 0.175 秒。</p></article><article class="media-card"><h3>DeepSeek V4.1 Flash</h3>
+<p class="meta"><span>录音起点 88.000 秒</span><span></span></p>
+<video aria-label="DeepSeek V4.1 Flash 有声重跑成片" controls="" id="deepseek-preview" playsinline="" poster="assets/deepseek.jpg" preload="none" src="assets/deepseek.mp4?v=2"></video><p class="takeaway">现场声起点提前了 8.2 秒。切到场边庆祝时，录音仍停留在比赛中段。</p></article></div></div></section>
+<section id="scoring-method" class="technical"><h2>三、评分机制</h2><p><strong>场景重放与声画同步 60 分，画面复核 40 分</strong></p><p>隔离环境重跑 solution.py。程序核验依赖、冻结工具、帧范围、成片规格和 Blender 工程可重开性。</p><dl><div><dt>三维场景 · 40 分</dt><dd>Blender 导出几何、相机和轨迹。pvscore 5.4 检查资产清单、相对摆位、空间几何、像素级几何缓冲、运动轨迹、动作姿态、相机、剪辑和物理合理性。</dd></div><div><dt>现场声 · 20 分</dt><dd>可编辑 VSE 声轨占 4 分。成片波形和参考起点的同步占 16 分，按音频对齐质量给分。</dd></div><div><dt>画面复核 · 40 分</dt><dd>Gemini 4 Hydrogen 对参考画面与提交画面做两轮盲视对照，核对构图、运动与可见动作。</dd></div></dl></section>
+<section id="analysis"><h2>四、结果分析</h2><p>Sol 的现场声分接近满分，DeepSeek 的现场声分为 4/20。两组画面也存在差距，成片对照可直接回看跨镜素材和主体动作。</p></section>
+<section id="trajectory"><h2>运行轨迹</h2><p class="section-intro">两次均在联网的 Windows Codex CLI 完成，退出状态为 0。下表使用实测请求档位。</p><div class="table-scroll"><table class="score-detail"><thead><tr><th scope="col">求解模型</th><th scope="col">实际思考强度</th><th scope="col">耗时</th><th scope="col">请求</th><th scope="col">预演渲染</th><th scope="col">语音转写</th></tr></thead><tbody><tr><td>Sol 6.2</td><td>xhigh</td><td>33 分 08 秒</td><td>64</td><td>10</td><td>4</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>max</td><td>40 分 47 秒</td><td>172</td><td>17</td><td>7</td></tr></tbody></table></div><div class="evidence-grid"><article class="evidence"><h3>Sol 6.2</h3><ol><li>用转写和完赛播报定位目标轮次。</li><li>从实拍画面找落地帧，与录音里的低频马蹄瞬态对照，拟合同期声起点。</li><li>反复渲染核对赛场布局、弧线转向和机位，提交可重跑工程。</li></ol></article><article class="evidence"><h3>DeepSeek V4.1 Flash</h3><ol><li>用多轮转写与频谱分析筛查长录音中的候选区间。</li><li>根据解说词选择 88 秒作为起点，用剪辑轨挂载原声。</li><li>经过多轮灰模渲染完成切镜，提交工程及同步说明。</li></ol></article></div></section>
+</main></body></html>

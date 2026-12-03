@@ -1,0 +1,46 @@
+{
+  "task_id": "longfilm-caption",
+  "version": "caption-v2.2-tiou30-eventf1-1x-gemini4",
+  "assessment": "existing-deliverables-regraded",
+  "judge": {
+    "model": "gemini-4-hydrogen",
+    "thinking_level": "HIGH"
+  },
+  "description": "时间定位 30 分，事件 F1 70 分",
+  "gate": "六个目标各须提交一段合法时间窗和完整描述。程序检查编号、边界和交付完整性。",
+  "method": [
+    [
+      "时间定位 · 30 分",
+      "对每个目标检查时间交并比是否通过 0.50、0.70、0.80、0.90、0.95，取五档命中比例。"
+    ],
+    [
+      "事件 F1 · 70 分",
+      "时间交并比至少 0.50 的目标才计事件分。Gemini 4 Hydrogen 逐条核查画面、对白、音乐、声效及其时序关系。使用标准精确率和召回率计算 F1，误报按一条计。"
+    ],
+    [
+      "汇总",
+      "六目标等权。"
+    ]
+  ],
+  "rows": [
+    {
+      "model": "gpt-6.1-sol",
+      "score": 57.2074,
+      "metrics": {
+        "定位 %": 83.33,
+        "事件 F1 %": 46.01,
+        "误报数": 73
+      }
+    },
+    {
+      "model": "Kimi K3.1 Pro",
+      "score": 39.5181,
+      "metrics": {
+        "定位 %": 53.33,
+        "事件 F1 %": 33.6,
+        "误报数": 46
+      }
+    }
+  ],
+  "findings": "选到正确主题但时间窗对不上时，该目标的事件描述无法拿分。时间窗正确后还需覆盖场景里具体的音画事实，过度补写也影响精确率。"
+}

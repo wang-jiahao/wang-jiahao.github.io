@@ -1,0 +1,191 @@
+{
+  "checks": [
+    {
+      "id": "G01", "source_id": "mv_lazy", "dimension": "editing_technical", "criterion_id": "A1", "decision": "revise",
+      "intervals": [{"start_s": 62.19, "end_s": 62.83}],
+      "finding": "双声道在副歌的 phone 句中间硬断约 0.60 秒。",
+      "audio_evidence": "61–64 秒源音的主唱和伴奏在短句中腰一起被切没。44.1 kHz 浮点解码从 62.208 到 62.811 秒两轨逐样本全零，前后仍有明显音乐电平，恢复时直接接到后续发声。",
+      "visual_evidence": "同一床上镜头中人物仍盯着亮屏手机，手和枕头继续微动，歌词仍显示。",
+      "reason": "歌声、低频与节奏在进行中同时消失，且没有随之发生的停顿或画面设计。",
+      "priority": "major", "suggestion": "补回缺失的原混音片段，保持原拍位，用极短交叉淡化闭合断点。"
+    },
+    {
+      "id": "G02", "source_id": "mv_lazy", "dimension": "editing_technical", "criterion_id": "A1", "decision": "revise",
+      "intervals": [{"start_s": 71.31, "end_s": 75.46}],
+      "finding": "爆米花镜头内混音突然变成严重偏左的电话音，随后恢复正常。",
+      "audio_evidence": "Nothing at all 到后面的旋律性间奏整层一起变薄。71.34–75.44 秒右轨相对左轨典型低约 33–35 dB，200 Hz 以下与 3.5 kHz 以上同时大幅丢失。72.0–72.2 秒这两端的能量分别约比总能量低 71 和 89 dB。75.45 秒声道差回到约 0.5 dB。",
+      "visual_evidence": "主角持续坐着看电视、吃零食，异常在同一镜头内部进入与退出。",
+      "reason": "限制同时作用于歌曲人声和配乐。普通电视画面或局部音色编排不足以解释全混音在同一镜头内突然缩窄并偏到单边。",
+      "priority": "major", "suggestion": "恢复完整双声道频谱，匹配前后声像及电平，分别在耳机和单声道检查两个边界。"
+    },
+    {
+      "id": "G03", "source_id": "mv_lazy", "dimension": "editing_technical", "criterion_id": "A1", "decision": "revise",
+      "intervals": [{"start_s": 99.37, "end_s": 100.65}],
+      "finding": "句尾 me 随同伴奏出现数字卡顿式连跳，吞掉下一句开头的一部分。",
+      "audio_evidence": "约 99.39–99.80 秒的音节连同鼓与和声被约每 410 ms 重放，能辨出 me、me、me，随后接回 pops。双轨高通波形按 410 ms 平移高度吻合，多个 50 ms 窗相关约 0.94–0.99。谱图中三组谐波与瞬态轮廓一起重现。",
+      "visual_evidence": "画面由老人与主角转到橘色睡袍沙发镜头，切换只发生一次，口部和手势继续向前。",
+      "reason": "全混音的重复间隔不同于常见的约 343 ms 半拍，发生在连贯歌词的句界，和正常叠唱或按拍重复不同。",
+      "priority": "major", "suggestion": "用未循环的音频恢复两句交界，核对后续小节和字幕同步。"
+    },
+    {
+      "id": "G04", "source_id": "mv_lazy", "dimension": "editing_technical", "criterion_id": "A1", "decision": "revise",
+      "intervals": [{"start_s": 164.99, "end_s": 169.24}],
+      "finding": "末次副歌的 phone 句局部整体升高约两个半音，伴有明显声像散开，再骤回原调。",
+      "audio_evidence": "两轨的歌声与伴奏同时变尖。将同一句 11.44 秒附近与 165.05 秒附近的时序对齐后，左右声道的色度匹配均在升 2 半音时达到最高（约 0.85）。171 秒后相同方法以 0 半音最佳。异常段零延时 L/R 相关下降至接近 0，165–166 秒的 1 秒窗约为 -0.17、-0.06，169.25 秒前后回到接近 1。",
+      "visual_evidence": "165–169 秒同一镜头中人物俯身朝衣篮里的手机笑，声学跳变并未跟随镜头或音源位置改变。",
+      "reason": "一个短句内伴奏和声与人声一起上移，随后在同一乐句返回原调。单独的歌手滑音或段落转调无法解释这些边界和声像突变。",
+      "priority": "major", "suggestion": "换回原调且相位相干的立体声混音，用临近副歌的旋律、节拍与声像校准交界，检查单声道折叠。"
+    },
+    {
+      "id": "G05", "source_id": "mv_lazy", "dimension": "editing_technical", "criterion_id": "A1", "decision": "revise",
+      "intervals": [{"start_s": 30.87, "end_s": 30.9}, {"start_s": 70.64, "end_s": 70.68}, {"start_s": 181.73, "end_s": 181.77}],
+      "finding": "导出音轨留给解码和播放链的峰值余量不足。",
+      "audio_evidence": "浮点解码峰值左 1.230、右 1.411，最高点在 30.882 秒附近。声道各约 50 个采样达到或越过 0.999，真峰值约 +3.0 dBTP。另有 70.65 和 181.74 秒的过零余量尖峰。",
+      "visual_evidence": "",
+      "reason": "解码成定点 PCM 或在无余量播放链中有硬削风险。超峰以短瞬态为主，原文件呈现的持续性削波失真未证实。",
+      "priority": "minor", "suggestion": "回到编码前混音留出真峰值余量，复测最终 AAC 的真峰值和最响瞬态。"
+    },
+    {
+      "id": "G06", "source_id": "mv_lazy", "dimension": "text", "criterion_id": "V5", "decision": "revise",
+      "intervals": [{"start_s": 0, "end_s": 2.76}, {"start_s": 2.77, "end_s": 4.47}, {"start_s": 8.6, "end_s": 9.76}],
+      "finding": "开头两种床头数字钟在镜头内跳成不成立的读数。",
+      "audio_evidence": "",
+      "visual_evidence": "红钟在拉被的连续俯拍中，起帧字形约 18:03，随后成 18:09，尾随的发光数字继续拼变。绿钟在手机与马克杯的连续推镜内，2.80 秒约 11:45，3.27–3.50 秒出现 12:85，3.73 秒显示类似 1E:27 的形状，约 4.20 秒转成 15:22，镜头尾又有位数漂移。",
+      "reason": "快进时钟可以跨时段，分钟 85 和分段字形变形仍会破坏可读的钟面。",
+      "priority": "minor", "suggestion": "锁定每只钟的分段字形和透视。若需表现时间流逝，用合法读数及一致的递进规则。"
+    },
+    {
+      "id": "G07", "source_id": "mv_lazy", "dimension": "audio_visual", "criterion_id": "AV1/AV3/V5/V7", "decision": "revise",
+      "intervals": [{"start_s": 11.83, "end_s": 15.83}, {"start_s": 28.77, "end_s": 32.77}],
+      "finding": "两个约四秒的画面块连烧录词落到彼此的歌词位置，打断床上动作。",
+      "audio_evidence": "11.83–15.83 秒唱拒接电话并进入留言句。28.77–32.56 秒唱 Nobody's gon' tell me I can't，未重唱拒接电话。",
+      "visual_evidence": "11.83 秒由白灰卡通面上衣、盘腿坐床的人切到沙发背回头笑，带 Nobody's gonna tell me I can't；15.83 秒又回床上同一角度和床头罐。28.77 秒电视段后插入同一床上表演，带拒接电话及留言字幕；30–32 秒的转头、床褶和罐子衔接回前一床景。",
+      "reason": "这并非两条碰巧不逐字对应的画面。画面自带的两组歌词恰与另一个位置互配，床景插接前后的动作也暴露出片段错位。",
+      "priority": "major", "suggestion": "把两块画面及其字幕送回对应的唱句，逐帧修整 11.83、15.83、28.77、32.77 秒四个边界，再按实际起唱重铺字幕。"
+    },
+    {
+      "id": "G08", "source_id": "mv_lazy", "dimension": "editing_technical", "criterion_id": "V6", "decision": "revise",
+      "intervals": [{"start_s": 22.767, "end_s": 25.767}, {"start_s": 43.767, "end_s": 55.767}, {"start_s": 82.767, "end_s": 85.767}, {"start_s": 103.767, "end_s": 115.767}, {"start_s": 130.767, "end_s": 134.767}, {"start_s": 153.767, "end_s": 159.767}],
+      "finding": "这些镜头的源画面左右自带成对窄黑柱，进出全宽镜头时画框跳动。",
+      "audio_evidence": "",
+      "visual_evidence": "864×480 解码帧的两侧最外 10 列在所列连续段近乎全黑，中央仍正常成像。对比 43.73/43.77、82.73/82.77、159.73/159.77 秒，黑条随切镜整齐出现或撤掉。",
+      "reason": "窄黑边跨户外、床上和沙发等不同情境，边界贴画幅且宽度固定，画面本身未建立以不同画幅标记时空的规则。",
+      "priority": "minor", "suggestion": "以全片交付画幅统一这些画面的有效区域，重构边缘时保住头、手和字幕安全区。"
+    },
+    {
+      "id": "G09", "source_id": "mv_lazy", "dimension": "text", "criterion_id": "V5", "decision": "revise",
+      "intervals": [{"start_s": 22.77, "end_s": 25.77}, {"start_s": 93.87, "end_s": 97.25}, {"start_s": 107.10, "end_s": 110.56}],
+      "finding": "同一烧录歌词轨有实词和肯否转写错误。",
+      "audio_evidence": "约 24.2 秒唱 up and stare，约 95.7 秒唱 get my college degree。109.4 秒后的长音是肯定句 can，对照 44–50 秒同一叠句的发音和句义。",
+      "visual_evidence": "沙发字幕显示 up then stare；毕业字幕显示 give my college degree；持麦字幕为 cause I can't，前一次叠句显示 cause I can。",
+      "reason": "连词改变，取得学位被写成给出学位，最后一处反转了句义。",
+      "priority": "minor", "suggestion": "用实际歌声逐句校出 and、get 和 can，并通查副歌、叠句的各次烧录。"
+    },
+    {
+      "id": "G10", "source_id": "mv_lazy", "dimension": "audio_visual", "criterion_id": "AV3/AV2", "decision": "revise",
+      "intervals": [{"start_s": 43.87, "end_s": 45.13}],
+      "finding": "金色背景的大特写抢在新主唱前做出持续而完整的唱口。",
+      "audio_evidence": "前句 man 收尾后先听到伴奏脉冲。新一声 Oh 的清楚基频与多条人声谐波约 44.55 秒才形成，后续才进 yes。44.24 秒附近的自动转写宽边界包含起唱前的音乐。",
+      "visual_evidence": "43.87 秒开始开唇，44.07–44.37 秒已大开成圆口并持续做发声状，44.47–44.97 秒逐步收成小圆口，45.07 秒又张大。",
+      "reason": "开口后已进入夸张的持音表演，领先新元音约半秒，超过正常的一瞬吸气或辅音预备。",
+      "priority": "major", "suggestion": "用 44.55 秒附近可测的人声进入作为锚点，把 OH 张口移到该处，或在起唱前留一个未开唱的反应镜头。"
+    },
+    {
+      "id": "G11", "source_id": "mv_lazy", "dimension": "continuity", "criterion_id": "V3/V2", "decision": "revise",
+      "intervals": [{"start_s": 94.00, "end_s": 94.20}, {"start_s": 96.00, "end_s": 96.22}],
+      "finding": "毕业幻想里双手间的游戏手柄无交接地消失，再回到原握位。",
+      "audio_evidence": "",
+      "visual_evidence": "94.03 秒双手仍在胸前抓黑色手柄，94.17 秒双手在同一连续画面里变为空拳。96.03 秒胸前两手仍可见，96.17 秒手柄又横跨两掌。帽穗和空中的毕业卷轴持续运动，手没有移出画外。",
+      "reason": "漂浮卷轴属于幻想。手柄被这双手明确持有，随后缺少抛出、取回或特效触发，破坏同一次庆祝动作。",
+      "priority": "major", "suggestion": "重做双手及手柄轨迹。保留同一手柄，或清楚拍出放开、落下和取回。"
+    },
+    {
+      "id": "G12", "source_id": "mv_lazy", "dimension": "continuity", "criterion_id": "V3/V2", "decision": "revise",
+      "intervals": [{"start_s": 104.15, "end_s": 104.49}, {"start_s": 106.83, "end_s": 107.54}],
+      "finding": "同一沙发表演里麦克风、悬垂的线与遥控器没有连续的手部轨迹。",
+      "audio_evidence": "",
+      "visual_evidence": "104.23 秒麦在一手，伸出的另一手没有清晰的遥控器，104.47 秒已持黑色遥控器朝外指。倒下时两件道具都能见到，107.10–107.30 秒双掌伸起为空，黑麦与线没有离手轨迹，107.43–107.50 秒原一侧的手在画中重新拿到带线麦。",
+      "reason": "夸张跌坐允许松手或从沙发捡回道具。裸露手部与支配动作连续可见，却没有道具经过坐垫或经另一手交接的中间动作。",
+      "priority": "major", "suggestion": "以固定参考逐帧匹配持麦手、握遥控器的手及线的运动，或用可见且合逻辑的放下和捡起动作。"
+    },
+    {
+      "id": "G13", "source_id": "mv_lazy", "dimension": "audio_visual", "criterion_id": "AV3/AV2/V6", "decision": "revise",
+      "intervals": [{"start_s": 104.40, "end_s": 104.75}, {"start_s": 106.93, "end_s": 107.48}, {"start_s": 109.55, "end_s": 110.55}],
+      "finding": "持麦表演的起唱、跌坐和尾音没有连续匹配主唱，尾音处动作近停后骤复。",
+      "audio_evidence": "约 104.73 秒进入清晰 Oh。107 秒之后新唱 I said it 仍清晰、在前景。109.4 秒后 can 的乐音有振动和可见谐波变化，约 110.5 秒前后已向句尾过渡。",
+      "visual_evidence": "104.43 秒麦已在嘴边，圆张口先起；107.10–107.30 秒跌在沙发上冲镜头挥空手，面部和口部动作未跟上重复唱句；109.67–110.43 秒的遥控器、持麦手、张口和布褶近乎锁在相同位置，110.50 秒后口与手重新活跃。约 109.97–110.17 秒相邻采样帧全画面平均亮度绝对差约 0.1/255。",
+      "reason": "明确的持麦表演建立了对嘴预期。延音可以维持张口，但无法解释手、麦和全景一起近停并恢复，或跌坐处的新音节失配。",
+      "priority": "major", "suggestion": "按伴奏与主唱的实际起止重贴唱口。跌坐期间可切固定戏剧反应，尾长音用有微动、能收口的连续素材替换。"
+    },
+    {
+      "id": "G14", "source_id": "mv_lazy", "dimension": "text", "criterion_id": "V5", "decision": "revise",
+      "intervals": [{"start_s": 121.32, "end_s": 122.83}],
+      "finding": "作为叙事信息放大的手机来电界面是伪字。",
+      "audio_evidence": "此处歌曲讲拒接电话。",
+      "visual_evidence": "121.37–122.77 秒对焦落到前景手机，蓝色标题和接听绿色按钮均有轮廓，主信息两行是类似 REINENIC Dim 的无意义字串，放大后也无法辨认为姓名或来电状态。",
+      "reason": "构图把该屏幕当作剧情信息给观众看，文本有意可见且清晰到会被阅读。",
+      "priority": "minor", "suggestion": "替换为简洁的有效来电信息，四角跟踪到屏幕并保留透视和反光。"
+    },
+    {
+      "id": "G15", "source_id": "mv_lazy", "dimension": "continuity", "criterion_id": "V4/V7", "decision": "revise",
+      "intervals": [{"start_s": 122.58, "end_s": 123.76}],
+      "finding": "同一次手机查看与甩出动作的相邻机位对不上主角内层衣服和来电的手。",
+      "audio_evidence": "拒接电话的同一句仍在进行，约 124.5 秒才转入留言。",
+      "visual_evidence": "122.6–122.8 秒同样的花纹外披肩内是浅蓝上衣，手机由镜头前左侧的一只手举在人物面前。122.83 秒同床和书桌的后续角度里披肩近似，内衣却变芥末黄，人物低头从自己身侧取出手机，随即甩出。",
+      "reason": "同一地点同一披肩且两镜在一个短动作内，连剪将前景持机解释为这次扔手机的起点。若原意为另一时刻或第二人，该交接或地点转换需要清楚的画面线索。",
+      "priority": "minor", "suggestion": "匹配内搭和手机所在的手，补一个取机或交接动作，如要拆成两个时间点则用清楚的镜头边界。"
+    },
+    {
+      "id": "G16", "source_id": "mv_lazy", "dimension": "continuity", "criterion_id": "V3/V2", "decision": "revise",
+      "intervals": [{"start_s": 124.84, "end_s": 125.87}],
+      "finding": "扔进洗衣篮的手机在飞行中从刚性长方体变成厚软的两瓣物。",
+      "audio_evidence": "",
+      "visual_evidence": "124.90 秒空中物体有平直发亮屏幕，125.10–125.30 秒有细直的手机侧边，125.40–125.50 秒变厚，125.60–125.80 秒成两瓣团块后落在衣物里。变化发生在接触篮子以前、同一镜头中。",
+      "reason": "刚性手机旋转可以改变投影宽度，落入前的两瓣轮廓、厚度和软形变不能由转面充分解释。",
+      "priority": "major", "suggestion": "以固定尺寸、同一外壳和屏幕的手机重做抛物线，使用遮挡和衣物受力表现落点。"
+    },
+    {
+      "id": "G17", "source_id": "mv_lazy", "dimension": "audio_visual", "criterion_id": "AV2/V5", "decision": "revise",
+      "intervals": [{"start_s": 128.35, "end_s": 134.91}, {"start_s": 136.9, "end_s": 138.52}],
+      "finding": "桥段边界的歌词提示块时序错，下一唱句过早出字，后面重复句又迟换。",
+      "audio_evidence": "约 128.4–130.9 秒仍在唱 I'm not doing anything，独立的 No, I ain't gonna comb my hair 下一句才进。anywhere 的尾音过后进入一串短促 no。",
+      "visual_evidence": "128.50 秒画面已经把 I'm not doing anything 与 no I ain't gonna comb my hair 烧在同一行，两句一起挂到约 134.9 秒。137.5 秒仍显示 cause I ain't going anywhere，138.50 秒才看见切到连续 no。",
+      "reason": "首处提前约两秒并把两句合成一个长达六秒的提示，桥段的独立起句和反复节奏失去边界。后处应据原音改成独立提示。",
+      "priority": "major", "suggestion": "按句和原声起音分切两个提示块，单独定时 no 的反复段，再核对字幕开始和撤下时机。"
+    },
+    {
+      "id": "G18", "source_id": "mv_lazy", "dimension": "text", "criterion_id": "V5", "decision": "revise",
+      "intervals": [{"start_s": 92.48, "end_s": 93.44}, {"start_s": 141.42, "end_s": 142.31}, {"start_s": 149.04, "end_s": 153.67}],
+      "finding": "可辨认的应答和反复人声有漏配，尤其整段 yeah 合唱无词。",
+      "audio_evidence": "过山车段 90.9–92 秒的 this is great 后，约 92.7–93.4 秒又有一遍较高音色的应答。141.5 秒后仍有 no 的发声和尾音。149–153 秒有多次清楚的 yeah 和最后延音，鼓和旋律同时进行。",
+      "visual_evidence": "过山车画面 92.0 秒还显示上一句，92.50–93.43 秒对应的二次应答无字。141.50–142.30 秒厨房画面没有歌词，149.0–153.5 秒五人分屏舞蹈全程无歌词，切红毯近景后才恢复。",
+      "reason": "前段同类 no 已采用歌词字幕。这三处均有可辨认的声句，补上后能维持歌词提示的一致性。仅器乐或纯口哨的空白可以保留。",
+      "priority": "minor", "suggestion": "补齐可辨词的反复声句并按节拍归组，用原声确认重复次数与尾音结束。"
+    },
+    {
+      "id": "G19", "source_id": "mv_lazy", "dimension": "editing_technical", "criterion_id": "V6/V1", "decision": "revise",
+      "intervals": [{"start_s": 38.60, "end_s": 39.67}],
+      "finding": "电视前坐着模仿舞蹈的动作持续叠出相隔数像素的头、手和腿轮廓。",
+      "audio_evidence": "MTV 句下的配乐保持规律，约 38.44、38.77、39.09、39.46 秒均有清晰脉冲。",
+      "visual_evidence": "38.87、38.93、39.00、39.40、39.53 秒附近，多帧可同时辨出两套下巴/发缘、拳头与条纹膝盖的轮廓，坐垫与背后电视边缘清楚。38.80、39.20、39.67 秒的动作轮廓相对单一。",
+      "reason": "快速摆手可以留下运动拖影。这里分离的手和脸轮廓持续在清楚帧之间反复出现，动作的观看清晰度下降。",
+      "priority": "minor", "suggestion": "检查该段变速、插帧或叠帧节点，用连续的原速动作重做视觉节奏，避免混合两个姿势。"
+    },
+    {
+      "id": "G20", "source_id": "mv_lazy", "dimension": "structure_contact", "criterion_id": "V2/V3", "decision": "revise",
+      "intervals": [{"start_s": 20.43, "end_s": 21.86}],
+      "finding": "窥窗动作中，手边的百叶片聚成一块并在松手时重排，接触和受力不连续。",
+      "audio_evidence": "",
+      "visual_evidence": "20.53–21.20 秒双手抬起中央边缘时，几根相邻叶片斜叠为三角楔形，叶片分界在手附近消失，靠拉绳的一段出现悬空短线。21.47–21.86 秒手向下退出时，楔形区恢复为平行叶片，单片端点未沿原导向连续回落。",
+      "reason": "扒开百叶的动作合理，柔性叶片能弯曲，整束从分离到并成厚片再重排仍造成可复核的道具形变。",
+      "priority": "minor", "suggestion": "跟踪受力的单根叶片与拉绳，保留叶片连接点和可见端缘，给松手后的回弹留连续帧。"
+    }
+  ],
+  "uncertain_observations": [
+    {"id": "U01", "criterion_id": "V2/V3/V4", "intervals": [{"start_s": 78.56, "end_s": 80.1}], "observation": "面具舞镜头中拣起的黑色小物在 78.63–79.10 秒于真人和镜中腰前均有迹象，随后手降到袍侧，镜中手与实拍手的轮廓和衣襟重叠。现有角度不足以判断遗失、错手反射或藏于掌心。"},
+    {"id": "U02", "criterion_id": "V4/V7", "intervals": [{"start_s": 135.9, "end_s": 137.7}], "observation": "链门全景转近景后下颌、上唇阴影和年龄感有变。近景照明和机位均改变，全景面部像素有限，同一演员的阴影与景别差可以解释部分变化。"},
+    {"id": "U03", "criterion_id": "AV4", "intervals": [{"start_s": 38.6, "end_s": 39.67}, {"start_s": 79.55, "end_s": 82.73}, {"start_s": 148.77, "end_s": 153.76}], "observation": "歌曲稳定网格约 0.686 秒/拍。沙发点头、镜前脚步和五人分屏各列的重心峰值有局部偏移。沙发振幅峰值约 38.80、39.13–39.20、39.50–39.53 秒仍接近半拍序列，分屏各列允许错相。没有足够的音乐与运动锚点支持把这些动作整段判成变速脱拍。明确双影已列 G19。"},
+    {"id": "U04", "criterion_id": "V1/V2", "intervals": [{"start_s": 24.37, "end_s": 25.5}, {"start_s": 159.77, "end_s": 161.35}], "observation": "沙发前两只裸脚有大透视缩短和互相遮挡，床上飞扑的下肢被袍子遮挡。两处不足以确认脚趾增减或肢体穿床。"},
+    {"id": "U05", "criterion_id": "AV1/A1", "intervals": [{"start_s": 90.85, "end_s": 93.45}, {"start_s": 186.5, "end_s": 188.3}], "observation": "过山车段的高音短应答可与歌曲里的重复声句对上，结尾橙色光闪处仍是尾句和配乐。对独立现场喊叫、警报或铃声的归因未获音谱与画面双证据。"}
+  ]
+}

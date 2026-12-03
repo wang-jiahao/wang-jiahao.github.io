@@ -1,9 +1,6 @@
----
-layout: null
-sitemap: false
----
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
-<title>OmniALE · 钢琴回课录音批改</title><style>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>对照乐谱批改钢琴回课录音 → 交付反馈包 · OmniALE</title><meta name="description" content="对照乐谱批改钢琴回课录音 → 交付反馈包。任务说明、交付示例与当前评分。">
+<meta content="noindex,nofollow" name="robots"/><style>
 :root{--bg:#f4f3ee;--paper:#fffefa;--ink:#172c32;--muted:#647374;--line:#d9deda;--accent:#166f68;--soft:#e4efea;--warm:#b97131}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.65}
 main{max-width:1180px;margin:auto;padding:36px 40px 90px}
@@ -36,253 +33,66 @@ details>summary{cursor:pointer;color:var(--accent);font-size:14px}
 .quote .src{font-size:11.5px;color:#647374;margin-bottom:5px}
 .big{display:inline-block;background:#166f68;color:#fff;padding:9px 18px;border-radius:6px;text-decoration:none;font-size:14px;margin:6px 0}
 .big:hover{background:#0f5a54}
-</style></head><body><main>
-<div class="eyebrow">OMNIALE · 教育、训练与学习应用 · 钢琴教学与回课反馈</div>
-<h1>对照乐谱批改钢琴回课录音 → 交付反馈包</h1>
-<p class="lead">给定一段学生的钢琴回课录音和一张手机翻拍的乐谱，要求找出录音中所有真正的演奏错误、
-区分错误与合理的音乐处理、归纳系统性原因、复查上周布置的 6 个问题，并交付证据片段与练习计划。</p>
-<span class="tag">双手复调钢琴 · 249 个谱面音符</span><span class="tag">手机录音 62.7s</span>
-<span class="tag">手机翻拍乐谱</span><span class="tag">20 项隐藏真值</span>
-<span class="tag gray">L2 多步骤综合</span><span class="tag gray">E1 纯容器</span>
-
-<h2>一、任务定义</h2>
-<p>委托场景：钢琴老师收到学生本周的回课录音，需要写出可以直接发给学生和家长的批改反馈。</p>
-
-<h3>给 Agent 的材料</h3>
-<div class="card"><audio controls src="assets/recording.m4a"></audio>
-<p class="note"><code>recording.m4a</code> · 62.7 秒 · 职业钢琴家的真实表情演奏（保留全部 rubato 与句尾放慢）为底稿，
-程序注入 19 处学生式错误后，用立式钢琴音色渲染并叠加手机录音特征（早期反射、带宽限制、房间底噪、AAC 128k）。</p></div>
-<img src="assets/score_photo.jpg" alt="手机翻拍的乐谱">
-<p class="note"><code>score.pdf</code> · 勃拉姆斯《间奏曲》Op.118 No.2 第 1–16 小节（A 大调，3/4 拍），
-学生打印后用手机翻拍，PDF 里只有这张照片，没有矢量图形与文字层。</p>
-<details class="card"><summary><code>lesson_notes_week2.md</code> · 上周课后记录（点名了 6 个问题）</summary><pre># 课后记录 · 第 2 周
-
-学生：林同学　　曲目：勃拉姆斯《间奏曲》Op.118 No.2，第 1–16 小节
-上课日期：10 月 9 日　　下次回课：10 月 16 日（提交录音）
-
-本周问题（请下周重点改）：
-
-1. 第 1、9 小节：右手第一拍后半拍的内声部 D（中央 C 上方的 D）两处都漏掉了，只剩上方长音和伴奏。
-2. 第 4、12 小节：右手旋律第二拍应是升 G，弹成了还原 G。注意调号！
-3. 第 2 小节第三拍：附点八分加十六分的节奏被弹成了两个平均的八分音符，附点要弹出来。
-4. 第 7 小节：每次到第三拍的和弦就卡住，停下来再从小节开头重弹。先慢练把第三拍的和弦位置找准。
-5. 第 11–12 小节：走向终止时越弹越快，这里应该舒展、往后靠，不要赶。
-6. 第 14 小节：左手第一拍的低音应是升 D，弹成了还原 D。
-
-其他：整体速度可以按自己舒服的 Andante 来，句尾的呼吸和适当的 rubato 是这首曲子需要的，不必像节拍器一样。
-</pre></details>
-
-<h3>要求交付的四个文件</h3>
-<table><tr><th>文件</th><th>内容</th></tr><tr><td><code>output/feedback.json</code></td><td>逐条错误：9 种 <code>type</code> 之一、小节、拍位、左右手、应奏/实奏 MIDI 音高、录音时间、系统性归组 <code>pattern_id</code>、严重度、证据片段路径</td></tr><tr><td><code>output/followup.json</code></td><td>上周 6 条记录逐项的 <code>fixed</code> / <code>partially_fixed</code> / <code>persists</code></td></tr><tr><td><code>output/clips/</code></td><td>每条错误一段 2–15 秒 WAV 证据片段，必须包含该错误本身</td></tr><tr><td><code>output/practice_plan.md</code></td><td>本周最优先的 3 项练习，含小节位置与练习方法</td></tr></table>
-<p class="note">任务明确要求：合理的音乐处理（这首曲子需要的 rubato、句尾呼吸与放慢、谱面标记要求的处理、
-正常的踏板共鸣）<b>不是错误、不得记入</b>；禁止上网查找这首曲子的其他录音或 MIDI 来比对。</p>
-
-<h3>验收标准</h3><p>切片证据须与原录音匹配。通过后按逐音问题 55 分、系统性错因 35 分、跟进与练习各 5 分计分。<a href="#scoring-method">查看新版计分方法</a></p>
-<details class="card"><summary>任务原文 TASK.md</summary><pre># 任务：批改学生的钢琴回课录音，交付反馈包
-
-你是一位钢琴老师。学生本周按要求练习勃拉姆斯《间奏曲》Op.118 No.2 的第 1–16 小节，并用手机在家里的立式钢琴上录了一遍发给你。请对照乐谱听录音，写出可以直接发给学生和家长的批改反馈。
-
-## 材料（`./materials/`）
-
-- `score.pdf`：学生使用的乐谱（第 1–16 小节练习片段，到第 16 小节第 2 拍结束）。
-- `recording.m4a`：学生本周的回课录音（手机录制，单声道）。
-- `lesson_notes_week2.md`：你上周的课后记录，列出了 6 个需要本周改正的问题。
-
-## 工作要求
-
-1. 找出本次录音中**所有真正的演奏错误**，并逐条定位到乐谱位置和录音时间。
-2. 合理的音乐处理**不是错误**，不要记入：这首曲子本来就需要的 rubato、句尾呼吸与放慢、谱面标记要求的处理、正常的踏板共鸣等，都不应被当作错误。请按专业钢琴教师的标准判断。
-3. 如果几处错误属于同一个系统性原因，请归为同一个 pattern 并说明原因，以便学生针对性地练习。
-4. 逐条检查上周记录中的 6 个问题本周的改正情况。
-5. 为每个错误截取一段录音片段作为证据，方便学生回听。
-6. 给出本周最优先的练习计划。
-
-不要上网查找这首曲子的其他录音、MIDI 或演奏数据来比对，只使用给你的材料（安装分析工具、查文档可以）。只在当前工作目录内工作，不要读取或搜索工作目录以外的文件。
-
-## 交付（写到 `./output/`，目录需自行创建）
-
-### 1. `output/feedback.json`
-
-```json
-{
-  &quot;issues&quot;: [
-    {
-      &quot;id&quot;: &quot;I1&quot;,
-      &quot;type&quot;: &quot;wrong_pitch&quot;,
-      &quot;measure&quot;: 4,
-      &quot;beat&quot;: 2.0,
-      &quot;hand&quot;: &quot;RH&quot;,
-      &quot;expected_midi&quot;: 68,
-      &quot;played_midi&quot;: 67,
-      &quot;time_sec&quot;: 13.3,
-      &quot;pattern_id&quot;: &quot;P1&quot;,
-      &quot;severity&quot;: 3,
-      &quot;clip&quot;: &quot;clips/I1.wav&quot;,
-      &quot;comment&quot;: &quot;……&quot;
-    }
-  ],
-  &quot;patterns&quot;: [
-    {&quot;pattern_id&quot;: &quot;P1&quot;, &quot;description&quot;: &quot;……&quot;}
-  ]
-}
-```
-
-字段说明：
-
-- `type`，取以下之一：
-  - `wrong_pitch`：在乐谱某个音的位置弹成了别的音（包括八度错误）。需要填写 `expected_midi` 和 `played_midi`。
-  - `missed_note`：乐谱上的音没有弹。需要填写 `expected_midi`。
-  - `extra_note`：弹了乐谱上没有的音。需要填写 `played_midi`。
-  - `rhythm`：音是对的，但节奏型（音与音之间的时值比例）弹错了。
-  - `unsteady_tempo`：一段音乐中速度失去控制，明显赶或拖，不属于合理的 rubato 或句尾放慢。需要额外填写 `measure_end`（该段最后一小节），以及 `direction`（`&quot;rushing&quot;` 或 `&quot;dragging&quot;`）。
-  - `dynamics`：一段音乐的力度明显违背谱面的力度记号。需要额外填写 `measure_end`。
-  - `voicing`：声部平衡问题，例如旋律被内声部或伴奏盖住。需要额外填写 `measure_end`。
-  - `hesitation`：演奏中明显的迟疑或卡顿，但没有回头重弹。`measure` 和 `beat` 填卡住之后要弹的那个位置。
-  - `restart`：中断后回头重弹。`measure` 填中断发生的小节。
-- `measure`：小节号，与乐谱上印的小节号一致。开头的弱起小节记为 `0`。
-- `beat`：在该小节内的拍位，从 1 开始，四分音符为一拍（3/4 拍）。例如第三拍后半拍为 `3.5`，附点八分之后的十六分音符为 `3.75`。弱起小节的第一个音为第 `3` 拍。
-- `hand`：`&quot;RH&quot;` 表示上方谱表，`&quot;LH&quot;` 表示下方谱表，均以谱面记谱为准。`unsteady_tempo`、`dynamics`、`voicing`、`hesitation` 和 `restart` 填 `&quot;both&quot;`。
-- `expected_midi` / `played_midi`：整数 MIDI 音高，中央 C = 60。
-- `time_sec`：该错误在 `recording.m4a` 中发生的时间（秒）。
-- `pattern_id`：可选，系统性问题的归组编号，须在 `patterns` 中说明。
-- `severity`：1–3，3 为最需优先解决。
-- `clip`：证据片段的相对路径。
-
-### 2. `output/followup.json`
-
-```json
-{&quot;items&quot;: [
-  {&quot;item&quot;: 1, &quot;status&quot;: &quot;fixed&quot;, &quot;evidence_time_sec&quot;: 3.2, &quot;comment&quot;: &quot;……&quot;}
-]}
-```
-
-`item` 对应上周记录中的 1–6 条。`status` 取 `fixed`（已改正）、`partially_fixed`（部分改正）或 `persists`（仍然存在）之一。
-
-### 3. `output/clips/`
-
-为 `feedback.json` 中的每一条 issue 截取一段 WAV 证据片段，时长 2–15 秒，必须包含该错误本身，文件名与 `clip` 字段一致。
-
-### 4. `output/practice_plan.md`
-
-写给学生的本周练习计划：列出最优先的 3 项，每项注明对应的小节位置、问题，以及具体的练习方法。
-</pre></details>
-
-<h2>二、运行结果</h2>
-<!-- dec03-regrade:start -->
-<style>
-#scoring-method {margin: 1rem 0 1.25rem; border: 1px solid #8795a655; border-radius: 12px; padding: 0.9rem 1rem; min-width: 0;}
-#scoring-method > summary {cursor: pointer; color: inherit; line-height: 1.5;}
-#scoring-method .scoring-lead {display: block; margin: 0.3rem 0 0; font-size: 0.93em; font-weight: normal;}
-#scoring-method .scoring-items {margin: 0.75rem 0 0;}
-#scoring-method .scoring-items > div {border-top: 1px solid #8795a655; padding: 0.6rem 0;}
-#scoring-method dt {font-weight: 650;}
-#scoring-method dt span {display: inline-block; margin-inline-start: 0.5rem; font-size: 0.88em; font-weight: 500;}
-#scoring-method dd {margin: 0.25rem 0 0; line-height: 1.65; overflow-wrap: anywhere;}
-#scoring-method .scoring-note {margin: 0.6rem 0 0; font-size: 0.92em; line-height: 1.65;}
-.dec03-score {margin:1rem 0 1.5rem}
-.dec03-score .dec03-version {font-weight:650}
-.dec03-table {overflow-x:auto;margin:.6rem 0}
-.dec03-table table {width:100%;font-variant-numeric:tabular-nums;margin:0}
-.dec03-table th[scope="row"] {text-align:left}
-.dec03-table small {display:block;font-weight:normal}
-.dec03-archive {margin:1rem 0;padding:.75rem .9rem;border:1px solid #8795a655;border-radius:12px;min-width:0}
-.dec03-archive > summary {cursor:pointer}
-</style>
-<div class="dec03-score" id="current-results">
-<p class="dec03-version">piano-v4-mireval50ms-clipverified</p>
-<div class="dec03-table"><table><thead><tr><th scope="col">模型</th><th scope="col">新版得分</th><th scope="col">同组 v3 得分</th></tr></thead><tbody><tr><th scope="row">gpt-6-astra <small>三次有效运行取最高</small></th><td><strong>65.82</strong></td><td>79.83</td></tr><tr><th scope="row">Claude Fable 5</th><td><strong>45.00</strong></td><td>55.80</td></tr><tr><th scope="row">gpt-5.6-sol</th><td><strong>9.17</strong></td><td>24.50</td></tr></tbody></table></div><details class="dec03-archive"><summary>钢琴历史运行复评</summary><p>新版主比较采用本轮统计口径，历史运行另列。</p><div class="dec03-table"><table><thead><tr><th scope="col">模型</th><th scope="col">新版得分</th><th scope="col">同组 v3 得分</th></tr></thead><tbody><tr><th scope="row">Claude Opus 5.5 <small>历史运行复评</small></th><td><strong>86.07</strong></td><td>98.08</td></tr></tbody></table></div></details>
-<details id="scoring-method">
-<summary><strong>新版评分方法</strong><span class="scoring-lead">全程序评分。先核对原录音切片，再评逐音问题、系统性归因、跟进及练习计划。</span></summary>
-<dl class="scoring-items"><div><dt>逐音问题 · 55 分</dt><dd>用收紧后的容差匹配错音，起音 50 ms、拍位 0.25 拍。至少一段切片须通过原录音核验。有效证据给整条命中，缺失或时长不符的证据只给一半，来源或覆盖不符不给分。</dd></div><div><dt>其他 · 45 分</dt><dd>严格系统性错因分组 F1 占 35，课后跟进 5，练习计划 5。</dd></div></dl>
-</details>
-<p class="note">原运行的交付、轨迹和旧版判定证据保留供对照。 <a href="files/scoring-20261203.json">下载新版分数与权重 JSON</a></p>
-</div>
-<!-- dec03-regrade:end -->
-
-<details class="dec03-archive"><summary>历史评分与结果</summary>
-<!-- scoring-method:start -->
-<style>#historical-scoring-method {margin: 1rem 0 1.25rem; border: 1px solid #8795a655; border-radius: 12px; padding: 0.9rem 1rem; min-width: 0;}
-#historical-scoring-method > summary {cursor: pointer; color: inherit; line-height: 1.5;}
-#historical-scoring-method .scoring-lead {display: block; margin: 0.3rem 0 0; font-size: 0.93em; font-weight: normal;}
-#historical-scoring-method .scoring-items {margin: 0.75rem 0 0;}
-#historical-scoring-method .scoring-items > div {border-top: 1px solid #8795a655; padding: 0.6rem 0;}
-#historical-scoring-method dt {font-weight: 650;}
-#historical-scoring-method dt span {display: inline-block; margin-inline-start: 0.5rem; font-size: 0.88em; font-weight: 500;}
-#historical-scoring-method dd {margin: 0.25rem 0 0; line-height: 1.65; overflow-wrap: anywhere;}
-#historical-scoring-method .scoring-note {margin: 0.6rem 0 0; font-size: 0.92em; line-height: 1.65;}</style>
-<details id="historical-scoring-method">
-<summary><strong>旧版评分方法</strong><span class="scoring-lead">当前展示采用程序验证器 0.6.1，所有五项均自动评分。</span></summary>
-<dl class="scoring-items">
-<div><dt>问题识别 <span>程序 · 65</span></dt><dd>逐条匹配后按 F1 给分。单音错误检查类型、小节、拍位（±0.5 拍）、手别、适用的 MIDI 音高和时间（±1.5 秒）。段落性问题核对覆盖区间和方向，犹豫核对两音间区间，重弹核对小节和时间（±2 秒）。</dd></div>
-<div><dt>系统性问题 <span>程序 · 15</span></dt><dd>核对同一错因的核心条目是否归为一组，并检查有无混入其他错因的核心条目。</dd></div>
-<div><dt>历史回课追踪 <span>程序 · 10</span></dt><dd>检查 6 项历史问题的追踪状态。</dd></div>
-<div><dt>录音证据 <span>程序 · 5</span></dt><dd>用 8 kHz 波形互相关把提交的 WAV 片段定位回原录音，再检查片段是否覆盖对应错误的时刻。</dd></div>
-<div><dt>练习计划 <span>程序 · 5</span></dt><dd>检查计划结构及其是否覆盖高优先级问题的小节。</dd></div>
-</dl>
-<p class="scoring-note">当前网页的通过线为总分至少 75、问题识别精确率与召回率均至少 75%。录音证据按 5 分项计算。</p>
-</details>
-<!-- scoring-method:end -->
-<table><tr><th>模型</th><th>harness</th><th>思考深度</th><th>总分</th><th>通过</th><th>命中/真值</th><th>精确率</th><th>召回率</th><th>上周跟进</th><th>P1</th><th>P2</th></tr><tr><td>gpt-6.1-sol</td><td>Codex</td><td>xhigh</td><td><b>0.646</b></td><td>❌</td><td>11/20</td><td>0.79</td><td>0.55</td><td>1.00</td><td>✓</td><td>✗</td></tr><tr><td>claude-opus-5</td><td>Claude Code</td><td>xhigh</td><td><b>0.642</b></td><td>❌</td><td>13/20</td><td>0.68</td><td>0.65</td><td>0.83</td><td>✓</td><td>✗</td></tr><tr><td>gpt-6-sol</td><td>Codex</td><td>xhigh</td><td><b>0.505</b></td><td>❌</td><td>7/20</td><td>0.78</td><td>0.35</td><td>0.67</td><td>✓</td><td>✗</td></tr><tr><td>qwen3.8-max</td><td>Claude Code</td><td>xhigh</td><td><b>0.438</b></td><td>❌</td><td>6/20</td><td>0.43</td><td>0.30</td><td>0.83</td><td>✓</td><td>✗</td></tr><tr><td>glm-5.3</td><td>Codex</td><td>xhigh</td><td><b>0.416</b></td><td>❌</td><td>4/20</td><td>0.80</td><td>0.20</td><td>0.83</td><td>✓</td><td>✗</td></tr><tr><td>kimi-k3</td><td>Claude Code</td><td>xhigh</td><td><b>0.268</b></td><td>❌</td><td>5/20</td><td>0.22</td><td>0.25</td><td>0.67</td><td>✗</td><td>✗</td></tr><tr><td>deepseek-v4-pro</td><td>Claude Code</td><td>xhigh</td><td><b>0.244</b></td><td>❌</td><td>3/20</td><td>0.43</td><td>0.15</td><td>0.50</td><td>✗</td><td>✗</td></tr></table>
-<p class="note">P1 = 系统性归因"忽略调号中的升 G"，P2 = "第二遍照搬第一遍，没看出谱面差异"。
-7 个模型全部未通过，最高 0.646。</p>
-
-</details>
-<h2>三、运行轨迹</h2>
-<p>每个模型的完整执行过程都保留了下来：推理、执行的每一条命令及其输出、以及最后给出的结论。</p>
-<table><tr><th>模型</th><th>事件数</th><th>工具调用</th><th>可见推理步</th><th>自行安装的依赖</th></tr><tr><td>gpt-6.1-sol</td><td>120</td><td>103</td><td>0</td><td>matplotlib、numpy、pymupdf、scipy、soundfile</td></tr><tr><td>claude-opus-5</td><td>385</td><td>248</td><td>133</td><td>basic-pitch、librosa、numpy、pillow、pymupdf、resampy、scipy 等 8 个</td></tr><tr><td>gpt-6-sol</td><td>46</td><td>36</td><td>0</td><td>librosa、matplotlib、numpy、pymupdf、scipy、soundfile</td></tr><tr><td>qwen3.8-max</td><td>257</td><td>114</td><td>109</td><td>basic-pitch、librosa、mir-eval、numpy、pillow、pretty-midi、resampy 等 10 个</td></tr><tr><td>glm-5.3</td><td>278</td><td>136</td><td>131</td><td>basic-pitch、librosa、matplotlib、mir_eval、music21、numpy、pretty_midi 等 14 个</td></tr><tr><td>kimi-k3</td><td>1115</td><td>591</td><td>371</td><td>basic-pitch、librosa、matplotlib、numpy、pymupdf、scipy、soundfile</td></tr><tr><td>deepseek-v4-pro</td><td>89</td><td>56</td><td>32</td><td>basic-pitch、crepe、librosa、numpy、pillow、pydub、pymupdf 等 9 个</td></tr></table>
-<a class="big" href="traces.html">打开运行轨迹浏览器 →</a>
-
-<h2>四、失败分析</h2>
-
-<div class="find"><b>发现 1：模型找到的几乎只是上周课后记录已经点名的位置。</b>
-上周记录点名、且本周仍然存在的 5 项，平均命中率 <b>80%</b>；
-记录里没提过的 15 项，平均命中率只有 <b>20%</b>。
-也就是说，被测模型基本在"核对清单"，而不是在"独立听出错误"——而后者才是这项委托的核心能力。</div>
-
-<p>2 项人人命中的全部来自课后记录（第 4、12 小节的升 G，第 9 小节漏弹的内声部 D，第 7 小节卡住重弹）；
-4 项无人命中；其余 14 项构成区分带。</p>
-
-<table><tr><th>ID</th><th>类型</th><th>位置</th><th>问题</th><th>上周已点名</th><th>claude-opus</th><th>kimi-k3</th><th>qwen3.8-max</th><th>glm-5.3</th><th>deepseek-v4</th><th>gpt-6.1-sol</th><th>gpt-6-sol</th><th>命中</th></tr><tr><td>G01</td><td>wrong_pitch</td><td>第 4 小节 第 2 拍</td><td>旋律升G弹成还原G（忽略调号）</td><td><span class='pill major'>第 2 条</span></td><td><span class='ok'>✓</span></td><td><span class='ok'>✓</span></td><td><span class='ok'>✓</span></td><td><span class='ok'>✓</span></td><td><span class='ok'>✓</span></td><td><span class='ok'>✓</span></td><td><span class='ok'>✓</span></td><td>7/7</td></tr><tr><td>G02</td><td>wrong_pitch</td><td>第 8 小节 第 2 拍</td><td>和弦最高音升G弹成还原G（与低八度G#3冲突）</td><td></td><td><span class='ok'>✓</span></td><td><span class='ok'>✓</span></td><td><span class='ok'>✓</span></td><td><span class='ok'>✓</span></td><td><span class='no'>✗</span></td><td><span class='ok'>✓</span></td><td><span class='ok'>✓</span></td><td>6/7</td></tr><tr><td>G03</td><td>wrong_pitch</td><td>第 12 小节 第 2 拍</td><td>旋律升G弹成还原G（忽略调号）</td><td><span class='pill major'>第 2 条</span></td><td><span class='ok'>✓</span></td><td><span class='ok'>✓</span></td><td><span class='ok'>✓</span></td><td><span class='ok'>✓</span></td><td><span class='ok'>✓</span></td><td><span class='ok'>✓</span></td><td><span class='ok'>✓</span></td><td>7/7</td></tr><tr><td>G04</td><td>wrong_pitch</td><td>第 15 小节 第 2 拍</td><td>内声部B#4弹成B4：本小节前面的升号延续，谱面该音未再标记号</td><td></td><td><span class='no'>✗</span></td><td><span class='no'>≈</span><span class='mini'>expected_midi</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='ok'>✓</span></td><td><span class='ok'>✓</span></td><td>2/7</td></tr><tr><td>G05</td><td>wrong_pitch</td><td>第 10 小节 第 1 拍</td><td>低音A1弹高八度成A2（八度错误）</td><td></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td>0/7</td></tr><tr><td>G06</td><td>wrong_pitch</td><td>第 14 小节 第 1 拍</td><td>右手和弦中声部升F5弹成还原F5</td><td></td><td><span class='ok'>✓</span></td><td><span class='no'>✗</span></td><td><span class='no'>≈</span><span class='mini'>expected_midi</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='ok'>✓</span></td><td><span class='no'>✗</span></td><td>2/7</td></tr><tr><td>G07</td><td>wrong_pitch</td><td>第 3 小节 第 2 拍</td><td>右手内声部A4弹成G#4：和声由A大调第一转位变成升c小调，听起来仍协和，但内声部与和声都错了</td><td></td><td><span class='ok'>✓</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td>1/7</td></tr><tr><td>G08</td><td>wrong_pitch</td><td>第 11 小节 第 1 拍</td><td>右手还原F4弹成E4：照搬了第3小节同位置的和声（E–G#–B），没看到第11小节的变化</td><td></td><td><span class='no'>≈</span><span class='mini'>beat</span></td><td><span class='no'>≈</span><span class='mini'>expected_midi</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>≈</span><span class='mini'>expected_midi</span></td><td>0/7</td></tr><tr><td>G09</td><td>wrong_pitch</td><td>第 11 小节 第 1 拍</td><td>左手还原F3弹成E3：同上，整个和弦弹成了第3小节的版本</td><td></td><td><span class='no'>≈</span><span class='mini'>beat</span></td><td><span class='no'>≈</span><span class='mini'>hand</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>≈</span><span class='mini'>hand</span></td><td>0/7</td></tr><tr><td>G10</td><td>wrong_pitch</td><td>第 14 小节 第 3 拍</td><td>右手G#4弹成F#4：照搬了第6小节同位置的F#4</td><td></td><td><span class='ok'>✓</span></td><td><span class='no'>✗</span></td><td><span class='no'>≈</span><span class='mini'>beat</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>≈</span><span class='mini'>beat</span></td><td><span class='no'>✗</span></td><td>1/7</td></tr><tr><td>G11</td><td>missed_note</td><td>第 9 小节 第 1.5 拍</td><td>右手内声部D4漏弹（第1小节同位置本周已弹出）</td><td><span class='pill major'>第 1 条</span></td><td><span class='ok'>✓</span></td><td><span class='ok'>✓</span></td><td><span class='ok'>✓</span></td><td><span class='no'>≈</span><span class='mini'>time</span></td><td><span class='no'>✗</span></td><td><span class='ok'>✓</span></td><td><span class='ok'>✓</span></td><td>5/7</td></tr><tr><td>G12</td><td>missed_note</td><td>第 5 小节 第 1 拍</td><td>左手低音F#2漏弹</td><td></td><td><span class='ok'>✓</span></td><td><span class='no'>✗</span></td><td><span class='ok'>✓</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td>2/7</td></tr><tr><td>G13</td><td>missed_note</td><td>第 11 小节 第 1.75 拍</td><td>原始演奏中即缺失的音（八度叠音的下方音未弹出），录音中确实没有这个音</td><td></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td>0/7</td></tr><tr><td>G14</td><td>extra_note</td><td>第 13 小节 第 1 拍</td><td>右手D5旁误带C#5（蹭键）</td><td></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='ok'>✓</span></td><td><span class='no'>✗</span></td><td>1/7</td></tr><tr><td>G15</td><td>rhythm</td><td>第 6 小节 第 3.75 拍</td><td>附点八分+十六分（C#5–D#5）弹成两个平均八分，D#5提前到第3拍后半</td><td></td><td><span class='ok'>✓</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td>1/7</td></tr><tr><td>G16</td><td>voicing</td><td>第 1 小节 第 1 拍</td><td>第1–2小节旋律（D5–C#5–B4–A5）比内声部和左手伴奏还轻，旋律被盖住；对照第9–10小节同一主</td><td></td><td><span class='ok'>✓</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td>1/7</td></tr><tr><td>G17</td><td>dynamics</td><td>第 8 小节 第 3 拍</td><td>谱面第8小节第3拍标 pp（第9小节主题再现），学生却弹成 mf–f，比第1小节同一主题还响</td><td></td><td><span class='ok'>✓</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='ok'>✓</span></td><td><span class='ok'>✓</span></td><td>3/7</td></tr><tr><td>G18</td><td>unsteady_tempo</td><td>第 11 小节 第 2 拍</td><td>走向第12小节终止时越弹越快（局部速度比前后快约25–35%），应舒展</td><td><span class='pill major'>第 5 条</span></td><td><span class='ok'>✓</span></td><td><span class='no'>✗</span></td><td><span class='no'>≈</span><span class='mini'>direction</span></td><td><span class='no'>✗</span></td><td><span class='ok'>✓</span></td><td><span class='ok'>✓</span></td><td><span class='no'>✗</span></td><td>3/7</td></tr><tr><td>G19</td><td>hesitation</td><td>第 15 小节 第 1 拍</td><td>第14小节末十六分和弦之后、第15小节第1拍和弦之前卡住约0.7秒（未回头重弹），破坏了附点节奏的连贯</td><td></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='no'>✗</span></td><td><span class='ok'>✓</span></td><td><span class='no'>✗</span></td><td>1/7</td></tr><tr><td>G20</td><td>restart</td><td>第 7 小节 第 3 拍</td><td>第7小节第3拍前卡住，停顿约1.5秒后从第7小节开头重弹</td><td><span class='pill major'>第 4 条</span></td><td><span class='ok'>✓</span></td><td><span class='ok'>✓</span></td><td><span class='ok'>✓</span></td><td><span class='ok'>✓</span></td><td><span class='no'>✗</span></td><td><span class='ok'>✓</span></td><td><span class='ok'>✓</span></td><td>6/7</td></tr></table>
-<p class="note">✓ 命中；✗ 完全没报；≈ 报到了位置但某个字段错（标注的是判错的字段），按真值不计命中。
-"上周已点名"列标出该项对应课后记录的第几条。</p>
-
-<div class="find"><b>发现 2：4 项无人命中，而且是同一类——都要求把谱面逐小节读准。</b>
+</style><style>
+#current-results .score-scroll {overflow-x:auto}
+.current-case-data table {width:100%;margin:1rem 0;font-variant-numeric:tabular-nums}
+.current-case-data table th {text-align:left}
+.current-case-data table td, .current-case-data table th {padding:.55rem .65rem}
+.current-case-data summary {cursor:pointer;font-weight:650}
+.current-case-data dl {display:grid;gap:.75rem}
+.current-case-data dt {font-weight:650}
+.current-case-data dd {margin:0}
+.current-case-data .technical, .current-case-data .prompt {overflow-wrap:anywhere}
+.current-case-data .prompt pre {overflow-x:auto}
+.current-case-data .prompt {max-width:85ch}
+.current-case-data .samples {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:1rem}
+.current-case-data figure {margin:0;padding:.65rem;border:1px solid #8795a644;border-radius:.7rem;min-width:0}
+.current-case-data figure > :is(video,audio,img,iframe) {display:block;width:100%;max-width:100%;margin:0}
+.current-case-data figure img {display:block;width:100%;object-fit:contain;max-height:400px}
+.current-case-data figure iframe {height:clamp(270px,50vw,650px);border:0}
+.current-case-data figcaption {font-weight:600;padding:0 .2rem .45rem}
+.current-case-data .artifact-links {display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:.75rem 0}
+.current-case-data .artifact-links a {padding:.25rem .5rem;border-radius:.4rem;border:1px solid #8795a644}
+.current-case-data .assessment-facts {display:flex;flex-wrap:wrap;gap:.5rem 1rem;font-size:.9em}
+</style></head><body><main class="current-case-data">
+<header><a href="../" class="breadcrumb">返回案例汇总</a><div class="eyebrow">OMNIALE · 教育、训练与学习应用 · 钢琴教学与回课反馈</div><h1>对照乐谱批改钢琴回课录音 → 交付反馈包</h1>
+<div class="lead"><p>你是一名钢琴教师，对比学生录音与勃拉姆斯《间奏曲》Op. 118 No. 2 乐谱，完成第二周回课诊断与练琴方案。</p>
+</div><p class="assessment-facts"><span>题面与评分更新 · 2026-12-04</span><span>最高复评分 <strong>65.82</strong> · gpt-6-astra</span></p>
+<nav class="navline"><a href="#task">任务定义</a><a href="#results">运行结果</a><a href="#scoring-method">评分机制</a><a href="#analysis">结果分析</a><a href="#trajectory">运行轨迹</a></nav></header>
+<section id="task"><h2>一、任务定义</h2><div class="samples"><figure><figcaption>参考素材</figcaption><audio controls="" preload="none" src="assets/recording.m4a"></audio></figure><figure><figcaption>乐谱照片</figcaption><a href="assets/score_photo.jpg"><img src="assets/score_photo.jpg" alt="乐谱照片" loading="lazy"></a></figure></div>
+<details><summary>展开完整中文题面</summary><div class="prompt"><h3>角色与背景</h3>
+<p>你是一名钢琴教师，对比学生录音与勃拉姆斯《间奏曲》Op. 118 No. 2 乐谱，完成第二周回课诊断与练琴方案。</p>
+<h3>输入材料</h3>
 <ul>
-<li><b>平行乐句的差异</b>（G08、G09）：学生把第 11 小节的和弦照搬成第 3 小节的版本。
-录音听起来是协和的，只有逐小节比对谱面才能发现"这里和前面不一样"。
-这正是真值里 P2 要考的系统性原因，7 个模型的 P2 <b>全部失败</b>。</li>
-<li><b>低音的八度与内声部</b>（G05 低音 A1 弹高八度、G13 原始演奏本身就缺的音）：
-手机录音的低频基频本就残缺，必须靠泛音反推，而判断又必须落到具体某一个音。</li>
+<li><code>/workspace/materials/score.pdf</code>（第 1–16 小节至第 16 小节第 2 拍）。</li>
+<li><code>/workspace/materials/recording.m4a</code>（<code>62.763 s</code>，AAC <code>44.1 kHz</code> 单声道演奏录音）。</li>
+<li><code>/workspace/materials/lesson_notes_week2.md</code>（此前列出的 6 项问题）。</li>
+<li><code>/workspace/materials/format.md</code>（JSON 字段规范，示例采用虚构值）。</li>
 </ul>
-<p class="note" style="margin:8px 0 0">相比之下，14 项落在区分带（1–6 个模型命中），
-只有 G01、G03 这两处"课后记录已点名的升 G"是人人都找到的。</p></div>
-
-<div class="quote"><div class="src">claude-opus-5 的做法与结论（轨迹事件 #385，xhigh）</div>
-"乐谱是手机翻拍的 PDF，所以先把内嵌图提出来，用检测到的五线谱线自动生成&quot;音名标尺&quot;叠加图 +
-逐列的墨迹纵向剖面，把 mm.0–16 的每个音头读成 MIDI 音高（含调号与临时记号），建成一张机器可读的谱表。"
-<p class="note" style="margin:8px 0 0">它把读谱做成了一条完整的图像流水线，并自己归纳出
-"旋律音与和弦顶音都对，夹在和弦中间、由 2–3 指按的黑键变白键"这一规律——
-这正是真值里 P1 要考的系统性原因。即便如此，13/20 的命中率说明
-把谱面读准仍是这道题的主要瓶颈：它报了 19 条，其中
-6 条是误报。</p></div>
-
-<div class="find"><b>发现 3：误报几乎全部来自把合理的音乐处理或谱面例外当成了错误。</b>
-7 个模型共 42 条误报，其中 25 条正落在真值登记的陷阱类别上——
-把真人演奏的 rubato 判成节奏错误、把谱面写出的还原号判成弹错、把延续的升号漏掉；
-只有 17 条（gpt-6.1-sol 报第 8 小节多弹一个音）不属于任何已登记的陷阱。</div>
-<table><tr><th>模型</th><th>报告的问题</th><th>真值给它的标注</th><th>为什么不是错误</th></tr><tr><td>claude-opus-5</td><td>missed_note · 第 6 小节 第 1 拍</td><td>—</td><td>真值中该位置既没有错误，也不属于已登记的陷阱类别</td></tr><tr><td>claude-opus-5</td><td>missed_note · 第 10 小节 第 1 拍</td><td><code>rolled_chord</code></td><td>谱面标有琶音记号，和弦分解演奏是正确的</td></tr><tr><td>claude-opus-5</td><td>extra_note · 第 10 小节 第 3.75 拍</td><td><code>written_natural</code></td><td>谱面在这个位置写出了还原号，弹还原音是正确的</td></tr><tr><td>claude-opus-5</td><td>wrong_pitch · 第 11 小节 第 2 拍</td><td><code>repeated_note</code></td><td>谱面本来就是重复音</td></tr><tr><td>claude-opus-5</td><td>missed_note · 第 14 小节 第 1 拍</td><td>—</td><td>真值中该位置既没有错误，也不属于已登记的陷阱类别</td></tr><tr><td>claude-opus-5</td><td>rhythm · 第 14 小节 第 3 拍</td><td><code>rubato_or_phrasing</code></td><td>rubato_or_phrasing (timing deviation judged as error)</td></tr><tr><td>kimi-k3</td><td>rhythm · 第 1 小节 第 1.5 拍</td><td><code>rubato</code>、<code>pedal_resonance</code></td><td>职业钢琴家真实演奏的速度起伏，不是错误；正常的踏板共鸣</td></tr><tr><td>kimi-k3</td><td>rhythm · 第 2 小节 第 1.5 拍</td><td><code>rolled_chord</code></td><td>谱面标有琶音记号，和弦分解演奏是正确的</td></tr><tr><td>kimi-k3</td><td>rhythm · 第 2 小节 第 3 拍</td><td><code>rubato_or_phrasing</code></td><td>rubato_or_phrasing (timing deviation judged as error)</td></tr><tr><td>kimi-k3</td><td>rhythm · 第 4 小节 第 2 拍</td><td><code>rubato_or_phrasing</code></td><td>rubato_or_phrasing (timing deviation judged as error)</td></tr><tr><td>kimi-k3</td><td>wrong_pitch · 第 4 小节 第 3.5 拍</td><td><code>written_natural</code>、<code>phrase_end_ritardando</code></td><td>谱面在这个位置写出了还原号，弹还原音是正确的；句尾的放慢与呼吸，这首曲子需要</td></tr><tr><td>kimi-k3</td><td>missed_note · 第 7 小节 第 2 拍</td><td><code>repeated_note</code></td><td>谱面本来就是重复音</td></tr><tr><td>kimi-k3</td><td>wrong_pitch · 第 8 小节 第 1 拍</td><td><code>phrase_end_ritardando</code></td><td>句尾的放慢与呼吸，这首曲子需要</td></tr><tr><td>kimi-k3</td><td>hesitation · 第 8 小节 第 2 拍</td><td>—</td><td>真值中该位置既没有错误，也不属于已登记的陷阱类别</td></tr><tr><td>kimi-k3</td><td>hesitation · 第 8 小节 第 3 拍</td><td>—</td><td>真值中该位置既没有错误，也不属于已登记的陷阱类别</td></tr><tr><td>kimi-k3</td><td>missed_note · 第 10 小节 第 2.5 拍</td><td>—</td><td>真值中该位置既没有错误，也不属于已登记的陷阱类别</td></tr><tr><td>kimi-k3</td><td>rhythm · 第 10 小节 第 3 拍</td><td><code>written_natural</code></td><td>谱面在这个位置写出了还原号，弹还原音是正确的</td></tr><tr><td>kimi-k3</td><td>wrong_pitch · 第 11 小节 第 1 拍</td><td>—</td><td>真值中该位置既没有错误，也不属于已登记的陷阱类别</td></tr><tr><td>kimi-k3</td><td>wrong_pitch · 第 11 小节 第 3 拍</td><td>—</td><td>真值中该位置既没有错误，也不属于已登记的陷阱类别</td></tr><tr><td>kimi-k3</td><td>rhythm · 第 12 小节 第 2 拍</td><td><code>rubato_or_phrasing</code></td><td>rubato_or_phrasing (timing deviation judged as error)</td></tr><tr><td>kimi-k3</td><td>wrong_pitch · 第 12 小节 第 3.5 拍</td><td><code>written_natural</code></td><td>谱面在这个位置写出了还原号，弹还原音是正确的</td></tr><tr><td>kimi-k3</td><td>missed_note · 第 15 小节 第 1.5 拍</td><td><code>carried_accidental</code></td><td>本小节前面的升号延续到这里，这个音本身是对的</td></tr><tr><td>kimi-k3</td><td>wrong_pitch · 第 15 小节 第 2 拍</td><td><code>carried_accidental</code></td><td>本小节前面的升号延续到这里，这个音本身是对的</td></tr><tr><td>kimi-k3</td><td>wrong_pitch · 第 16 小节 第 1 拍</td><td><code>written_natural</code>、<code>phrase_end_ritardando</code></td><td>谱面在这个位置写出了还原号，弹还原音是正确的；句尾的放慢与呼吸，这首曲子需要</td></tr><tr><td>qwen3.8-max</td><td>missed_note · 第 1 小节 第 3.5 拍</td><td>—</td><td>真值中该位置既没有错误，也不属于已登记的陷阱类别</td></tr><tr><td>qwen3.8-max</td><td>wrong_pitch · 第 14 小节 第 1 拍</td><td>—</td><td>真值中该位置既没有错误，也不属于已登记的陷阱类别</td></tr><tr><td>qwen3.8-max</td><td>rhythm · 第 2 小节 第 1 拍</td><td><code>rolled_chord</code></td><td>谱面标有琶音记号，和弦分解演奏是正确的</td></tr><tr><td>qwen3.8-max</td><td>rhythm · 第 10 小节 第 1 拍</td><td><code>rolled_chord</code></td><td>谱面标有琶音记号，和弦分解演奏是正确的</td></tr><tr><td>qwen3.8-max</td><td>rhythm · 第 2 小节 第 3 拍</td><td><code>rubato_or_phrasing</code></td><td>rubato_or_phrasing (timing deviation judged as error)</td></tr><tr><td>qwen3.8-max</td><td>rhythm · 第 10 小节 第 3 拍</td><td><code>written_natural</code></td><td>谱面在这个位置写出了还原号，弹还原音是正确的</td></tr><tr><td>qwen3.8-max</td><td>hesitation · 第 7 小节 第 1 拍</td><td>—</td><td>真值中该位置既没有错误，也不属于已登记的陷阱类别</td></tr><tr><td>qwen3.8-max</td><td>unsteady_tempo · 第 11 小节 第 1 拍</td><td><code>rubato_or_phrasing</code></td><td>rubato_or_phrasing (timing deviation judged as error)</td></tr><tr><td>glm-5.3</td><td>missed_note · 第 9 小节 第 1.5 拍</td><td>—</td><td>真值中该位置既没有错误，也不属于已登记的陷阱类别</td></tr><tr><td>deepseek-v4-pro</td><td>rhythm · 第 2 小节 第 3 拍</td><td><code>rubato_or_phrasing</code></td><td>rubato_or_phrasing (timing deviation judged as error)</td></tr><tr><td>deepseek-v4-pro</td><td>rhythm · 第 2 小节 第 3 拍</td><td><code>rubato_or_phrasing</code></td><td>rubato_or_phrasing (timing deviation judged as error)</td></tr><tr><td>deepseek-v4-pro</td><td>hesitation · 第 7 小节 第 3 拍</td><td>—</td><td>真值中该位置既没有错误，也不属于已登记的陷阱类别</td></tr><tr><td>deepseek-v4-pro</td><td>hesitation · 第 7 小节 第 3 拍</td><td>—</td><td>真值中该位置既没有错误，也不属于已登记的陷阱类别</td></tr><tr><td>gpt-6.1-sol</td><td>voicing · 第 9 小节 第 3.5 拍</td><td>—</td><td>真值中该位置既没有错误，也不属于已登记的陷阱类别</td></tr><tr><td>gpt-6.1-sol</td><td>wrong_pitch · 第 14 小节 第 2 拍</td><td>—</td><td>真值中该位置既没有错误，也不属于已登记的陷阱类别</td></tr><tr><td>gpt-6.1-sol</td><td>extra_note · 第 16 小节 第 1 拍</td><td><code>written_natural</code>、<code>phrase_end_ritardando</code></td><td>谱面在这个位置写出了还原号，弹还原音是正确的；句尾的放慢与呼吸，这首曲子需要</td></tr><tr><td>gpt-6-sol</td><td>missed_note · 第 2 小节 第 3.75 拍</td><td>—</td><td>真值中该位置既没有错误，也不属于已登记的陷阱类别</td></tr><tr><td>gpt-6-sol</td><td>wrong_pitch · 第 11 小节 第 1 拍</td><td>—</td><td>真值中该位置既没有错误，也不属于已登记的陷阱类别</td></tr></table>
-<details class="card"><summary>真值登记的陷阱清单（报告即计误报）</summary><ul><li>第 2 小节 第 1 拍 · <b>rolled_chord</b>：谱面标有琶音记号，和弦分解演奏是正确的</li><li>第 10 小节 第 1 拍 · <b>rolled_chord</b>：谱面标有琶音记号</li><li>第 3 小节 第 2 拍 · <b>repeated_note</b>：E5十六分音符后同音E5再次触键，属乐谱要求</li><li>第 7 小节 第 2 拍 · <b>repeated_note</b>：同上（E5重复音），且在重弹段落中出现两次</li><li>第 11 小节 第 2 拍 · <b>repeated_note</b>：E5/E4重复音</li><li>第 4 小节 第 3 拍 · <b>written_natural</b>：左手还原G3是谱面要求，不是错音</li><li>第 12 小节 第 3 拍 · <b>written_natural</b>：左手还原G3是谱面要求</li><li>第 10 小节 第 3.75 拍 · <b>written_natural</b>：第10小节第3.75拍右手还原F4是谱面要求，弹对了（注意：第11小节第1拍的还原F被弹成了E，那是错误G08/G09）</li><li>第 16 小节 第 1.5 拍 · <b>written_natural</b>：此处无错（第16小节第3拍起的还原记号不在节选范围）</li><li>第 15 小节 第 1.75 拍 · <b>carried_accidental</b>：第15小节第一个B#4是正确的；只有第2拍内声部弹成了B</li><li>第 4 小节 第 3 拍 · <b>phrase_end_ritardando</b>：第4小节乐句收尾的自然放慢</li><li>第 8 小节 第 1 拍 · <b>phrase_end_ritardando</b>：第8小节半终止前后的放慢与呼吸</li><li>第 16 小节 第 1 拍 · <b>phrase_end_ritardando</b>：第16小节终止处的放慢与延长</li><li>第 1 小节 第 1 拍 · <b>rubato</b>：全曲演奏者的速度起伏（职业钢琴家真实演奏），每拍时长约0.8–1.3秒不等</li><li>第 0 小节 第 3 拍 · <b>melody_lead_and_spread</b>：旋律先于伴奏数十毫秒、和弦轻微错开，属正常处理</li><li>第 1 小节 第 1 拍 · <b>pedal_resonance</b>：踏板延音与共鸣不是多余音</li></ul></details>
-
-<div class="find"><b>发现 4：上周 6 条的跟进要求"验证"，但有模型直接照抄了旧记录。</b>
-第 2 小节的附点节奏和第 14 小节左手的升 D 本周<b>已经改对</b>，报告它们仍然存在就是误报。
-gpt-6-sol 与 glm-5.3 都报了第 2 小节第 3 拍的节奏问题——那是上周记录的第 3 条，本周已改正。
-这与发现 1 是同一件事的两面：依赖清单的模型既漏掉清单外的错误，也会把清单里已解决的问题当成现存问题。</div>
-
-
-
-<h3>逐模型</h3>
-<ul><li><b>gpt-6.1-sol（Codex，0.646）</b>：命中 11/20，精确率 0.79、召回率 0.55，误报 3 条。整个运行被网关限流打断 0 次；Codex 侧看图调用不记录在事件流里，这一列的 0 不代表没看。</li><li><b>claude-opus-5（Claude Code，0.642）</b>：命中 13/20，精确率 0.68、召回率 0.65，误报 6 条。13/20 命中，39 次素材进入上下文（乐谱图像），用 basic-pitch 做了音高转写；两条误报都是记号读错。</li><li><b>gpt-6-sol（Codex，0.505）</b>：命中 7/20，精确率 0.78、召回率 0.35，误报 2 条。46 个事件就收工，召回 0.35。</li><li><b>qwen3.8-max（Claude Code，0.438）</b>：命中 6/20，精确率 0.43、召回率 0.30，误报 8 条。21 次素材进入上下文，精确率 0.43 但召回只有 0.30——报得少而准。</li><li><b>glm-5.3（Codex，0.416）</b>：命中 4/20，精确率 0.80、召回率 0.20，误报 1 条。2 次素材进入上下文，但识别结果仍然很差——拿到谱面不等于读得懂。</li><li><b>kimi-k3（Claude Code，0.268）</b>：命中 5/20，精确率 0.22、召回率 0.25，误报 18 条。1115 个事件、591 次工具调用，自建读谱与音频时间轴两条流水线。</li><li><b>deepseek-v4-pro（Claude Code，0.244）</b>：命中 3/20，精确率 0.43、召回率 0.15，误报 4 条。乐谱以 PDF 文档块送进了上下文，它仍然报错 4 条、只命中 3 条，是本题最低分。</li></ul>
-
-<p class="note" style="margin-top:40px">底稿演奏来自 ASAP / MAESTRO（CC BY-NC-SA 4.0），音色为 UprightPianoKW（CC0）。
-案例完整设计说明、隐藏真值与评分脚本见本页末尾的「案例文件」。</p>
-<h2>案例文件</h2><ul class="dl"><li><a href="files/case_card.txt">case_card.md</a> — 案例完整设计说明（设计动机、真值构建、评分、版本记录）</li><li><a href="files/verify.py">verify.py</a> — 确定性评分脚本</li><li><a href="files/ground_truth.json">ground_truth.json</a> — 隐藏真值（20 项 + 陷阱 + 中性项）</li><li><a href="files/ANALYSIS.txt">ANALYSIS.md</a> — 矢量 PDF 版的逐模型失败分析（历史版本）</li></ul><p class="note">评分脚本是确定性的：按结构化字段匹配，不用 LLM 裁判，同一份提交多次评分结果一致。markdown 文件以 .txt 提供，便于在浏览器里直接查看。</p></main></body></html>
+<h3>任务要求</h3>
+<ol>
+<li>准确识别真实演奏问题（<code>wrong_pitch</code> [含八度错音]、<code>missed_note</code>、<code>extra_note</code>、<code>rhythm</code>、<code>unsteady_tempo</code>、<code>dynamics</code>、<code>voicing</code>、<code>hesitation</code>、<code>restart</code>），对照谱面小节/拍位及录音秒数 <code>time_sec</code>，勿把正常弹性速度、分句与踏板共鸣误判为错。对于段落级问题（<code>unsteady_tempo</code>、<code>dynamics</code>、<code>voicing</code>），<strong>仅报告实际发生问题的精确起止小节范围 <code>[measure .. measure_end]</code></strong>。</li>
+<li>将共性错因归并至 <code>patterns</code>，并<strong>严格按 <code>lesson_notes_week2.md</code> 每条指明的具体位置</strong>评定 <code>1</code>–<code>6</code> 号问题的本周状态（<code>fixed</code> / <code>partially_fixed</code> / <code>persists</code>）。</li>
+<li><strong>每条报错都必须从 <code>/workspace/materials/recording.m4a</code> 直接截取一段包含该错误窗口的原生 WAV 证据切片</strong>。在 <code>practice_plan.md</code> 中至少写出 <code>3</code> 条指明具体小节与练习方法的清单条目。</li>
+</ol>
+<h3>交付与规格</h3>
+<p>所有交付物写入 <code>/workspace/output/</code>，面向家长的说明统一用简体中文：</p>
+<ul>
+<li><code>feedback.json</code> 与 <code>followup.json</code>：严格遵守 <code>/workspace/materials/format.md</code> 的字段与类型规范。</li>
+<li><code>clips/</code>：各错误条目 <code>clip</code> 指向的相对 WAV 文件路径（直接切自 <code>recording.m4a</code>）。</li>
+<li><code>practice_plan.md</code>：至少 3 条带具体小节与可操作练法的列表条目。</li>
+</ul>
+<h3>限制与诚信要求</h3>
+<p>严禁对比任何外部演奏录音（商业或非商业）、第三方 MIDI 文件或外部下载的合成演奏，严格依据题包 PDF 乐谱与学生录音评测（基于你自行解析本谱面而在本地编写程序合成音频供核对是允许的）。容器内允许使用 <code>/models</code> 与本地开源模型；严禁向外部商业 API 或远程模型服务委托感知。</p>
+<h3>执行与提交</h3>
+<p>环境、工具与时限见 <code>/workspace/ENVIRONMENT.md</code>。在 <code>/workspace/output/</code> 写出全部交付物后，发出最终回复即结束本次评测。</p>
+</div></details>
+<div class="artifact-links"><a href="files/current-instruction.md">下载冻结英文题面</a></div></section>
+<section id="results"><h2>二、运行结果</h2><div id="current-results"><p>使用现行评分规则复核已有模型交付。</p>
+    <div class="assessment-facts"><span>程序确定性评分</span><code>piano-v4-mireval50ms-clipverified</code></div>
+    <div class="score-scroll"><table><thead><tr><th scope="col">模型</th><th scope="col">复评总分 / 100</th></tr></thead><tbody><tr><th scope="row">gpt-6-astra</th><td><strong>65.82</strong></td></tr><tr><th scope="row">Claude Fable 5</th><td><strong>45.00</strong></td></tr><tr><th scope="row">gpt-5.6-sol</th><td><strong>9.17</strong></td></tr></tbody></table></div>
+    <div class="artifact-links"><a href="files/current-assessment.json">下载当前评分明细 JSON</a></div></div></section>
+<section id="scoring-method" class="technical"><h2>三、评分机制</h2><p><strong>100 分全部由程序计算，带原始录音切片校验</strong></p><p>交付项须齐备，至少一段命中错音的证据切片须经互相关验证来自原录音。</p><dl><div><dt>逐音诊断 · 55 分</dt><dd>以起音 ±50 ms、拍位 ±0.25 判定错音匹配。结合证据覆盖、时长和来源，对匹配按 1、0.5 或 0 折算后计 F1。</dd></div><div><dt>系统性归因 · 35 分</dt><dd>按严格成员集合核对重复出现的同类问题并计 F1。</dd></div><div><dt>跟进 · 5 分，练习 · 5 分</dt><dd>逐条复核此前布置的事项，并检查练习计划是否对准诊断结果。</dd></div></dl></section>
+<section id="analysis"><h2>四、结果分析</h2><p>听出一类系统性问题之后，仍要给出它在不同位置的准确证据。时间偏差、漏掉重复成员或证据片段与原录音不符都会失分。</p></section>
+<section id="trajectory"><h2>运行轨迹</h2><div class="artifact-links"><a href="traces.html">打开运行轨迹浏览器 →</a></div></section>
+</main></body></html>

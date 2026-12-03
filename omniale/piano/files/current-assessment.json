@@ -1,0 +1,40 @@
+{
+  "task_id": "piano",
+  "version": "piano-v4-mireval50ms-clipverified",
+  "assessment": "existing-deliverables-regraded",
+  "judge": null,
+  "description": "100 分全部由程序计算，带原始录音切片校验",
+  "gate": "交付项须齐备，至少一段命中错音的证据切片须经互相关验证来自原录音。",
+  "method": [
+    [
+      "逐音诊断 · 55 分",
+      "以起音 ±50 ms、拍位 ±0.25 判定错音匹配。结合证据覆盖、时长和来源，对匹配按 1、0.5 或 0 折算后计 F1。"
+    ],
+    [
+      "系统性归因 · 35 分",
+      "按严格成员集合核对重复出现的同类问题并计 F1。"
+    ],
+    [
+      "跟进 · 5 分，练习 · 5 分",
+      "逐条复核此前布置的事项，并检查练习计划是否对准诊断结果。"
+    ]
+  ],
+  "rows": [
+    {
+      "model": "gpt-6-astra",
+      "score": 65.82,
+      "metrics": {}
+    },
+    {
+      "model": "Claude Fable 5",
+      "score": 45.0,
+      "metrics": {}
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "score": 9.17,
+      "metrics": {}
+    }
+  ],
+  "findings": "听出一类系统性问题之后，仍要给出它在不同位置的准确证据。时间偏差、漏掉重复成员或证据片段与原录音不符都会失分。"
+}

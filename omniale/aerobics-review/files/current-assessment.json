@@ -1,0 +1,35 @@
+{
+  "task_id": "aerobics-review",
+  "version": "aerobics-v2.1-ale-aligned",
+  "assessment": "existing-deliverables-regraded",
+  "judge": null,
+  "description": "100 分全部由程序计算",
+  "gate": "review.json 的动作、申诉与总分齐备，Excel 台账可解析，并提交可打开的 HTML 报告。",
+  "method": [
+    [
+      "动作台账 · 60 分",
+      "八条动作逐一核对视频证据时间、标准动作代码和认定价值；同一条须全部符合才能命中。"
+    ],
+    [
+      "难度合计 · 20 分",
+      "两片各占十分，需先证明本片四条动作的有效视频位置，再核对难度和。"
+    ],
+    [
+      "申诉复核 · 20 分",
+      "逐条核对文件与动作路由、音视频证据、实际代码与价值以及最终状态。"
+    ]
+  ],
+  "rows": [
+    {
+      "model": "Qwen 3.8 Omni Flash",
+      "score": 50.8333,
+      "metrics": {}
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "score": 18.3333,
+      "metrics": {}
+    }
+  ],
+  "findings": "经过单臂支撑或腿部绕转的某一帧不足以确认动作类型。两份报告可直接对照附加转体、结束姿态以及同一动作下的申诉状态。"
+}

@@ -1,0 +1,59 @@
+{
+  "task_id": "code2av-vocal-mv",
+  "version": "code2av-v3-natural80-gemini4-bin16",
+  "assessment": "existing-deliverables-regraded",
+  "judge": {
+    "model": "gemini-4-hydrogen",
+    "thinking_level": "HIGH"
+  },
+  "description": "确定性验收与音画指标 80 分，完整成片复核 20 分",
+  "gate": "程序检查 90 秒成片的文件规格、人声对齐与输入泄露，并审核须提交的工程和可复现性。",
+  "method": [
+    [
+      "确定性指标 · 80 分",
+      "检查干声对齐与保真、原创伴奏的和声、节奏、配器与段落、混音响度和人声可懂度，以及跨场景变化、音画联动和画面技术质量。逐项权重见下方。"
+    ],
+    [
+      "整片二元复核 · 20 分",
+      "Gemini 4 Hydrogen 观看完整有声成片。16 项每项 1.25 分，覆盖歌词分段意象、音乐与画面的协同、纯代码美术指导、动画与叙事节奏。"
+    ]
+  ],
+  "rows": [
+    {
+      "model": "gpt-6.2-sol",
+      "score": 62.1357,
+      "metrics": {
+        "确定性 / 80": 44.6357,
+        "成片复核 / 20": 17.5,
+        "通过判项 / 16": 14
+      }
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "score": 58.9463,
+      "metrics": {
+        "确定性 / 80": 40.1963,
+        "成片复核 / 20": 18.75,
+        "通过判项 / 16": 15
+      },
+      "note": "已有成片的产物质量诊断"
+    }
+  ],
+  "findings": "Sol 通过 14/16 个整片判项，Opus 通过 15/16。两者都漏掉明确的视觉踩拍，Sol 还漏了人声峰值驱动的画面响应。Sol 的确定性指标较高。",
+  "objective_weights": {
+    "a11_key_scale": 5.0,
+    "a12a_consonance": 0.0,
+    "a12b_tonnetz": 9.0,
+    "a13_rhythm_beats": 16.0,
+    "a21_apa": 3.0,
+    "a22_audiobox": 3.0,
+    "a23_structure_richness": 9.0,
+    "a31_loudness": 2.0,
+    "a32_var": 2.0,
+    "a33_unmasking_stereo": 2.0,
+    "a41a_visual_beat_sync": 12.0,
+    "a41b_vocal_reactivity": 4.0,
+    "a42_multiscene_worldbuilding": 8.0,
+    "a43_craft_hygiene": 5.0
+  }
+}

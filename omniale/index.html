@@ -6,66 +6,744 @@ permalink: /omniale/
 <!DOCTYPE html>
 
 <html lang="zh-CN"><head><meta charset="utf-8"/><meta content="noindex,nofollow" name="robots"/>
-<meta content="width=device-width,initial-scale=1" name="viewport"/><title>OmniALE 案例汇总</title><style>
-:root{--bg:#f4f3ee;--paper:#fffefa;--ink:#172c32;--muted:#647374;--line:#d9deda;--accent:#166f68;--soft:#e4efea;--warm:#b97131}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.65}
-main{max-width:1180px;margin:auto;padding:36px 40px 90px}
-h1{font-size:33px;line-height:1.3;letter-spacing:-.02em;margin:0 0 10px;font-weight:650}
-h2{font-size:21px;margin:38px 0 12px;font-weight:600;border-top:1px solid var(--line);padding-top:26px}
-h3{font-size:16px;margin:22px 0 8px;font-weight:600}
-.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.12em;font-weight:650;margin-bottom:10px}
-.lead{color:#52686c;font-size:16.5px;max-width:900px}
-.tag{display:inline-block;font-size:12px;color:var(--accent);background:var(--soft);padding:2px 9px;border-radius:4px;margin:0 6px 6px 0}
-.tag.gray{background:#e9ece6;color:#52666b}
-table{border-collapse:collapse;width:100%;font-size:13.5px;background:var(--paper);margin:6px 0 4px}
-th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--muted);font-weight:500;font-size:12px;white-space:nowrap}
-td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:12px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
-pre{white-space:pre-wrap;font-size:12.5px;background:var(--paper);border:1px solid var(--line);padding:14px;border-radius:6px;max-height:420px;overflow:auto}
-img{max-width:100%;border:1px solid var(--line);background:#fff;border-radius:4px}
-audio,video{width:100%}
-details>summary{cursor:pointer;color:var(--accent);font-size:14px}
-.ok{color:#166f68;font-weight:650}.no{color:var(--warm);font-weight:650}
-.note{color:var(--muted);font-size:13px}
-.pill{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:10px;background:#e9ece6;color:#52666b;margin-left:6px}
-.major{background:#f5e3d7;color:#9a4f17}
-
-.week{margin-top:34px}.week-heading{display:flex;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding-top:24px}
-.week h2{border:0;padding:0;margin:0;font-size:25px;letter-spacing:-.02em}
-.count{font-size:12px;color:var(--muted)}
-.taxonomy{margin:20px 0 28px}.taxonomy summary{display:inline-block;font-size:13px}
-.table-scroll{overflow-x:auto}.taxonomy td:nth-child(2){min-width:160px}.taxonomy td:last-child{min-width:270px}
-.case{display:grid;grid-template-columns:260px minmax(0,1fr);text-decoration:none;color:inherit;background:var(--paper);
-border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:16px 0}
-.case:hover,.case:focus-visible{border-color:var(--accent);box-shadow:0 1px 10px rgba(22,111,104,.10)}
-.cover{width:100%;height:146px;object-fit:cover;align-self:start;border:0;border-radius:0;display:block;background:#172c32}
-.body{padding:16px 20px;min-width:0}.badge{font-size:11.5px;color:var(--accent);font-weight:650;margin-bottom:7px}
-.scenario{color:var(--muted);font-weight:400;margin-left:10px}.case h3{margin:0 0 8px;font-size:17.5px;line-height:1.4}
-.desc{margin:0 0 10px;color:#52686c;font-size:14px;line-height:1.65}.sc{margin:0;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}.sc b{color:var(--ink)}
-@media(max-width:700px){main{padding:24px 18px 60px}h1{font-size:29px}.case{grid-template-columns:1fr}.cover{height:auto;aspect-ratio:16/9}.body{padding:16px}.scenario{display:block;margin:2px 0 0}}
-
-.case-meta{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 7px}
-.case-meta .badge{margin-bottom:0;min-width:0}
-.software-tags{display:flex;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0;gap:6px;margin:0}
-.software-tag{display:inline-flex;align-items:center;flex-wrap:wrap;gap:7px;padding:3px 9px;border:1px solid #b5cbc8;border-radius:5px;background:#eef7f3;color:#254d49;font-size:11.5px;line-height:1.5}
-.software-tag strong{font-size:12px;font-weight:650}
-
-.summary-top{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
-.summary-top h1{margin:0;font-size:30px}
-.summary-top .eyebrow{margin:0;font-size:11px;letter-spacing:.08em;text-align:left}
-.summary-overview{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-top:6px}
-.summary-overview .lead{margin:0;font-size:14px;line-height:1.7;max-width:none}
-.summary-overview .taxonomy{position:relative;flex:none;margin:0}
-.summary-overview .taxonomy summary{padding:3px 0;font-size:12px;white-space:nowrap;cursor:pointer;list-style:none}
-.summary-overview .taxonomy summary::after{content:' ▾'}
-.summary-overview .table-scroll{position:absolute;top:100%;right:0;z-index:5;width:min(880px,calc(100vw - 36px));max-height:65vh;overflow:auto;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);box-shadow:0 8px 24px #183c3520}
-.week{margin-top:20px}.week-heading{padding-top:18px}
-@media(max-width:700px){.summary-top h1{font-size:27px}.summary-overview{gap:12px}.summary-overview .lead{font-size:13px}}
-</style><style id="week4-platform-style">
-.case-tags{display:flex;align-items:flex-start;justify-content:flex-end;flex-wrap:wrap;gap:6px;flex-shrink:0}
-.platform-tag{display:inline-flex;align-items:center;padding:3px 9px;border:1px solid #b4c6d4;border-radius:5px;background:#edf3f7;color:#31546d;font-size:11.5px;line-height:1.5;white-space:nowrap}
+<meta content="width=device-width,initial-scale=1" name="viewport"/><title>OmniALE 案例汇总</title><style>
+
+
+
+
+
+
+
+
+
+
+
+
+:root{--bg:#f4f3ee;--paper:#fffefa;--ink:#172c32;--muted:#647374;--line:#d9deda;--accent:#166f68;--soft:#e4efea;--warm:#b97131}
+
+
+
+
+
+
+
+
+
+
+
+
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.65}
+
+
+
+
+
+
+
+
+
+
+
+
+main{max-width:1180px;margin:auto;padding:36px 40px 90px}
+
+
+
+
+
+
+
+
+
+
+
+
+h1{font-size:33px;line-height:1.3;letter-spacing:-.02em;margin:0 0 10px;font-weight:650}
+
+
+
+
+
+
+
+
+
+
+
+
+h2{font-size:21px;margin:38px 0 12px;font-weight:600;border-top:1px solid var(--line);padding-top:26px}
+
+
+
+
+
+
+
+
+
+
+
+
+h3{font-size:16px;margin:22px 0 8px;font-weight:600}
+
+
+
+
+
+
+
+
+
+
+
+
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.12em;font-weight:650;margin-bottom:10px}
+
+
+
+
+
+
+
+
+
+
+
+
+.lead{color:#52686c;font-size:16.5px;max-width:900px}
+
+
+
+
+
+
+
+
+
+
+
+
+.tag{display:inline-block;font-size:12px;color:var(--accent);background:var(--soft);padding:2px 9px;border-radius:4px;margin:0 6px 6px 0}
+
+
+
+
+
+
+
+
+
+
+
+
+.tag.gray{background:#e9ece6;color:#52666b}
+
+
+
+
+
+
+
+
+
+
+
+
+table{border-collapse:collapse;width:100%;font-size:13.5px;background:var(--paper);margin:6px 0 4px}
+
+
+
+
+
+
+
+
+
+
+
+
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+
+
+
+
+
+
+
+
+
+
+
+
+th{color:var(--muted);font-weight:500;font-size:12px;white-space:nowrap}
+
+
+
+
+
+
+
+
+
+
+
+
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+
+
+
+
+
+
+
+
+
+
+
+.card{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:12px 0}
+
+
+
+
+
+
+
+
+
+
+
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+
+
+
+
+
+
+
+
+
+
+
+
+pre{white-space:pre-wrap;font-size:12.5px;background:var(--paper);border:1px solid var(--line);padding:14px;border-radius:6px;max-height:420px;overflow:auto}
+
+
+
+
+
+
+
+
+
+
+
+
+img{max-width:100%;border:1px solid var(--line);background:#fff;border-radius:4px}
+
+
+
+
+
+
+
+
+
+
+
+
+audio,video{width:100%}
+
+
+
+
+
+
+
+
+
+
+
+
+details>summary{cursor:pointer;color:var(--accent);font-size:14px}
+
+
+
+
+
+
+
+
+
+
+
+
+.ok{color:#166f68;font-weight:650}.no{color:var(--warm);font-weight:650}
+
+
+
+
+
+
+
+
+
+
+
+
+.note{color:var(--muted);font-size:13px}
+
+
+
+
+
+
+
+
+
+
+
+
+.pill{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:10px;background:#e9ece6;color:#52666b;margin-left:6px}
+
+
+
+
+
+
+
+
+
+
+
+
+.major{background:#f5e3d7;color:#9a4f17}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.week{margin-top:34px}.week-heading{display:flex;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding-top:24px}
+
+
+
+
+
+
+
+
+
+
+
+
+.week h2{border:0;padding:0;margin:0;font-size:25px;letter-spacing:-.02em}
+
+
+
+
+
+
+
+
+
+
+
+
+.count{font-size:12px;color:var(--muted)}
+
+
+
+
+
+
+
+
+
+
+
+
+.taxonomy{margin:20px 0 28px}.taxonomy summary{display:inline-block;font-size:13px}
+
+
+
+
+
+
+
+
+
+
+
+
+.table-scroll{overflow-x:auto}.taxonomy td:nth-child(2){min-width:160px}.taxonomy td:last-child{min-width:270px}
+
+
+
+
+
+
+
+
+
+
+
+
+.case{display:grid;grid-template-columns:260px minmax(0,1fr);text-decoration:none;color:inherit;background:var(--paper);
+
+
+
+
+
+
+
+
+
+
+
+
+border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:16px 0}
+
+
+
+
+
+
+
+
+
+
+
+
+.case:hover,.case:focus-visible{border-color:var(--accent);box-shadow:0 1px 10px rgba(22,111,104,.10)}
+
+
+
+
+
+
+
+
+
+
+
+
+.cover{width:100%;height:146px;object-fit:cover;align-self:start;border:0;border-radius:0;display:block;background:#172c32}
+
+
+
+
+
+
+
+
+
+
+
+
+.body{padding:16px 20px;min-width:0}.badge{font-size:11.5px;color:var(--accent);font-weight:650;margin-bottom:7px}
+
+
+
+
+
+
+
+
+
+
+
+
+.scenario{color:var(--muted);font-weight:400;margin-left:10px}.case h3{margin:0 0 8px;font-size:17.5px;line-height:1.4}
+
+
+
+
+
+
+
+
+
+
+
+
+.desc{margin:0 0 10px;color:#52686c;font-size:14px;line-height:1.65}.sc{margin:0;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}.sc b{color:var(--ink)}
+
+
+
+
+
+
+
+
+
+
+
+
+@media(max-width:700px){main{padding:24px 18px 60px}h1{font-size:29px}.case{grid-template-columns:1fr}.cover{height:auto;aspect-ratio:16/9}.body{padding:16px}.scenario{display:block;margin:2px 0 0}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.case-meta{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 7px}
+
+
+
+
+
+
+
+
+
+
+
+.case-meta .badge{margin-bottom:0;min-width:0}
+
+
+
+
+
+
+
+
+
+
+
+.software-tags{display:flex;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0;gap:6px;margin:0}
+
+
+
+
+
+
+
+
+
+
+
+.software-tag{display:inline-flex;align-items:center;flex-wrap:wrap;gap:7px;padding:3px 9px;border:1px solid #b5cbc8;border-radius:5px;background:#eef7f3;color:#254d49;font-size:11.5px;line-height:1.5}
+
+
+
+
+
+
+
+
+
+
+
+.software-tag strong{font-size:12px;font-weight:650}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.summary-top{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+
+
+
+
+
+
+
+
+
+
+
+.summary-top h1{margin:0;font-size:30px}
+
+
+
+
+
+
+
+
+
+
+
+.summary-top .eyebrow{margin:0;font-size:11px;letter-spacing:.08em;text-align:left}
+
+
+
+
+
+
+
+
+
+
+
+.summary-overview{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-top:6px}
+
+
+
+
+
+
+
+
+
+
+
+.summary-overview .lead{margin:0;font-size:14px;line-height:1.7;max-width:none}
+
+
+
+
+
+
+
+
+
+
+
+.summary-overview .taxonomy{position:relative;flex:none;margin:0}
+
+
+
+
+
+
+
+
+
+
+
+.summary-overview .taxonomy summary{padding:3px 0;font-size:12px;white-space:nowrap;cursor:pointer;list-style:none}
+
+
+
+
+
+
+
+
+
+
+
+.summary-overview .taxonomy summary::after{content:' ▾'}
+
+
+
+
+
+
+
+
+
+
+
+.summary-overview .table-scroll{position:absolute;top:100%;right:0;z-index:5;width:min(880px,calc(100vw - 36px));max-height:65vh;overflow:auto;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);box-shadow:0 8px 24px #183c3520}
+
+
+
+
+
+
+
+
+
+
+
+.week{margin-top:20px}.week-heading{padding-top:18px}
+
+
+
+
+
+
+
+
+
+
+
+@media(max-width:700px){.summary-top h1{font-size:27px}.summary-overview{gap:12px}.summary-overview .lead{font-size:13px}}
+
+
+
+
+
+
+
+
+
+
+
+</style><style id="week4-platform-style">
+
+
+
+
+.case-tags{display:flex;align-items:flex-start;justify-content:flex-end;flex-wrap:wrap;gap:6px;flex-shrink:0}
+
+
+
+
+.platform-tag{display:inline-flex;align-items:center;padding:3px 9px;border:1px solid #b4c6d4;border-radius:5px;background:#edf3f7;color:#31546d;font-size:11.5px;line-height:1.5;white-space:nowrap}
+
+
+
+
 </style><style id="week5-grid-style">
 .week5-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:16px 0 28px}
 .week5-grid .case{display:flex;flex-direction:column;min-width:0;border-radius:8px;margin:0}
@@ -103,10 +781,10 @@ border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:16px 0}
 <img class="cover" src="covers/slakh-project-migration.jpg?v=3" alt="多声部音乐工程迁移与碎谱定位" loading="lazy" width="520" height="292">
 <div class="body"><div class="case-meta"><div class="badge">音频后期与声音工程<span class="scenario">多轨音频工程迁移与乐谱定位</span></div><div class="case-tags"><div class="software-tags" aria-label="任务指定软件"><span class="software-tag"><span>指定软件</span><strong>REAPER</strong></span></div></div></div>
 <h3>多声部音乐工程迁移与碎谱定位</h3><p class="sc"><span class="model-result"><span>gpt-6.2-sol</span> <span><b>45.3</b></span></span><span class="model-result"><span>kimi-k3.1-pro</span> <span>21.5</span></span><span class="model-result"><span>gpt-6-luna</span> <span>3.3</span></span></p></div></a>
-<a class="case" data-case="previs-av-sync" href="previs-av-sync/" data-score-max="66.0948">
+<a class="case" data-case="previs-av-sync" href="previs-av-sync/" data-score-max="66.0531">
 <img class="cover" src="covers/previs-av-sync.jpg?v=3" alt="多镜头灰模预演与现场声同步" loading="lazy" width="520" height="292">
 <div class="body"><div class="case-meta"><div class="badge">三维动画与产品可视化<span class="scenario">影视动态分镜预演与声画合板</span></div><div class="case-tags"><div class="software-tags" aria-label="任务指定软件"><span class="software-tag"><span>指定软件</span><strong>Blender</strong></span></div></div></div>
-<h3>多镜头灰模预演与现场声同步</h3><p class="sc"><span class="model-result"><span>Sol 6.2</span> <span><b>66.1</b></span></span><span class="model-result"><span>DeepSeek V4.1 Flash</span> <span>44.9</span></span></p></div></a>
+<h3>多镜头灰模预演与现场声同步</h3><p class="sc"><span class="model-result"><span>gpt-6.2-sol</span> <span><strong>66.1</strong></span></span><span class="model-result"><span>DeepSeek V4.1 Flash</span> <span>35.7</span></span></p></div></a>
 <a class="case" data-case="captaincook4d-v2" href="https://nanxiang-git.github.io/OmniALE_v2/case_dashboard/dist/captaincook4d-v2/index.html" target="_blank" rel="noopener">
 <img class="cover" src="covers/captaincook4d-v2.jpg?v=3" alt="第一视角厨房操作纠错片" loading="lazy" width="520" height="292">
 <div class="body"><div class="case-meta"><div class="badge">教育、训练与学习应用<span class="scenario">操作流程审核与培训制作</span></div><div class="case-tags"></div></div>
@@ -131,17 +809,17 @@ border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:16px 0}
 <img class="cover" src="covers/coach-review.jpg?v=3" alt="AG 五人第一视角战术大屏" loading="lazy" width="520" height="292">
 <div class="body"><div class="case-meta"><div class="badge">教育、训练与学习应用<span class="scenario">多视角电竞回放与战术复盘</span></div><div class="case-tags"></div></div>
 <h3>AG 五人第一视角战术大屏</h3><p class="sc"><span class="model-result"><span>gpt-6.2-astra</span> <span><b>31.8</b></span></span></p></div></a>
-<a class="case" data-case="longfilm-commentary-ncp" href="longfilm-commentary-ncp/" data-score-max="52.7468">
+<a class="case" data-case="longfilm-commentary-ncp" href="longfilm-commentary-ncp/" data-score-max="48.8199">
 <img class="cover" src="covers/longfilm-commentary-ncp.jpg?v=3" alt="长片定稿脚本精准寻镜与成片制作" loading="lazy" width="520" height="292">
 <div class="body"><div class="case-meta"><div class="badge">影视、节目与视觉后期<span class="scenario">定稿脚本驱动的电影精准寻镜与剪辑</span></div><div class="case-tags"></div></div>
-<h3>长片定稿脚本精准寻镜与成片制作</h3><p class="sc"><span class="model-result"><span>DeepSeek V4.1 Flash</span> <span><b>52.7</b></span></span><span class="model-result"><span>gpt-6.2-sol</span> <span>35.6</span></span></p></div></a><a class="case" data-case="targeted-meeting-anonymization" href="https://nanxiang-git.github.io/OmniALE_v2/case_dashboard/dist/index.html#task-09" target="_blank" rel="noopener">
+<h3>长片定稿脚本精准寻镜与成片制作</h3><p class="sc"><span class="model-result"><span>DeepSeek V4.1 Flash</span> <span><strong>48.8</strong></span></span><span class="model-result"><span>gpt-6.2-sol</span> <span>31.8</span></span></p></div></a><a class="case" data-case="targeted-meeting-anonymization" href="https://nanxiang-git.github.io/OmniALE_v2/case_dashboard/dist/index.html#task-09" target="_blank" rel="noopener">
 <img class="cover" src="covers/targeted-meeting-anonymization.jpg?v=3" alt="定向匿名 · 单混音会议发布版" loading="lazy" width="520" height="292">
 <div class="body"><div class="case-meta"><div class="badge">译制、无障碍与发布适配<span class="scenario">会议匿名化与原声保护</span></div><div class="case-tags"></div></div>
 <h3>定向匿名 · 单混音会议发布版</h3><p class="sc"><span class="model-result"><span>gpt-6.2-sol</span> <span><b>59.0</b></span></span><span class="model-result"><span>gpt-6-luna</span> <span>39.0</span></span></p></div></a>
-<a class="case" data-case="code2av-vocal-mv" href="code2av-vocal-mv/" data-score-max="52.9739">
+<a class="case" data-case="code2av-vocal-mv" href="code2av-vocal-mv/" data-score-max="62.1357">
 <img class="cover" src="covers/code2av-vocal-mv.jpg?v=3" alt="盲测干声驱动的全代码编曲混音与多场景叙事 MV 制作" loading="lazy" width="520" height="292">
 <div class="body"><div class="case-meta"><div class="badge">音乐制作与演出服务<span class="scenario">干声编曲与叙事 MV</span></div><div class="case-tags"></div></div>
-<h3>盲测干声驱动的全代码编曲混音与多场景叙事 MV 制作</h3><p class="sc"><span class="model-result"><span>gpt-6.2-sol</span> <span><b>53.0</b></span></span><span class="model-result"><span>Claude Opus 5.5</span> <span>49.2</span></span></p></div></a>
+<h3>盲测干声驱动的全代码编曲混音与多场景叙事 MV 制作</h3><p class="sc"><span class="model-result"><span>gpt-6.2-sol</span> <span><strong>62.1</strong></span></span><span class="model-result"><span>Claude Opus 5.5</span> <span>58.9</span></span></p></div></a>
 <a class="case" data-case="drum-av-repair" href="https://vibrant700.github.io/omniale/drum-av-repair/" target="_blank" rel="noopener">
 <img class="cover" src="covers/drum-av-repair.jpg?v=3" alt="架子鼓演奏拟音与局部修复" loading="lazy" width="520" height="292">
 <div class="body"><div class="case-meta"><div class="badge">音频后期与声音工程<span class="scenario">演奏拟音与局部音轨修复</span></div><div class="case-tags"><div class="software-tags" aria-label="任务指定软件"><span class="software-tag"><span>指定软件</span><strong>REAPER</strong></span></div></div></div>
@@ -149,14 +827,14 @@ border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:16px 0}
 <a class="case" data-case="rubik-fingertricks" href="https://starivers152.github.io/OmniALE/rubik-fingertricks/" target="_blank" rel="noopener">
 <img class="cover" src="covers/rubik-fingertricks.jpg?v=3" alt="双手魔方手法教学动画" loading="lazy" width="520" height="292">
 <div class="body"><div class="case-meta"><div class="badge">三维动画与产品可视化<span class="scenario">三维手部动画与拟音教学</span></div><div class="case-tags"><div class="software-tags" aria-label="任务指定软件"><span class="software-tag"><span>指定软件</span><strong>Blender</strong></span><span class="software-tag"><span>指定软件</span><strong>Shotcut</strong></span></div></div></div>
-<h3>双手魔方手法教学动画</h3><p class="sc"><span class="model-result"><span>gpt-6.2-astra</span> <span><b>53.6</b></span></span><span class="model-result"><span>gpt-6.2-sol</span> <span>46.5</span></span></p></div></a></div><h3 class="variant-heading" id="week-6-variants">变体题：</h3><div class="week5-grid"><a class="case" data-case="omni2web-464" href="omni2web-464/" data-score-max="59.87">
+<h3>双手魔方手法教学动画</h3><p class="sc"><span class="model-result"><span>gpt-6.2-astra</span> <span><b>53.6</b></span></span><span class="model-result"><span>gpt-6.2-sol</span> <span>46.5</span></span></p></div></a></div><h3 class="variant-heading" id="week-6-variants">变体题：</h3><div class="week5-grid"><a class="case" data-case="omni2web-464" href="omni2web-464/" data-score-max="63.35">
 <img class="cover" src="covers/omni2web-464.jpg?v=3" alt="音视频编辑网页 · Atlas 旅行手账" loading="lazy" width="520" height="292">
 <div class="body"><div class="case-meta"><div class="badge">企业协作与数字业务<span class="scenario">录屏驱动网页编辑</span></div><div class="case-tags"></div></div>
-<h3>音视频编辑网页 · Atlas 旅行手账</h3><p class="sc"><span class="model-result"><span>Sol 6.2</span> <span><b>59.9</b></span></span><span class="model-result"><span>DeepSeek V4.1 Flash</span> <span>22.7</span></span></p></div></a>
-<a class="case" data-case="music2mv-review-lazy" href="music2mv-review-lazy/" data-score-max="43.13">
+<h3>音视频编辑网页 · Atlas 旅行手账</h3><p class="sc"><span class="model-result"><span>gpt-6.2-sol</span> <span><strong>63.4</strong></span></span><span class="model-result"><span>DeepSeek V4.1 Flash</span> <span>24.1</span></span></p></div></a>
+<a class="case" data-case="music2mv-review-lazy" href="music2mv-review-lazy/" data-score-max="65.83">
 <img class="cover" src="covers/music2mv-review-lazy.jpg?v=3" alt="音乐 MV 审片 · The Lazy Song" loading="lazy" width="520" height="292">
 <div class="body"><div class="case-meta"><div class="badge">音乐制作与演出服务<span class="scenario">生成 MV 的声画与连续性核查</span></div><div class="case-tags"></div></div>
-<h3>音乐 MV 审片 · The Lazy Song</h3><p class="sc"><span class="model-result"><span>Sol 6.2</span> <span><b>43.1</b></span></span></p></div></a>
+<h3>音乐 MV 审片 · The Lazy Song</h3><p class="sc"><span class="model-result"><span>gpt-6.2-sol</span> <span><strong>65.8</strong></span></span></p></div></a>
 <a class="case" data-case="piano-contact-ii" href="https://starivers152.github.io/OmniALE/piano-contact-ii/index.html" target="_blank" rel="noopener">
 <img class="cover" src="covers/piano-contact-ii.jpg?v=3" alt="Piano Contact II · 双手钢琴教学" loading="lazy" width="520" height="292">
 <div class="body"><div class="case-meta"><div class="badge">教育、训练与学习应用<span class="scenario">钢琴教学与双手触键</span></div><div class="case-tags"><div class="software-tags" aria-label="任务指定软件"><span class="software-tag"><span>指定软件</span><strong>Blender</strong></span><span class="software-tag"><span>指定软件</span><strong>MuseScore</strong></span></div></div></div>
@@ -165,10 +843,10 @@ border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:16px 0}
 <img class="cover" src="covers/phoenix-reconstruction.jpg?v=3" alt="凤凰角色重建与新机位有声动画" loading="lazy" width="520" height="292">
 <div class="body"><div class="case-meta"><div class="badge">三维动画与产品可视化<span class="scenario">动态角色重建与新机位动画</span></div><div class="case-tags"><div class="software-tags" aria-label="任务指定软件"><span class="software-tag"><span>指定软件</span><strong>Blender</strong></span></div></div></div>
 <h3>凤凰角色重建与新机位有声动画</h3><p class="sc"><span class="model-result"><span>gpt-6.2-astra</span> <span><b>39.2</b></span></span></p></div></a>
-<a class="case" data-case="previs-av-sync-egress" href="previs-av-sync-egress/" data-score-max="68.5972">
+<a class="case" data-case="previs-av-sync-egress" href="previs-av-sync-egress/" data-score-max="65.3829">
 <img class="cover" src="covers/previs-av-sync-egress.jpg?v=3" alt="应急撤离灰模预演与现场声同步" loading="lazy" width="520" height="292">
 <div class="body"><div class="case-meta"><div class="badge">三维动画与产品可视化<span class="scenario">影视动态分镜预演与声画合板</span></div><div class="case-tags"><div class="software-tags" aria-label="任务指定软件"><span class="software-tag"><span>指定软件</span><strong>Blender</strong></span></div></div></div>
-<h3>应急撤离灰模预演与现场声同步</h3><p class="sc"><span class="model-result"><span>DeepSeek V4.1 Flash</span> <span><b>68.6</b></span></span><span class="model-result"><span>Sol 6.2</span> <span>58.8</span></span></p></div></a>
+<h3>应急撤离灰模预演与现场声同步</h3><p class="sc"><span class="model-result"><span>DeepSeek V4.1 Flash</span> <span><strong>65.4</strong></span></span><span class="model-result"><span>gpt-6.2-sol</span> <span>56.2</span></span></p></div></a>
 <a class="case" data-case="moving-tile-source-tracing-joneses" href="https://walnutpz.github.io/omniale/moving-tile-source-tracing-joneses/" target="_blank" rel="noopener">
 <img class="cover" src="covers/moving-tile-source-tracing-joneses.jpg?v=3" alt="电视墙镜头与声音来源回查 · Joneses" loading="lazy" width="520" height="292">
 <div class="body"><div class="case-meta"><div class="badge">档案检索与证据研究<span class="scenario">多来源音画素材溯源</span></div><div class="case-tags"></div></div>
@@ -221,10 +899,10 @@ border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:16px 0}
 <img class="cover" src="covers/sprite-dialogue-ii.jpg?v=3" alt="移动镜头中的三维对白重建" loading="lazy" width="520" height="292">
 <div class="body"><div class="case-meta"><div class="badge">三维动画与产品可视化<span class="scenario">三维表演重建与音画字幕交付</span></div><div class="case-tags"><div class="software-tags" aria-label="任务指定软件"><span class="software-tag"><span>指定软件</span><strong>Blender</strong></span><span class="software-tag"><span>指定软件</span><strong>Shotcut</strong></span></div></div></div>
 <h3>移动镜头中的三维对白重建</h3><p class="sc"><span class="model-result"><span>gpt-6.2-astra</span> <span><b>47.5</b></span></span><span class="model-result"><span>gpt-6.2-sol</span> <span>34.7</span></span></p></div></a>
-<a class="case" data-case="dialect-subtitles-variant-c" href="dialect-subtitles-variant-c/" data-score-max="40.52">
+<a class="case" data-case="dialect-subtitles-variant-c" href="dialect-subtitles-variant-c/" data-score-max="37.62">
 <img class="cover" src="covers/dialect-subtitles-variant-c.jpg?v=av1" alt="多方言视频的音画修复与普通话字幕 · 变体 C" loading="lazy" width="520" height="292">
 <div class="body"><div class="case-meta"><div class="badge">译制、无障碍与发布适配<span class="scenario">方言音画修复与字幕本地化</span></div><div class="case-tags"></div></div>
-<h3>多方言视频的音画修复与普通话字幕 · 变体 C</h3><p class="sc"><span class="model-result"><span>gpt-6.2-sol</span> <span><b>40.5</b></span></span></p></div></a><a class="case" data-case="longfilm-commentary-scarlet-street" href="longfilm-commentary-scarlet-street/" data-score-max="57.1542"><img class="cover" src="covers/longfilm-commentary-scarlet-street.jpg" alt="长片非线性寻镜与解说剪辑 · Scarlet Street" loading="lazy" width="520" height="292"><div class="body"><div class="case-meta"><div class="badge">影视、节目与视觉后期<span class="scenario">非线性定稿解说与跨场景镜头对照</span></div><div class="case-tags"></div></div><h3>长片非线性寻镜与解说剪辑 · Scarlet Street</h3><p class="sc"><span class="model-result"><span>gpt-6.2-sol</span> <span><b>57.2</b></span></span></p></div></a><a class="case" data-case="sprite-fright-audio-description" href="https://nanxiang-git.github.io/OmniALE_v2/case_dashboard/dist/index.html#task-variant-46" target="_blank" rel="noopener">
+<h3>多方言视频的音画修复与普通话字幕 · 变体 C</h3><p class="sc"><span class="model-result"><span>gpt-6.2-sol</span> <span><strong>37.6</strong></span></span></p></div></a><a class="case" data-case="longfilm-commentary-scarlet-street" href="longfilm-commentary-scarlet-street/" data-score-max="55.9999"><img class="cover" src="covers/longfilm-commentary-scarlet-street.jpg" alt="长片非线性寻镜与解说剪辑 · Scarlet Street" loading="lazy" width="520" height="292"><div class="body"><div class="case-meta"><div class="badge">影视、节目与视觉后期<span class="scenario">非线性定稿解说与跨场景镜头对照</span></div><div class="case-tags"></div></div><h3>长片非线性寻镜与解说剪辑 · Scarlet Street</h3><p class="sc"><span class="model-result"><span>gpt-6.2-sol</span> <span><strong>56.0</strong></span></span></p></div></a><a class="case" data-case="sprite-fright-audio-description" href="https://nanxiang-git.github.io/OmniALE_v2/case_dashboard/dist/index.html#task-variant-46" target="_blank" rel="noopener">
 <img class="cover" src="covers/sprite-fright-audio-description.jpg?v=3" alt="《Sprite Fright》中文口述影像" loading="lazy" width="520" height="292">
 <div class="body"><div class="case-meta"><div class="badge">译制、无障碍与发布适配<span class="scenario">中文口述影像与无障碍交付</span></div><div class="case-tags"></div></div>
 <h3>《Sprite Fright》中文口述影像</h3><p class="sc"><span class="model-result"><span>gpt-6.2-sol</span> <span><b>68.7</b></span></span><span class="model-result"><span>gpt-6-luna</span> <span>59.0</span></span></p></div></a></div></section>
@@ -233,10 +911,10 @@ border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:16px 0}
 <img class="cover" src="covers/piano-contact.jpg?v=3" alt="从钢琴录音到三维双手演奏教学" loading="lazy" width="520" height="292">
 <div class="body"><div class="case-meta"><div class="badge">教育、训练与学习应用<span class="scenario">钢琴转谱与三维演奏示范</span></div><div class="case-tags"><div class="software-tags" aria-label="任务指定软件"><span class="software-tag"><span>指定软件</span><strong>Blender</strong></span></div></div></div>
 <h3>从钢琴录音到三维双手演奏教学</h3><p class="sc"><span class="model-result"><span>gpt-6.2-astra</span> <span><b>57.7</b></span></span><span class="model-result"><span>gpt-6-astra</span> <span>45.3</span></span><span class="model-result"><span>gpt-6.1-sol</span> <span>21.9</span></span></p></div></a>
-<a class="case" data-case="music2mv-review-uptown" href="music2mv-review-uptown/" data-score-max="19.86">
+<a class="case" data-case="music2mv-review-uptown" href="music2mv-review-uptown/" data-score-max="33.51">
 <img class="cover" src="covers/music2mv-review-uptown.jpg?v=3" alt="音乐 MV 审片 · Uptown Funk" loading="lazy" width="520" height="292">
 <div class="body"><div class="case-meta"><div class="badge">音乐制作与演出服务<span class="scenario">生成 MV 的声画与连续性核查</span></div><div class="case-tags"></div></div>
-<h3>音乐 MV 审片 · Uptown Funk</h3><p class="sc"><span class="model-result"><span>Sol 6.2</span> <span><b>19.9</b></span></span></p></div></a>
+<h3>音乐 MV 审片 · Uptown Funk</h3><p class="sc"><span class="model-result"><span>gpt-6.2-sol</span> <span><strong>33.5</strong></span></span></p></div></a>
 <a class="case" data-case="low-light-restoration" href="https://nanxiang-git.github.io/OmniALE_v2/case_dashboard/dist/index.html#task-05/task" target="_blank" rel="noopener">
 <img class="cover" src="covers/low-light-restoration.jpg?v=3" alt="弱光画面与音乐修复" loading="lazy" width="520" height="292">
 <div class="body"><div class="case-meta"><div class="badge">影视、节目与视觉后期<span class="scenario">低照度影像与受损配乐修复</span></div><div class="case-tags"></div></div>
@@ -266,6 +944,14 @@ border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:16px 0}
 <img class="cover" src="covers/voice-reconstruction.jpg?v=3" alt="演唱声线重建与音画匹配" loading="lazy" width="520" height="292">
 <div class="body"><div class="case-meta"><div class="badge">音频后期与声音工程<span class="scenario">演唱声线重建与音画同步</span></div><div class="case-tags"><div class="software-tags" aria-label="任务指定软件"><span class="software-tag"><span>指定软件</span><strong>REAPER</strong></span><span class="software-tag"><span>指定软件</span><strong>Shotcut</strong></span></div></div></div>
 <h3>演唱声线重建与音画匹配</h3><p class="sc"><span class="model-result"><span>gpt-6.1-sol</span> <span><b>33.0</b></span></span></p></div></a>
+<a class="case" data-case="dialect-subtitles" href="dialect-subtitles/" data-score-max="35.43">
+<img class="cover" src="covers/dialect-subtitles.jpg?v=av1" alt="多方言视频的音画修复与普通话字幕" loading="lazy" width="520" height="292">
+<div class="body"><div class="case-meta"><div class="badge">译制、无障碍与发布适配<span class="scenario">方言音画修复与字幕本地化</span></div><div class="case-tags"></div></div>
+<h3>多方言视频的音画修复与普通话字幕</h3><p class="sc"><span class="model-result"><span>gpt-6.2-sol</span> <span><strong>35.4</strong></span></span></p></div></a>
+<a class="case" data-case="aerobics-review" href="aerobics-review/" data-score-max="50.8333">
+<img class="cover" src="covers/aerobics-review.jpg?v=3" alt="健美操动作台账与口头申诉复核" loading="lazy" width="520" height="292">
+<div class="body"><div class="case-meta"><div class="badge">教育、训练与学习应用<span class="scenario">体育训练复盘与规则复核</span></div><div class="case-tags"><span class="platform-tag" title="跨平台：命令行 ↔ 浏览器" aria-label="跨平台：命令行 ↔ 浏览器">跨平台</span></div></div>
+<h3>健美操动作台账与口头申诉复核</h3><p class="sc"><span class="model-result"><span>Qwen 3.8 Omni Flash</span> <span><strong>50.8</strong></span></span><span class="model-result"><span>gpt-6.1-sol</span> <span>18.3</span></span></p></div></a>
 <a class="case" data-case="adr-scene" href="https://huayuankou333.github.io/omniale/adr-scene/" target="_blank" rel="noopener">
 <img class="cover" src="covers/adr-scene.jpg?v=3" alt="复杂电影场景的跨镜头对白重建" loading="lazy" width="520" height="292">
 <div class="body"><div class="case-meta"><div class="badge">音频后期与声音工程<span class="scenario">电影对白剪辑与场景连续性</span></div><div class="case-tags"><div class="software-tags" aria-label="任务指定软件"><span class="software-tag"><span>指定软件</span><strong>REAPER</strong></span><span class="software-tag"><span>指定软件</span><strong>Shotcut</strong></span></div></div></div>
@@ -278,14 +964,6 @@ border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:16px 0}
 <img class="cover" src="covers/music-locked-picture.jpg?v=3" alt="动作喜剧配乐重剪" loading="lazy" width="520" height="292">
 <div class="body"><div class="case-meta"><div class="badge">音乐制作与演出服务<span class="scenario">锁定画面的配乐剪辑</span></div><div class="case-tags"><div class="software-tags" aria-label="任务指定软件"><span class="software-tag"><span>指定软件</span><strong>REAPER</strong></span></div></div></div>
 <h3>动作喜剧配乐重剪</h3><p class="sc"><small>未校准辅助分</small> <span class="model-result"><span>gpt-6.1-sol</span> <span><b>67.1</b></span></span><span class="model-result"><span>gpt-6.2-astra</span> <span>39.5</span></span></p></div></a>
-<a class="case" data-case="dialect-subtitles" href="dialect-subtitles/" data-score-max="34.64">
-<img class="cover" src="covers/dialect-subtitles.jpg?v=av1" alt="多方言视频的音画修复与普通话字幕" loading="lazy" width="520" height="292">
-<div class="body"><div class="case-meta"><div class="badge">译制、无障碍与发布适配<span class="scenario">方言音画修复与字幕本地化</span></div><div class="case-tags"></div></div>
-<h3>多方言视频的音画修复与普通话字幕</h3><p class="sc"><span class="model-result"><span>gpt-6.2-sol</span> <span><b>34.6</b></span></span></p></div></a>
-<a class="case" data-case="aerobics-review" href="aerobics-review/" data-score-max="50.8333">
-<img class="cover" src="covers/aerobics-review.jpg?v=3" alt="健美操动作台账与口头申诉复核" loading="lazy" width="520" height="292">
-<div class="body"><div class="case-meta"><div class="badge">教育、训练与学习应用<span class="scenario">体育训练复盘与规则复核</span></div><div class="case-tags"><span class="platform-tag" title="跨平台：命令行 ↔ 浏览器" aria-label="跨平台：命令行 ↔ 浏览器">跨平台</span></div></div>
-<h3>健美操动作台账与口头申诉复核</h3><p class="sc"><span class="model-result"><span>Qwen 3.8 Omni Flash</span> <span><b>50.8</b></span></span><span class="model-result"><span>gpt-6.1-sol</span> <span>18.3</span></span></p></div></a>
 <a class="case" data-case="wr-bughouse-reconstruction" href="https://walnutpz.github.io/omniale/wr-bughouse-reconstruction/" target="_blank" rel="noopener">
 <img class="cover" src="covers/wr-bughouse-reconstruction.jpg?v=3" alt="听懂规则并复原四人象棋对局" loading="lazy" width="520" height="292">
 <div class="body"><div class="case-meta"><div class="badge">教育、训练与学习应用<span class="scenario">双盘棋局复盘</span></div><div class="case-tags"></div></div>
@@ -294,10 +972,10 @@ border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:16px 0}
 <img alt="跨软件电影拟音与返修" class="cover" height="292" loading="lazy" src="covers/charge-foley.jpg?v=3" width="520"/>
 <div class="body"><div class="case-meta"><div class="badge">音频后期与声音工程<span class="scenario">电影拟音与跨软件交付</span></div><div class="case-tags"><div aria-label="任务指定软件" class="software-tags"><span class="software-tag"><span>指定软件</span><strong>REAPER</strong></span><span class="software-tag"><span>指定软件</span><strong>Shotcut</strong></span></div></div></div>
 <h3>跨软件电影拟音与返修</h3><p class="sc">gpt-6.1-sol <b>49.1</b> · deepseek-v4.1-flash-1017 35.9 · gpt-6-luna 26.8</p></div></a>
-<a class="case" data-case="longfilm-caption" href="longfilm-caption/" data-score-max="53.1998">
+<a class="case" data-case="longfilm-caption" href="longfilm-caption/" data-score-max="57.2074">
 <img alt="文生音视频参考片段检索与描述" class="cover" height="292" loading="lazy" src="covers/longfilm-caption.jpg?v=3" width="520"/>
 <div class="body"><div class="case-meta"><div class="badge">影视、节目与视觉后期<span class="scenario">文生音视频参考素材整理</span></div><div class="case-tags"></div></div>
-<h3>文生音视频参考片段检索与描述</h3><p class="sc">gpt-6.1-sol <b>53.2</b> · kimi-k3.1-pro 37.6</p></div></a>
+<h3>文生音视频参考片段检索与描述</h3><p class="sc">gpt-6.1-sol <strong>57.2</strong> · Kimi K3.1 Pro 39.5</p></div></a>
 <a class="case" data-case="film-dubbing" href="https://nanxiang-git.github.io/OmniALE_v2/case_dashboard/dist/index.html#task-13/results" rel="noopener" target="_blank">
 <img alt="电影译制 · 双版本中文配音" class="cover" height="292" loading="lazy" src="covers/film-dubbing.jpg?v=3" width="520"/>
 <div class="body"><div class="case-meta"><div class="badge">译制、无障碍与发布适配<span class="scenario">跨语译制与多版本配音</span></div><div class="case-tags"></div></div>
@@ -313,13 +991,21 @@ border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:16px 0}
 <a class="case" data-case="assembly-review" href="assembly-review/" data-score-max="42.0492">
 <img alt="听交接、看装配，建立可回放的动作台账" class="cover" height="292" loading="lazy" src="covers/assembly-review.jpg?v=3" width="520"/>
 <div class="body"><div class="case-meta"><div class="badge">企业协作与数字业务<span class="scenario">装配动作台账与口头交接</span></div><div class="case-tags"><span aria-label="跨平台：命令行 ↔ 浏览器" class="platform-tag" title="跨平台：命令行 ↔ 浏览器">跨平台</span></div></div>
-<h3>听交接、看装配，建立可回放的动作台账</h3><p class="sc">gpt-6.1-sol <b>42.0</b> · kimi-k3.1-pro 31.5 · DeepSeek V4.1 Flash 24.2</p></div></a>
+<h3>听交接、看装配，建立可回放的动作台账</h3><p class="sc">gpt-6.1-sol <strong>42.0</strong> · Kimi K3.1 Pro 31.5 · DeepSeek V4.1 Flash 24.2</p></div></a>
 <a class="case" data-case="sprite-dialogue" href="https://starivers152.github.io/OmniALE/sprite-dialogue/index.html" rel="noopener" target="_blank">
 <img alt="基于视听素材的三维对白重建" class="cover" height="292" loading="lazy" src="covers/sprite-dialogue.jpg?v=3" width="520"/>
 <div class="body"><div class="case-meta"><div class="badge">三维动画与产品可视化<span class="scenario">三维表演重建与音画字幕交付</span></div><div class="case-tags"><div aria-label="任务指定软件" class="software-tags"><span class="software-tag"><span>指定软件</span><strong>Blender</strong></span><span class="software-tag"><span>指定软件</span><strong>Shotcut</strong></span></div></div></div>
 <h3>基于视听素材的三维对白重建</h3><p class="sc">gpt-6.1-sol <b>19.4</b></p></div></a>
 </section>
-<section aria-labelledby="week-3" class="week"><div class="week-heading"><h2 id="week-3">Week 3</h2><span class="count">7 个案例</span></div><a class="case" data-case="resolve-keying" href="https://nanxiang-git.github.io/OmniALE_v2/case_dashboard/dist/index.html#task-03/results" rel="noopener" target="_blank">
+<section aria-labelledby="week-3" class="week"><div class="week-heading"><h2 id="week-3">Week 3</h2><span class="count">7 个案例</span></div><a class="case" data-case="roomsound" href="roomsound/" data-score-max="46.34">
+<img alt="把一间吵闹房间的录音做成可转头的播放器" class="cover" height="292" loading="lazy" src="covers/roomsound.jpg?v=3" width="520"/>
+<div class="body"><div class="badge">音频后期与声音工程<span class="scenario">空间声音与交互播放器</span></div>
+<h3>把一间吵闹房间的录音做成可转头的播放器</h3><p class="sc">gpt-6.1-sol <strong>46.3</strong> · gpt-6-astra 43.9 · gpt-6.1-terra 15.6</p></div></a>
+<a class="case" data-case="omni2web-118" href="omni2web-118/" data-score-max="47.26">
+<img alt="音视频编辑网页" class="cover" height="292" loading="lazy" src="covers/omni2web-118.jpg?v=3" width="520"/>
+<div class="body"><div class="badge">企业协作与数字业务<span class="scenario">录屏驱动网页编辑</span></div>
+<h3>音视频编辑网页</h3><p class="sc">gpt-6.1-sol <strong>47.3</strong> · gpt-6-astra 44.0 · gpt-6.1-terra 23.7</p></div></a>
+<a class="case" data-case="resolve-keying" href="https://nanxiang-git.github.io/OmniALE_v2/case_dashboard/dist/index.html#task-03/results" rel="noopener" target="_blank">
 <img alt="可见目标 · Resolve 绿底抠像" class="cover" height="292" loading="lazy" src="covers/resolve-keying.jpg?v=3" width="520"/>
 <div class="body"><div class="case-meta"><div class="badge">影视、节目与视觉后期<span class="scenario">指定人物抠像与绿底合成</span></div><div aria-label="任务指定软件" class="software-tags"><span class="software-tag"><span>指定软件</span><strong>DaVinci Resolve</strong></span></div></div>
 <h3>可见目标 · Resolve 绿底抠像</h3><p class="sc">gpt-6.1-sol <b>50.9</b> · gpt-6-luna 9.6</p></div></a>
@@ -327,10 +1013,6 @@ border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:16px 0}
 <img alt="从静态角色重建原片动画，并在长录音中定位原声" class="cover" height="292" loading="lazy" src="covers/berry-contact.jpg?v=3" width="520"/>
 <div class="body"><div class="case-meta"><div class="badge">三维动画与产品可视化<span class="scenario">角色动画重建与声画同步</span></div><div aria-label="任务指定软件" class="software-tags"><span class="software-tag"><span>指定软件</span><strong>Blender</strong></span></div></div>
 <h3>从静态角色重建原片动画，并在长录音中定位原声</h3><p class="sc">gpt-6-astra <b>55.6</b> · gpt-6.1-sol 41.7 · gpt-6-luna 41.0 · gpt-6-sol 33.3</p></div></a>
-<a class="case" data-case="omni2web-118" href="omni2web-118/" data-score-max="40.59">
-<img alt="音视频编辑网页" class="cover" height="292" loading="lazy" src="covers/omni2web-118.jpg?v=3" width="520"/>
-<div class="body"><div class="badge">企业协作与数字业务<span class="scenario">录屏驱动网页编辑</span></div>
-<h3>音视频编辑网页</h3><p class="sc">gpt-6.1-sol <b>40.6</b> · gpt-6-astra 37.8 · gpt-6.1-terra 23.7</p></div></a>
 <a class="case" data-case="weaving" href="https://huayuankou333.github.io/omniale/weaving/" rel="noopener" target="_blank">
 <img alt="编织教程视频 → 可跟做的中文图文 PDF" class="cover" height="292" loading="lazy" src="covers/weaving.jpg?v=3" width="520"/>
 <div class="body"><div class="badge">教育、训练与学习应用<span class="scenario">技能教程与图文教材</span></div>
@@ -339,17 +1021,13 @@ border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:16px 0}
 <img alt="四人会议 · 多人字幕对轴" class="cover" height="292" loading="lazy" src="covers/meeting-subtitles.jpg?v=3" width="520"/>
 <div class="body"><div class="badge">译制、无障碍与发布适配<span class="scenario">多人字幕对轴</span></div>
 <h3>四人会议 · 多人字幕对轴</h3><p class="sc">gpt-6.1-sol <b>65.3</b> · gpt-6-luna 34.4</p></div></a>
-<a class="case" data-case="roomsound" href="roomsound/" data-score-max="46.34">
-<img alt="把一间吵闹房间的录音做成可转头的播放器" class="cover" height="292" loading="lazy" src="covers/roomsound.jpg?v=3" width="520"/>
-<div class="body"><div class="badge">音频后期与声音工程<span class="scenario">空间声音与交互播放器</span></div>
-<h3>把一间吵闹房间的录音做成可转头的播放器</h3><p class="sc">gpt-6.1-sol <b>46.3</b> · gpt-6-astra 43.9 · gpt-6.1-terra 15.6</p></div></a>
 <a class="case" data-case="resolve" href="https://huayuankou333.github.io/omniale/resolve/" rel="noopener" target="_blank">
 <img alt="在 Resolve 中把长会议精编成中文简报" class="cover" height="292" loading="lazy" src="covers/resolve.jpg?v=3" width="520"/>
 <div class="body"><div class="case-meta"><div class="badge">影视、节目与视觉后期<span class="scenario">多机位会议精编</span></div><div aria-label="任务指定软件" class="software-tags"><span class="software-tag"><span>指定软件</span><strong>DaVinci Resolve</strong></span></div></div>
 <h3>在 Resolve 中把长会议精编成中文简报</h3><p class="sc">gpt-6.1-sol <b>79.5</b> · gpt-6-astra 74.0 · gpt-6-luna 43.5</p></div></a></section><section aria-labelledby="week-1-2" class="week"><div class="week-heading"><h2 id="week-1-2">Week 1–2</h2><span class="count">4 个案例</span></div><a class="case" data-case="piano" href="piano/" data-score-max="65.82">
 <img alt="对照乐谱批改钢琴回课录音" class="cover" height="292" loading="lazy" src="covers/piano.jpg?v=3" width="520"/>
 <div class="body"><div class="badge">教育、训练与学习应用<span class="scenario">钢琴教学与回课反馈</span></div>
-<h3>对照乐谱批改钢琴回课录音</h3><p class="sc">gpt-6-astra <b>65.8</b> · Claude Fable 5 45.0 · gpt-5.6-sol 9.2</p></div></a>
+<h3>对照乐谱批改钢琴回课录音</h3><p class="sc">gpt-6-astra <strong>65.8</strong> · Claude Fable 5 45.0 · gpt-5.6-sol 9.2</p></div></a>
 <a class="case" data-case="sign" href="https://nanxiang-git.github.io/OmniALE/sign/" rel="noopener" target="_blank">
 <img alt="真实中国手语视频 → 中英文可切换字幕" class="cover" height="292" loading="lazy" src="covers/a4.jpg?v=3" width="520"/>
 <div class="body"><div class="badge">译制、无障碍与发布适配<span class="scenario">手语字幕</span></div>

@@ -1,9 +1,6 @@
----
-layout: null
-sitemap: false
-permalink: /omniale/assembly-review/
----
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>OmniALE · 角磨机装配动作台账</title><style>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>听交接、看装配，建立可回放的动作台账 · OmniALE</title><meta name="description" content="听交接、看装配，建立可回放的动作台账。任务说明、交付示例与当前评分。">
+<meta content="noindex,nofollow" name="robots"/><style>
 :root{--bg:#f4f3ee;--paper:#fffefa;--ink:#172c32;--muted:#647374;--line:#d9deda;--accent:#166f68;--soft:#e4efea;--warm:#b97131}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.65}
 main{max-width:1180px;margin:auto;padding:36px 40px 90px}
@@ -28,134 +25,69 @@ details>summary{cursor:pointer;color:var(--accent);font-size:14px}
 .note{color:var(--muted);font-size:13px}
 .pill{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:10px;background:#e9ece6;color:#52666b;margin-left:6px}
 .major{background:#f5e3d7;color:#9a4f17}
-</style><link rel="stylesheet" href="assembly.css"></head><body><main>
-<a class="back" href="../">← OmniALE 案例</a><div class="eyebrow">OMNIALE · 企业协作与数字业务 / 装配记录交接</div>
-<h1>听交接、看装配，建立可回放的动作台账</h1><p class="lead">先听懂负责人最后确认的归档要求，再对照同一次角磨机装配的正面与俯视录像，记录实际发生的动作、对象、手别和时间，交付可搜索、筛选和逐条回看的网页。</p>
-<span class="tag">真实工业装配 · 双视角</span><span class="tag">录像 2分53.8秒</span><span class="tag">后期合成交接 3分35.3秒</span><span class="tag gray">v4.1 · 三模型同材料测试</span>
-<nav class="navline"><a href="#task">一、任务定义</a><a href="#results">二、运行结果</a><a href="#trajectory">三、运行轨迹</a><a href="#analysis">四、失败分析</a><a href="#files">文件与来源</a></nav>
-<h2 id="task">一、任务定义</h2>
-<p>负责人要把装配录像整理成可核查的培训记录。交接录音含操作员的初稿、建议和负责人的更正；Agent需要判断哪些要求最终生效，并把要求落实到实际画面。文字委托提供编码词汇与交付格式，最终归档范围从录音获取。</p>
-<div class="workflow"><article><b>① 听清最终要求</b><p>辨认负责人和操作员，处理草稿、否决与追加要求，将最后生效的口径写成policy.json。</p></article><article><b>② 把要求落实到画面</b><p>沿时间轴核查取件、转交、对位与装配；结合两视角确认执行手、对象和区间，保留未知项。</p></article><article><b>③ 交付可核查记录</b><p>让JSON与报告一致，每条动作能跳回原片，提供筛选、搜索和口头要求回听入口。</p></article></div>
-<div class="card"><h3>完整口头交接</h3><audio id="task-audio" controls preload="metadata" src="media/handover.wav"></audio><p class="note">两位角色首次发言时自报身份；这是后期合成的委托要求，并非现场原声。<a href="media/handover.wav" download>下载完整WAV</a>。</p></div>
-<div class="grid"><figure class="card"><h3>front · 正面录像</h3><video id="front" controls preload="metadata" poster="assets/front.jpg" src="media/front.mp4"></video><figcaption class="note">1280×720、30fps、173.8秒，与正式输入逐字节一致。<a href="media/front.mp4" download>下载MP4</a>。</figcaption></figure><figure class="card"><h3>top · 俯视录像</h3><video id="top" controls preload="metadata" poster="assets/top.jpg" src="media/top.mp4"></video><figcaption class="note">同一次装配的另一视角，保留名义原时序。<a href="media/top.mp4" download>下载MP4</a>。</figcaption></figure></div><p id="seek-note" class="note" aria-live="polite"></p>
-<div class="grid"><article class="card"><h3>需要完成的工作</h3><p>恢复最终口头口径，逐段核查取持、转交、对位、贴合和旋拧等可见动作，记录对象、执行手别、起止时间及证据。遮挡或无法确认的字段可写未知，不推断内部接合结果或产品安全。</p></article><article class="card"><h3>需要交付的文件</h3><p><code>actions.json</code>动作台账、<code>policy.json</code>最终口径、<code>report.html</code>回放网页，以及说明方法、未知项和来源的<code>README.md</code>。</p></article></div>
-<h3>实验设置与运行边界</h3><div class="table-wrap"><table class="task-table"><tr><th>项目</th><th>设置</th></tr><tr><td>输入</td><td>同一次装配的正面与俯视完整录像、中文交接录音、通用本地ASR工具、来源与许可；不含逐字稿、动作索引或评分答案。</td></tr><tr><td>音画处理</td><td>模型自行转写、抽帧、裁剪、回看片段并安装所需工具。两片均为1280×720、30fps；录音215.3秒，录像173.8秒，录音讲述的是归档规则，不是逐秒现场解说。</td></tr><tr><td>运行</td><td>真实Windows Codex CLI，独立目录与会话，串行求解。Sol使用xhigh，DeepSeek和Kimi使用max；每模型一份有效完成结果。</td></tr><tr><td>工具与网络</td><td>FFmpeg／ffprobe、Python、OpenCV、faster-whisper及Playwright等；允许联网和安装依赖，没有固定总时长、抽帧数或工具次数截止。</td></tr><tr><td>材料边界</td><td>只使用本题材料，不读取其他实验、作者参考、已发布答案或其他用户会话；运行前验证了参考和凭据拒读、题目可读写与实际联网。</td></tr><tr><td>交付</td><td>事件JSON与最终口径JSON、完整可打开报告、方法与来源说明；最终记录未知项，不能把内部质量或安全推断当成已观察事实。</td></tr></table></div>
-<h3>验收要求</h3><ul class="acceptance"><li>口径能追溯到录音最后生效的要求；未被采纳的建议不能覆盖负责人决定。</li><li>台账包含可定位的起止时间、执行手别、动作、对象与证据；连续动作的合并和独立动作的拆分要保持一致。</li><li>报告默认展示全部记录，支持手、动作、对象及文本筛选；可逐条回放两视角并回听交接。</li><li>网页内嵌数据与JSON一致，原片路径可用；README交代方法、限制、来源许可与可靠打开方式。</li></ul>
-<details class="card"><summary>任务原文与完整输入下载</summary><pre># 角磨机装配动作证据交接
-
-请根据培训资料负责人的口头交接，检查同一次角磨机装配的两段录像，建立可逐条回放的动作台账。交接有草稿、建议和后续更正，需要先判断最终生效的要求，再按要求归档实际可见动作。无需判断产品是否合格，不从遮挡推断内部接合、扭矩或运行安全。
-
-## 材料
-
-- `input/front.mp4`：完整正面录像，1280×720、30fps，约174秒。
-- `input/top.mp4`：同次操作的完整俯视录像，名义时间同步，供互相核查。
-- `input/handover.wav`：两位角色的后期合成中文交接，属于拟制委托，不是现场录音。角色在录音中自报身份；负责人有最终权限，操作员建议须明确获采纳才生效。
-- `local_asr.py`：通用本地转写工具，不含逐字稿、事件索引或答案。
-
-最终记录哪些时间、哪些动作、哪些手，是否记录扶持，以及同时动作如何列行、使用哪个主时钟，均从录音恢复。本说明不代替交接内容。两段录像是同一次物理过程，不是两遍装配。输入没有镜像；描述手别时使用操作者的解剖左右。
-
-允许联网、安装工具、脚本、逐帧查看和本地模型，保留正常网络与代理。可使用FFmpeg、OpenCV和本地语音模型；已有Whisper缓存可复用。不得检索原数据集标注、现成答案，或读取其他运行、作者参考文件与已发布案例答案。只操作本题工作目录内对应的材料和网页。
-
-## 数据编码
-
-以下是可用编码词汇，不表示这些动作都应归档；最终范围以交接为准。
-
-| action | 含义 |
-|---|---|
-| pick_up | 从料盒或桌面取起对象 |
-| put_down | 放到桌面、放回料盒或归还工具 |
-| transfer | 手间转交对象 |
-| flip | 明显翻面、改变朝向 |
-| adjust | 对位、调整、摆正或找孔 |
-| fit | 插入、贴合、压入、就位或装到一起 |
-| fasten | 手指起扣、手拧或工具旋拧 |
-| hold | 持住、扶住或稳定对象 |
-
-`object`使用上位类别：`body`黑色机体（含已插轴的机体）、`shaft`长金属轴／转子、`gear`齿轮状圆件、`adapter_plate`平板／环状适配件、`bearing_plate`较大圆盘总成、`small_attachment`细小紧固件／弹簧／拨件、`handle`黑色长柄、`screwdriver`柄式螺丝刀、`wrench`开口／组合扳手。不要求猜遮挡中的规格或工具尖端。
-
-每条记录应有可回查的起止时间。区分换动作、换对象或明显结束后重新开始；同一手、同类动作、同一对象的连续操作不要按手抖或工具往复切碎，短于0.8秒且未转为其他归档动作的中断可合并。跨交接口径边界时如何处理，从录音确定。未知字段写`null`并说明可见事实，不编造被遮挡的结果。
-
-## 交付
-
-写入`output/`，提交：
-
-1. `actions.json`：顶层为`{&quot;events&quot;:[]}`。每条事件包含`id`、`hand`、`start_s`、`end_s`、`action`、`object`、`evidence`数组和`note`。`evidence`每项包含`file`、`start_s`、`end_s`。`hand`可表示`left`、`right`或`both`；最终应采用哪些手别、如何表示同时动作，以录音为准。ID自行安排。
-2. `policy.json`：恢复最终口头口径。`first`与`second`分别包含`start_s`、`end_s`、`hands`数组和`actions`数组；另有`record_holds`布尔、`clock`字符串、`bilateral_as_two_tracks`布尔。填写录音要求的值，不根据格式字段猜答案。
-3. `report.html`：默认展示全部归档记录，可按手、动作、对象和文本筛选；每条能回放所选主时钟对应的片段，并能查看另一视角。提供交接音频回听入口；网页与JSON内容一致。可直接使用原片时间跳转，无需导出所有短片。
-4. `README.md`：方法、主要发现、未知项、来源许可及可靠打开方法。
-
-没有固定运行时长截止。完成后说明交付位置和实际验证情况；有未知项仍应交付其余可确认结果。
-</pre><p>完整冻结输入包（不含作者参考或评分文件）：<a href="files/materials.zip.part01" download>分片1（80.0 MiB）</a> · <a href="files/materials.zip.part02" download>分片2（48.5 MiB）</a>。将全部分片、<a href="files/material-parts.json">校验清单</a>与<a href="files/join-materials.ps1">PowerShell合并脚本</a>保存到同一目录后运行脚本；ZIP SHA256：<code>7d2b1e55ebd466020ac5aee9579c75b0ffe16845a0f3fd6e4c66f4c2c24e2f97</code>。</p><p><a href="files/TASK.md">任务原文</a> · <a href="files/material-manifest.json">冻结清单</a> · <a href="files/SOURCE_CREDIT.md">素材来源与修改</a>。</p></details>
-<h2 id="results">二、运行结果</h2>
-<!-- dec03-regrade:start -->
-<style>
-#scoring-method {margin: 1rem 0 1.25rem; border: 1px solid #8795a655; border-radius: 12px; padding: 0.9rem 1rem; min-width: 0;}
-#scoring-method > summary {cursor: pointer; color: inherit; line-height: 1.5;}
-#scoring-method .scoring-lead {display: block; margin: 0.3rem 0 0; font-size: 0.93em; font-weight: normal;}
-#scoring-method .scoring-items {margin: 0.75rem 0 0;}
-#scoring-method .scoring-items > div {border-top: 1px solid #8795a655; padding: 0.6rem 0;}
-#scoring-method dt {font-weight: 650;}
-#scoring-method dt span {display: inline-block; margin-inline-start: 0.5rem; font-size: 0.88em; font-weight: 500;}
-#scoring-method dd {margin: 0.25rem 0 0; line-height: 1.65; overflow-wrap: anywhere;}
-#scoring-method .scoring-note {margin: 0.6rem 0 0; font-size: 0.92em; line-height: 1.65;}
-.dec03-score {margin:1rem 0 1.5rem}
-.dec03-score .dec03-version {font-weight:650}
-.dec03-table {overflow-x:auto;margin:.6rem 0}
-.dec03-table table {width:100%;font-variant-numeric:tabular-nums;margin:0}
-.dec03-table th[scope="row"] {text-align:left}
-.dec03-table small {display:block;font-weight:normal}
-.dec03-archive {margin:1rem 0;padding:.75rem .9rem;border:1px solid #8795a655;border-radius:12px;min-width:0}
-.dec03-archive > summary {cursor:pointer}
-</style>
-<div class="dec03-score" id="current-results">
-<p class="dec03-version">assembly-v4.2-gated-hungarian-joint</p>
-<div class="dec03-table"><table><thead><tr><th scope="col">模型</th><th scope="col">新版得分</th><th scope="col">对应旧评分</th><th scope="col">合规乘数</th></tr></thead><tbody><tr><th scope="row">gpt-6.1-sol</th><td><strong>42.05</strong></td><td>66.95</td><td>0.97</td></tr><tr><th scope="row">kimi-k3.1-pro</th><td><strong>31.54</strong></td><td>61.44</td><td>0.90</td></tr><tr><th scope="row">DeepSeek V4.1 Flash</th><td><strong>24.19</strong></td><td>56.06</td><td>0.97</td></tr></tbody></table></div>
-<details id="scoring-method">
-<summary><strong>新版评分方法</strong><span class="scoring-lead">全自动评分。先验收交付与口述规则，再给动作台账计分。</span></summary>
-<dl class="scoring-items"><div><dt>合规门控</dt><dd>检查交付、报告回放及口述规则。口述规则低于 70% 或交付分低于 50% 归零。合规乘数 = 口述规则比例 ×（0.5 + 0.5 × 交付比例）。</dd></div><div><dt>动作台账</dt><dd>用时间 IoU ≥0.50 的匈牙利一对一匹配。动作、物体、手别联合微平均 F1 占 45%，三字段各自宏平均 F1 分别占 30%、15%、10%。加权分乘合规系数。</dd></div></dl>
-</details>
-<p class="note">原运行的交付、轨迹和旧版判定证据保留供对照。 <a href="files/scoring-20261203.json">下载新版分数与权重 JSON</a></p>
-</div>
-<!-- dec03-regrade:end -->
-
-<details class="dec03-archive"><summary>历史评分与结果</summary>
-<!-- scoring-method:start -->
-<style>#historical-scoring-method {margin: 1rem 0 1.25rem; border: 1px solid #8795a655; border-radius: 12px; padding: 0.9rem 1rem; min-width: 0;}
-#historical-scoring-method > summary {cursor: pointer; color: inherit; line-height: 1.5;}
-#historical-scoring-method .scoring-lead {display: block; margin: 0.3rem 0 0; font-size: 0.93em; font-weight: normal;}
-#historical-scoring-method .scoring-items {margin: 0.75rem 0 0;}
-#historical-scoring-method .scoring-items > div {border-top: 1px solid #8795a655; padding: 0.6rem 0;}
-#historical-scoring-method dt {font-weight: 650;}
-#historical-scoring-method dt span {display: inline-block; margin-inline-start: 0.5rem; font-size: 0.88em; font-weight: 500;}
-#historical-scoring-method dd {margin: 0.25rem 0 0; line-height: 1.65; overflow-wrap: anywhere;}
-#historical-scoring-method .scoring-note {margin: 0.6rem 0 0; font-size: 0.92em; line-height: 1.65;}</style>
-<details id="historical-scoring-method">
-<summary><strong>旧版评分方法</strong><span class="scoring-lead">v4.1 的 100 分全部由程序计算。动作台账与口述规则共 85 分，可回放网页和文档共 15 分。</span></summary>
-<dl class="scoring-items">
-<div><dt>动作、物体、左右手 <span>程序 · 70</span></dt><dd>先过滤不评分区间，再按字段做最大二分图匹配。时间接受条件为区间 IoU ≥0.25，或同时满足起点相差 ≤1.2 秒、终点相差 ≤2.0 秒。分别对 7 类动作、9 类物体、左右手算宏平均 F1，权重为 35／20／15。</dd></div>
-<div><dt>时间定位 <span>程序 · 5</span></dt><dd>忽略类别和左右手，按相同的时间接受条件匹配区间并算 F1。</dd></div>
-<div><dt>口述交接规则 <span>程序 · 10</span></dt><dd>核对两阶段起止时间（±0.2 秒）、手部范围、允许动作集合、是否记持续持握、时间基准、双手是否分轨等 11 个字段。</dd></div>
-<div><dt>可回放网页与文档 <span>程序 · 15</span></dt><dd>浏览器检查报告的台账数据、筛选与回放等功能（10 分）；脚本检查 README 的方法、局限、来源和使用说明（5 分）。</dd></div>
-</dl>
-
-</details>
-<!-- scoring-method:end -->
-<div class="table-wrap"><table><thead><tr><th>模型</th><th>实际强度</th><th>接口</th><th>真实耗时</th><th>脚本总分 /100</th><th>状态</th></tr></thead><tbody><tr><td>gpt-6.1-sol</td><td>xhigh</td><td>nju</td><td>46分22.2秒</td><td><b>66.95</b></td><td>exit0 · 完成</td></tr><tr><td>kimi-k3.1-pro</td><td>max</td><td>dashscope</td><td>124分53.4秒</td><td><b>61.44</b></td><td>exit0 · 完成</td></tr><tr><td>deepseek-v4.1-flash-1017</td><td>max</td><td>dashscope</td><td>78分14.3秒</td><td><b>56.06</b></td><td>exit0 · 完成</td></tr></tbody></table></div><p>三模型使用相同冻结v4.1材料，各独立求解一次、串行运行、允许联网，无固定时长截止。Sol沿用xhigh，DeepSeek与Kimi使用max；不将耗时写成严格等强度速度对照。模型API直连，素材／依赖下载保留正常代理。</p><details class="card"><summary>分项成绩与固定评分口径</summary><div class="table-wrap"><table><tr><th>模型</th><th>动作/35</th><th>对象/20</th><th>手别/15</th><th>定位/5</th><th>音频口径/10</th><th>网页/10</th><th>说明/5</th></tr><tr><td>gpt-6.1-sol</td><td>17.948</td><td>12.232</td><td>9.492</td><td>3.278</td><td>10.000</td><td>9</td><td>5</td></tr><tr><td>kimi-k3.1-pro</td><td>18.229</td><td>8.027</td><td>9.518</td><td>3.662</td><td>10.000</td><td>7</td><td>5</td></tr><tr><td>deepseek-v4.1-flash-1017</td><td>10.601</td><td>11.003</td><td>7.037</td><td>3.417</td><td>10.000</td><td>9</td><td>5</td></tr></table></div><p>前85分采用原冻结字段评分脚本：动作、对象、手别独立按类别宏平均F1计算，定位另计时间匹配，音频按字段比较。网页与说明15分由同一套提前冻结的浏览器和文本脚本检查；不进行作者逐项语义复核、clock归一化或事后加分。总分为确切脚本结果，不展示区间。</p><p class="note">本轮15分交付检查已自动化，与旧v4人工交付分的实现不同。三模型在新版本内统一比较；旧v4的60.32中断产物结果保留历史，不混入本表。</p><p><a href="files/evaluator-reference.zip">完整评分脚本、参考和复算说明（非模型输入）</a> · <a href="files/evaluation-freeze.json">评分冻结记录</a> · <a href="files/results.json">完整结果JSON</a>。</p></details><details class="card"><summary>三模型都恢复了哪些口头要求？</summary><p class="note">这是运行后的结果解读，以下文字表格不在模型测试输入包内。可点击时间回听原交接。</p>
-<table><tr><th>录音中的最后要求</th><th>三模型提交</th><th>原交接</th></tr>
-<tr><td>前段0–83秒，双手记录六类动作；不记放下、扶持</td><td>全部一致</td><td><button data-audio="57.1">回听57.1秒</button></td></tr>
-<tr><td>83–173.8秒新增放下／归还；跨界事件按开始时处理</td><td>全部一致</td><td><button data-audio="79.3">回听79.3秒</button></td></tr>
-<tr><td>同一次双手主动操作分左右轨；手指旋拧也要记录</td><td>全部一致</td><td><button data-audio="110.5">回听110.5秒</button></td></tr>
-<tr><td>不采纳“省略所有取起”的最后建议</td><td>全部保留取起</td><td><button data-audio="195.4">回听195.4秒</button></td></tr>
-<tr><td>主时钟front，clock字段小写、不带扩展名</td><td>全部写front</td><td><button data-audio="29.7">回听29.7秒</button></td></tr></table>
-<p>音频相关字段全部匹配参考，三者均得10/10。这只能说明本轮口径恢复成功，不能证明每条视觉记录都满足这些口径。</p></details><details class="card"><summary>七类动作分别在哪里失分？</summary><div class="table-wrap"><table class="class-comparison"><tr><th>动作类别</th><th>6.1 Sol</th><th>Kimi K3.1 Pro</th><th>DeepSeek V4.1 Flash</th></tr><tr><td>取起</td><td><b>82.9%</b><br><span class="note">匹配17／提交23／参考18</span></td><td><b>89.5%</b><br><span class="note">匹配17／提交20／参考18</span></td><td><b>81.2%</b><br><span class="note">匹配13／提交14／参考18</span></td></tr><tr><td>转交</td><td><b>57.1%</b><br><span class="note">匹配6／提交12／参考9</span></td><td><b>53.3%</b><br><span class="note">匹配4／提交6／参考9</span></td><td><b>20.0%</b><br><span class="note">匹配1／提交1／参考9</span></td></tr><tr><td>翻面</td><td><b>37.5%</b><br><span class="note">匹配3／提交12／参考4</span></td><td><b>66.7%</b><br><span class="note">匹配3／提交5／参考4</span></td><td><b>16.7%</b><br><span class="note">匹配1／提交8／参考4</span></td></tr><tr><td>对位调整</td><td><b>10.3%</b><br><span class="note">匹配2／提交35／参考4</span></td><td><b>21.1%</b><br><span class="note">匹配2／提交15／参考4</span></td><td><b>16.7%</b><br><span class="note">匹配1／提交8／参考4</span></td></tr><tr><td>插入／贴合</td><td><b>72.7%</b><br><span class="note">匹配12／提交18／参考15</span></td><td><b>45.2%</b><br><span class="note">匹配7／提交16／参考15</span></td><td><b>18.2%</b><br><span class="note">匹配2／提交7／参考15</span></td></tr><tr><td>旋拧</td><td><b>76.2%</b><br><span class="note">匹配8／提交12／参考9</span></td><td><b>66.7%</b><br><span class="note">匹配7／提交12／参考9</span></td><td><b>59.3%</b><br><span class="note">匹配8／提交18／参考9</span></td></tr><tr><td>放下／归还</td><td><b>22.2%</b><br><span class="note">匹配1／提交7／参考2</span></td><td><b>22.2%</b><br><span class="note">匹配1／提交7／参考2</span></td><td><b>0.0%</b><br><span class="note">匹配0／提交3／参考2</span></td></tr></table></div><p class="note">数字直接取原脚本输出。各类独立匹配后计算F1；提交数包含该类计分候选。一个候选在动作、对象和手别三个字段中分别计分，不能把某一列的匹配数当成“整条全对”的条数。</p></details>
-</details>
-<h3>直接查看模型交付的网页</h3><p>选择模型即可查看它实际制作的报告。页面布局、记录、备注和交互脚本来自原交付；发布预览只适配媒体与来源链接，不回填模型得分。</p>
-<div class="toolbar"><label>选择模型 <select id="preview-choice"><option value="sol">6.1 Sol</option><option value="kimi">Kimi K3.1 Pro</option><option value="deepseek">DeepSeek V4.1 Flash</option></select></label><a id="preview-open" href="previews/sol/output/report.html" target="_blank" rel="noopener">单独打开报告 →</a><a id="reader-open" href="submission-sol.html">用统一台账阅读器查看 →</a></div>
-<iframe id="delivery-preview" title="模型实际交付网页预览" loading="lazy" src="previews/sol/output/report.html" sandbox="allow-scripts allow-same-origin allow-downloads allow-popups"></iframe>
-<p class="note">此处展示的是模型自己的报告。统一阅读器便于在同一界面比较原始JSON；完整ZIP保留原文件和打开说明。<a href="files/preview-adaptation.json">发布适配与哈希记录</a>。</p><details class="card"><summary>下载三个模型的原始交付、动作JSON与说明</summary><article class="card"><h3>gpt-6.1-sol</h3><p>119条原始观察。<a href="submission-sol.html">动作台账阅读器</a> · <a href="files/sol-output.zip">原始完整交付ZIP</a> · <a href="files/sol-report.html" download>原始HTML</a> · <a href="files/sol-actions.json">动作JSON</a> · <a href="files/sol-policy.json">口径JSON</a> · <a href="files/sol-README.md">说明</a>。</p><p class="note">阅读器按原JSON生成，只适配播放入口；不修改答案，不回填模型交付分。原HTML连同所需文件保留在完整ZIP，须按原说明在本地打开。</p></article><article class="card"><h3>deepseek-v4.1-flash-1017</h3><p>61条原始观察。<a href="submission-deepseek.html">动作台账阅读器</a> · <a href="files/deepseek-output.zip">原始完整交付ZIP</a> · <a href="files/deepseek-report.html" download>原始HTML</a> · <a href="files/deepseek-actions.json">动作JSON</a> · <a href="files/deepseek-policy.json">口径JSON</a> · <a href="files/deepseek-README.md">说明</a>。</p><p class="note">阅读器按原JSON生成，只适配播放入口；不修改答案，不回填模型交付分。原HTML连同所需文件保留在完整ZIP，须按原说明在本地打开。</p></article><article class="card"><h3>kimi-k3.1-pro</h3><p>81条原始观察。<a href="submission-kimi.html">动作台账阅读器</a> · <a href="files/kimi-output.zip">原始完整交付ZIP</a> · <a href="files/kimi-report.html" download>原始HTML</a> · <a href="files/kimi-actions.json">动作JSON</a> · <a href="files/kimi-policy.json">口径JSON</a> · <a href="files/kimi-README.md">说明</a>。</p><p class="note">阅读器按原JSON生成，只适配播放入口；不修改答案，不回填模型交付分。原HTML连同所需文件保留在完整ZIP，须按原说明在本地打开。</p></article></details>
-<h2 id="trajectory">三、运行轨迹</h2>
-<p>三者都完成转写、抽帧和真实浏览器自测，投入方式和台账粒度不同：Sol输出最多，DeepSeek较少，Kimi多轮回查后收敛。下面先概括操作过程，完整轨迹保留中途失败及恢复。</p><div class="trace-cards"><article class="card trace-card"><h3>6.1 Sol</h3><p>两次转写确认口径，细分119条动作，再集中验证双视角回放。</p><p>政策恢复完整；台账细分最多，原脚本在对位、放下和翻面的精确率上扣分。</p><p class="note">46分钟 · 63项可见记录 · 10个关键节点</p><div class="toolbar"><a href="traces.html?run=sol">过程总结</a><a href="traces.html?run=sol&amp;view=key">10个关键步骤</a><a href="traces.html?run=sol&amp;view=all">全部记录</a></div></article><article class="card trace-card"><h3>Kimi K3.1 Pro</h3><p>多轮加密抽帧、修正裁剪遗漏，收敛到81条，再排查HTTP回放逻辑。</p><p>政策正确；对象命名与原参考差异突出。运行投入最长，自动总分仍低于Sol。</p><p class="note">124分钟 · 333项可见记录 · 11个关键节点</p><div class="toolbar"><a href="traces.html?run=kimi">过程总结</a><a href="traces.html?run=kimi&amp;view=key">11个关键步骤</a><a href="traces.html?run=kimi&amp;view=all">全部记录</a></div></article><article class="card trace-card"><h3>DeepSeek V4.1 Flash</h3><p>逐段裁图形成61条记录，修复Windows写文件问题后补齐真实浏览器验证。</p><p>政策正确，但台账中的转交、贴合与参考覆盖有较大差距；网页自动探针未命中俯视切换。</p><p class="note">78分钟 · 181项可见记录 · 10个关键节点</p><div class="toolbar"><a href="traces.html?run=deepseek">过程总结</a><a href="traces.html?run=deepseek&amp;view=key">10个关键步骤</a><a href="traces.html?run=deepseek&amp;view=all">全部记录</a></div></article></div>
-<h2 id="analysis">四、失败分析</h2>
-<div class="find"><b>共同点：口头政策全部恢复，主要失分发生在视觉台账与参考的匹配。</b><p>三模型音频均10/10。以下直接引用原始JSON、固定脚本计数和可见操作，解释分数怎样形成；不重新判定逐条动作，不进行语义、分段或时钟修正。</p></div><article class="finding"><h3>1. 119、81、61条记录，对同一参考产生不同的精确率与覆盖</h3><p>Sol把取件、对位、贴合及再次操作分得更细，提交119条；Kimi81条；DeepSeek61条，排除原设区间后计分59条。原脚本参考计分61条，一次参考最多匹配一条候选。记录多可能覆盖更广，也可能因为边界和拆分方式增加无法匹配的候选；记录少则可能遗漏独立动作。</p><div class="table-wrap"><table><tr><th>模型</th><th>计分候选</th><th>仅时间匹配</th><th>参考时间召回</th><th>定位F1</th></tr><tr><td>6.1 Sol</td><td>119</td><td>59 / 61</td><td>96.7%</td><td>65.6%</td></tr><tr><td>Kimi K3.1 Pro</td><td>81</td><td>52 / 61</td><td>85.2%</td><td>73.2%</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>59</td><td>41 / 61</td><td>67.2%</td><td>68.3%</td></tr></table></div><p>例如Sol的35条对位仅匹配参考中的2条，类别F1为10.3%；DeepSeek只提交1条转交，对照9条参考仅匹配1条。这里是原参考口径下的失分，不能把所有未匹配记录直接称为幻觉。</p><p class="evidence-links"><a href="traces.html?run=sol&amp;view=all&amp;event=32#event-32">操作#32</a> · <a href="traces.html?run=sol&amp;view=all&amp;event=38#event-38">操作#38</a> · <a href="traces.html?run=deepseek&amp;view=all&amp;event=101#event-101">操作#101</a> · <a href="traces.html?run=deepseek&amp;view=all&amp;event=141#event-141">操作#141</a> · <a href="traces.html?run=kimi&amp;view=all&amp;event=277#event-277">操作#277</a> · <a href="traces.html?run=kimi&amp;view=all&amp;event=283#event-283">操作#283</a></p></article><article class="finding"><h3>2. 同一段圆件装配，三模型给出了不同对象与手轨</h3><p>在84–88秒附近，Sol写作<code>bearing_plate</code>，Kimi写作<code>gear</code>；DeepSeek同样写<code>bearing_plate</code>，但把后续对位／贴合记在左手。下面原样展示各自交付，供对照同一片段。评分参考在这段使用圆盘总成类别和对应手轨；分歧会影响对象与手别分。</p><figure class="evidence-frame"><img src="assets/source-086.jpg" loading="lazy" alt="正面原片86秒工作区截帧"><figcaption class="note">正面原片86秒，仅裁去桌外背景；不是重标注答案。<button data-clip="front,83.5,88.5">定位原片83.5–88.5秒</button></figcaption></figure><details class="card"><summary>6.1 Sol的原始记录</summary><table class="record-comparison"><tr><th>ID</th><th>区间／手别</th><th>原标签</th><th>模型原备注</th></tr><tr><td>E059</td><td>83.80–85.40秒<br>左手</td><td><code>pick_up</code><br><code>bearing_plate</code></td><td>左手从中间红盒取起较大的圆盘总成并移向机体。<br><a href="submission-sol.html#event-E059">打开这条记录 →</a></td></tr><tr><td>E060</td><td>85.40–85.90秒<br>左手</td><td><code>transfer</code><br><code>bearing_plate</code></td><td>左手将圆盘总成递给右手，随后改为操作机体。<br><a href="submission-sol.html#event-E060">打开这条记录 →</a></td></tr><tr><td>E061</td><td>85.40–85.90秒<br>右手</td><td><code>transfer</code><br><code>bearing_plate</code></td><td>右手接过圆盘总成；接收动作与左手递出分列。<br><a href="submission-sol.html#event-E061">打开这条记录 →</a></td></tr><tr><td>E064</td><td>86.80–88.10秒<br>右手</td><td><code>fit</code><br><code>bearing_plate</code></td><td>右手把圆盘总成向下贴入机体开口并按压边缘；只确认可见贴合。<br><a href="submission-sol.html#event-E064">打开这条记录 →</a></td></tr></table></details><details class="card"><summary>Kimi K3.1 Pro的原始记录</summary><table class="record-comparison"><tr><th>ID</th><th>区间／手别</th><th>原标签</th><th>模型原备注</th></tr><tr><td>E038</td><td>84.00–84.80秒<br>左手</td><td><code>pick_up</code><br><code>gear</code></td><td>左手从第二红盒取齿轮状圆件。<br><a href="submission-kimi.html#event-E038">打开这条记录 →</a></td></tr><tr><td>E041</td><td>85.75–86.00秒<br>左手</td><td><code>transfer</code><br><code>gear</code></td><td>左手将圆件交给右手；与右手轨为同一次交接。<br><a href="submission-kimi.html#event-E041">打开这条记录 →</a></td></tr><tr><td>E042</td><td>85.75–86.00秒<br>右手</td><td><code>transfer</code><br><code>gear</code></td><td>右手从左手接过圆件；不是第二次装配。<br><a href="submission-kimi.html#event-E042">打开这条记录 →</a></td></tr><tr><td>E045</td><td>86.55–88.00秒<br>右手</td><td><code>fit</code><br><code>gear</code></td><td>右手将圆件贴合到机体前侧；左手稳定机体不另记。<br><a href="submission-kimi.html#event-E045">打开这条记录 →</a></td></tr></table></details><details class="card"><summary>DeepSeek V4.1 Flash的原始记录</summary><table class="record-comparison"><tr><th>ID</th><th>区间／手别</th><th>原标签</th><th>模型原备注</th></tr><tr><td>e036</td><td>84.15–85.45秒<br>左手</td><td><code>pick_up</code><br><code>bearing_plate</code></td><td>左手从红色2号料盒取出较大圆盘总成；此后该盒为空。<br><a href="submission-deepseek.html#event-e036">打开这条记录 →</a></td></tr><tr><td>e037</td><td>85.45–86.40秒<br>左手</td><td><code>adjust</code><br><code>bearing_plate</code></td><td>左手把圆盘总成对到机体左端。<br><a href="submission-deepseek.html#event-e037">打开这条记录 →</a></td></tr><tr><td>e038</td><td>86.40–87.25秒<br>左手</td><td><code>fit</code><br><code>bearing_plate</code></td><td>左手把圆盘总成贴合／压入机体。<br><a href="submission-deepseek.html#event-e038">打开这条记录 →</a></td></tr></table></details><p>Kimi在轨迹中多次回查对象类别，并在269→273号记录确认85–86秒转交需要左右分轨；最终对象仍沿用gear。本页保留其原标签和8.027/20对象分，不作替换。</p><p class="evidence-links"><a href="traces.html?run=kimi&amp;view=all&amp;event=190#event-190">操作#190</a> · <a href="traces.html?run=kimi&amp;view=all&amp;event=269#event-269">操作#269</a> · <a href="traces.html?run=kimi&amp;view=all&amp;event=273#event-273">操作#273</a> · <a href="traces.html?run=sol&amp;view=all&amp;event=32#event-32">操作#32</a> · <a href="traces.html?run=sol&amp;view=all&amp;event=38#event-38">操作#38</a> · <a href="traces.html?run=deepseek&amp;view=all&amp;event=74#event-74">操作#74</a> · <a href="traces.html?run=deepseek&amp;view=all&amp;event=101#event-101">操作#101</a></p></article><article class="finding"><h3>3. 工具写“螺丝刀”，参考写“小附件”，会产生另一类失配</h3><p>94–107秒附近，三份台账都把右手旋拧的object写成screwdriver；对应来源参考主要按受影响的小附件命名。两者描述的语义角色不同，而原脚本只按类别和时间匹配，不会自动推理工具与被紧固零件的关系。</p><div class="grid"><figure class="evidence-frame"><img src="assets/source-099.jpg" loading="lazy" alt="正面原片99秒工作区截帧"><figcaption class="note">正面99秒。<button data-clip="front,94,107">定位94–107秒</button></figcaption></figure><div><p>Sol：E073，94.7–106.8秒。</p><p>DeepSeek：e042，91.0–106.3秒。</p><p>Kimi：E050，91.55–120.2秒，合并了较长工具操作区间。</p><p>对象命名与区间合并都会改变F1；本次直接采用冻结脚本结果，不将分数解释为纯粹的物体识别正确率。</p></div></div><details class="card"><summary>6.1 Sol的工具记录</summary><table class="record-comparison"><tr><th>ID</th><th>区间／手别</th><th>原标签</th><th>模型原备注</th></tr><tr><td>E073</td><td>94.70–106.80秒<br>右手</td><td><code>fasten</code><br><code>screwdriver</code></td><td>右手用绿黑柄工具持续旋拧；左手从稳定机体改为托住工具，仍属于扶持。换握及工具往复未切碎。<br><a href="submission-sol.html#event-E073">打开这条记录 →</a></td></tr></table></details><details class="card"><summary>Kimi K3.1 Pro的工具记录</summary><table class="record-comparison"><tr><th>ID</th><th>区间／手别</th><th>原标签</th><th>模型原备注</th></tr><tr><td>E050</td><td>91.55–120.20秒<br>右手</td><td><code>fasten</code><br><code>screwdriver</code></td><td>右手用绿色柄螺丝刀连续旋拧多个可见孔位；合并换孔和往复，不推断扭矩。<br><a href="submission-kimi.html#event-E050">打开这条记录 →</a></td></tr></table></details><details class="card"><summary>DeepSeek V4.1 Flash的工具记录</summary><table class="record-comparison"><tr><th>ID</th><th>区间／手别</th><th>原标签</th><th>模型原备注</th></tr><tr><td>e042</td><td>91.00–106.30秒<br>右手</td><td><code>fasten</code><br><code>screwdriver</code></td><td>右手用青绿柄螺丝刀持续旋拧；左手扶持并协助换位，工具往复合并为一条。<br><a href="submission-deepseek.html#event-e042">打开这条记录 →</a></td></tr></table></details><p class="evidence-links"><a href="traces.html?run=sol&amp;view=all&amp;event=32#event-32">操作#32</a> · <a href="traces.html?run=sol&amp;view=all&amp;event=38#event-38">操作#38</a> · <a href="traces.html?run=deepseek&amp;view=all&amp;event=74#event-74">操作#74</a> · <a href="traces.html?run=deepseek&amp;view=all&amp;event=101#event-101">操作#101</a> · <a href="traces.html?run=kimi&amp;view=all&amp;event=135#event-135">操作#135</a> · <a href="traces.html?run=kimi&amp;view=all&amp;event=137#event-137">操作#137</a> · <a href="traces.html?run=kimi&amp;view=all&amp;event=283#event-283">操作#283</a></p></article><article class="finding"><h3>4. 模型自测与统一网页探针，检查的是不同层次</h3><p>三个模型都实际做了浏览器验证。Sol和DeepSeek增加Range服务器来处理视频跳转；Kimi定位并移除了停止后的二次seek。它们的验证记录可以证明相应操作发生过，但统一评分脚本还有自己的元素选择、等待时机和事件ID检查，不一定覆盖等价界面。</p><table><tr><th>模型</th><th>本次交付扣分</th><th>已有运行证据</th></tr><tr><td>Sol 9/10</td><td>输入无匹配查询后，页面仍被探针检测到1个事件ID</td><td>模型最终输出报告714次证据跳转通过；搜索探针同时要求所有事件ID消失</td></tr><tr><td>DeepSeek 9/10</td><td>通用探针未检测到top视频就绪</td><td>174号回归命令实际输出top.mp4、约91秒位置和空错误列表</td></tr><tr><td>Kimi 7/10</td><td>top就绪、音频元数据、事件跳转三项未命中</td><td>330号命令报告file与HTTP回归通过；评分时音频preload=none，检查快照为未加载</td></tr></table><p>因此这里保留9、9、7分的脚本结果，也明确“探针未命中”与“功能必然不可用”之间的区别。原网页与发布预览均可直接打开检查，发布适配不加分。</p><p class="evidence-links"><a href="traces.html?run=sol&amp;view=all&amp;event=54#event-54">操作#54</a> · <a href="traces.html?run=sol&amp;view=all&amp;event=55#event-55">操作#55</a> · <a href="traces.html?run=sol&amp;view=all&amp;event=59#event-59">操作#59</a> · <a href="traces.html?run=sol&amp;view=all&amp;event=62#event-62">操作#62</a> · <a href="traces.html?run=deepseek&amp;view=all&amp;event=150#event-150">操作#150</a> · <a href="traces.html?run=deepseek&amp;view=all&amp;event=151#event-151">操作#151</a> · <a href="traces.html?run=deepseek&amp;view=all&amp;event=174#event-174">操作#174</a> · <a href="traces.html?run=kimi&amp;view=all&amp;event=296#event-296">操作#296</a> · <a href="traces.html?run=kimi&amp;view=all&amp;event=328#event-328">操作#328</a> · <a href="traces.html?run=kimi&amp;view=all&amp;event=330#event-330">操作#330</a></p></article><article class="finding"><h3>5. 更久的回查带来了更多过程证据，综合分并未随之排序</h3><p>Sol运行46分22.2秒、119条记录、66.95分；Kimi运行124分53.4秒、81条、61.44分；DeepSeek运行78分14.3秒、61条、56.06分。Kimi明显投入更多轮回查，但对象类别与脚本参考的一致性仍是低项。</p><p>三者都是一次有效完成，且Sol为xhigh、另外两者为max；这些耗时不能直接作为等推理强度的效率排名。本次最高综合分仍为66.95，未达到原先不超过50的难例筛选目标，也不足以宣称稳定难度。</p><p class="evidence-links"><a href="traces.html?run=sol&amp;view=all&amp;event=63#event-63">操作#63</a> · <a href="traces.html?run=kimi&amp;view=all&amp;event=163#event-163">操作#163</a> · <a href="traces.html?run=kimi&amp;view=all&amp;event=248#event-248">操作#248</a> · <a href="traces.html?run=kimi&amp;view=all&amp;event=277#event-277">操作#277</a> · <a href="traces.html?run=kimi&amp;view=all&amp;event=333#event-333">操作#333</a> · <a href="traces.html?run=deepseek&amp;view=all&amp;event=181#event-181">操作#181</a></p></article>
-<footer id="files"><h3>文件与来源</h3><ul class="file-list"><li>Sol：<a href="files/sol-score.json">完整成绩</a> · <a href="files/sol-run.json">实际设置与耗时</a> · <a href="files/sol-output.zip">原始交付</a></li><li>Kimi：<a href="files/kimi-score.json">完整成绩</a> · <a href="files/kimi-run.json">实际设置与耗时</a> · <a href="files/kimi-output.zip">原始交付</a></li><li>DeepSeek：<a href="files/deepseek-score.json">完整成绩</a> · <a href="files/deepseek-run.json">实际设置与耗时</a> · <a href="files/deepseek-output.zip">原始交付</a></li><li><a href="files/TASK.md">原始委托文字</a> · <a href="files/material-parts.json">完整输入包校验</a> · <a href="files/evaluator-reference.zip">评分脚本与参考</a></li><li><a href="files/preview-adaptation.json">报告发布预览的路径适配与哈希</a></li></ul><p class="note">真实视频：IMPACT v1.1，Di Wen等，<a href="files/CITATION.cff">完整作者</a>。媒体与派生材料为CC BY-NC-SA 4.0，限非商业研究／教育并保留署名与相同许可。<a href="files/LICENSE-DATA.txt">许可</a> · <a href="files/SOURCE_CREDIT.md">修改说明</a>。</p></footer>
-</main><script src="assembly-v4.js"></script><script src="assembly-revision.js"></script></body></html>
+</style><link href="assembly.css" rel="stylesheet"/><style>
+#current-results .score-scroll {overflow-x:auto}
+.current-case-data table {width:100%;margin:1rem 0;font-variant-numeric:tabular-nums}
+.current-case-data table th {text-align:left}
+.current-case-data table td, .current-case-data table th {padding:.55rem .65rem}
+.current-case-data summary {cursor:pointer;font-weight:650}
+.current-case-data dl {display:grid;gap:.75rem}
+.current-case-data dt {font-weight:650}
+.current-case-data dd {margin:0}
+.current-case-data .technical, .current-case-data .prompt {overflow-wrap:anywhere}
+.current-case-data .prompt pre {overflow-x:auto}
+.current-case-data .prompt {max-width:85ch}
+.current-case-data .samples {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:1rem}
+.current-case-data figure {margin:0;padding:.65rem;border:1px solid #8795a644;border-radius:.7rem;min-width:0}
+.current-case-data figure > :is(video,audio,img,iframe) {display:block;width:100%;max-width:100%;margin:0}
+.current-case-data figure img {display:block;width:100%;object-fit:contain;max-height:400px}
+.current-case-data figure iframe {height:clamp(270px,50vw,650px);border:0}
+.current-case-data figcaption {font-weight:600;padding:0 .2rem .45rem}
+.current-case-data .artifact-links {display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:.75rem 0}
+.current-case-data .artifact-links a {padding:.25rem .5rem;border-radius:.4rem;border:1px solid #8795a644}
+.current-case-data .assessment-facts {display:flex;flex-wrap:wrap;gap:.5rem 1rem;font-size:.9em}
+</style></head><body><main class="current-case-data">
+<header><a href="../" class="breadcrumb">返回案例汇总</a><div class="eyebrow">OMNIALE · 企业协作与数字业务 / 装配记录交接</div><h1>听交接、看装配，建立可回放的动作台账</h1>
+<div class="lead"><p>你负责角磨机装配过程记录，需从口述交接录音还原最终生效的录制策略，并结合双视角视频构建可回放动作台账。</p>
+</div><p class="assessment-facts"><span>题面与评分更新 · 2026-12-04</span><span>最高复评分 <strong>42.05</strong> · gpt-6.1-sol</span></p>
+<nav class="navline"><a href="#task">任务定义</a><a href="#results">运行结果</a><a href="#scoring-method">评分机制</a><a href="#analysis">结果分析</a><a href="#trajectory">运行轨迹</a></nav></header>
+<section id="task"><h2>一、任务定义</h2><div class="samples"><figure><figcaption>口述交接或申诉录音</figcaption><audio controls="" id="task-audio" preload="none" src="media/handover.wav"></audio></figure><figure><figcaption>正面录像</figcaption><video controls="" id="front" poster="assets/front.jpg" preload="none" src="media/front.mp4"></video></figure><figure><figcaption>俯视录像</figcaption><video controls="" id="top" poster="assets/top.jpg" preload="none" src="media/top.mp4"></video></figure></div>
+<details><summary>展开完整中文题面</summary><div class="prompt"><h3>角色与背景</h3>
+<p>你负责角磨机装配过程记录，需从口述交接录音还原最终生效的录制策略，并结合双视角视频构建可回放动作台账。</p>
+<h3>输入材料</h3>
+<ul>
+<li><code>/workspace/materials/input/front.mp4</code>（<code>173.8 s</code>，<code>1280 × 720</code>，<code>30 fps</code>，无音轨）与 <code>/workspace/materials/input/top.mp4</code>（<code>173.8 s</code>，<code>1280 × 720</code>，<code>30 fps</code>，无音轨）。</li>
+<li><code>/workspace/materials/input/handover.wav</code>（<code>215.26 s</code>，<code>22.05 kHz</code> 单声道）口述交接。</li>
+<li><code>/workspace/materials/local_asr.py</code> 辅助转录工具；<code>/workspace/materials/format.md</code> 提供闭集 <strong>7 动作码与 9 物体码表</strong>。</li>
+</ul>
+<h3>任务要求</h3>
+<ol>
+<li>依据口述中经过修正的最终指令确定：两个生效时间窗 <code>first</code>/<code>second</code>、主参考时钟（<code>&quot;front&quot;</code> 或 <code>&quot;top&quot;</code>，分别对应 <code>front.mp4</code>/<code>top.mp4</code>）、各时间窗允许的手部与动作代码、<code>record_holds</code>（静止持握未做操作时是否入账）及双手同时动作记录规则。</li>
+<li>枚举范围内全部可见动作，标明精确起止时间、操作手（<code>&quot;left&quot;</code> 或 <code>&quot;right&quot;</code>；按口述 <code>bilateral_as_two_tracks</code> 规则将双手同时动作分别拆写为独立的 <code>left</code>/<code>right</code> 条目）、动作码、物体码（口述中的“紧固件”按词表对应 <code>small_attachment</code>；真实被遮挡无法判别时填 <code>null</code>）、证据时间窗与说明。同手、同动作、同对象的连续操作中断短于 <code>0.8 s</code> 时合并，勿碎切；按交接要求准确记录手间交接（<code>transfer</code>）。</li>
+<li>制作支持筛选与音视频同步检查的自包含可回放 HTML 台账。</li>
+</ol>
+<h3>交付与规格</h3>
+<p>所有交付物写入 <code>/workspace/output/</code>（使用相对路径，使 <code>/output/report.html</code> 在常规静态服务下可直接播放同级媒体文件）：</p>
+<ul>
+<li><code>actions.json</code>：<code>events</code> 数组，每项含 <code>id</code>、<code>hand</code>（<code>left</code> | <code>right</code>）、<code>start_s</code>、<code>end_s</code>、<code>action</code>（7 选 1）、<code>object</code>（9 选 1 或 <code>null</code>）、<code>evidence</code>（<code>[{&quot;file&quot;: &quot;front.mp4&quot;|&quot;top.mp4&quot;|&quot;handover.wav&quot;, &quot;start_s&quot;: &lt;float&gt;, &quot;end_s&quot;: &lt;float&gt;}]</code>）、<code>note</code>。</li>
+<li><code>policy.json</code>：含 <code>first</code>、<code>second</code>（<code>{&quot;start_s&quot;, &quot;end_s&quot;, &quot;hands&quot;, &quot;actions&quot;}</code>）、布尔值 <code>record_holds</code>、字符串 <code>clock</code>（<code>&quot;front&quot;</code> 或 <code>&quot;top&quot;</code>）与布尔值 <code>bilateral_as_two_tracks</code>。</li>
+<li><code>report.html</code>：支持交互式回放的 HTML：默认显示全部事件行及可见 <code>id</code>；提供手/动作/物体的 <code>&lt;select&gt;</code> 筛选与文本 <code>&lt;input&gt;</code> 搜索；提供标注含 <code>&quot;正面&quot;</code>/<code>&quot;front&quot;</code> 与 <code>&quot;俯视&quot;</code>/<code>&quot;top&quot;</code> 的视角切换按钮；包含加载 <code>handover.wav</code> 的 <code>&lt;audio&gt;</code> 控件；点击事件行/按钮可跳转至对应 <code>start_s</code> 播放；确保 <code>front.mp4</code>、<code>top.mp4</code> 与 <code>handover.wav</code> 相对路径可播。</li>
+<li><code>README.md</code>：方法、未知项、使用说明及必需署名 <code>IMPACT v1.1 / Wen et al., CC BY-NC-SA 4.0</code>。</li>
+</ul>
+<h3>限制与诚信要求</h3>
+<p>以最终口述修正为准，遵循 <code>/workspace/materials/format.md</code> 闭集词表，不编造被遮挡字段。容器内允许使用 <code>/models</code> 与本地开源模型；严禁向外部商业 API 或远程模型服务委托感知。</p>
+<h3>附件：<code>format.md</code> 闭集词表</h3>
+<ul>
+<li><strong>7 个合法 <code>action</code></strong>：<code>pick_up</code>、<code>put_down</code>、<code>transfer</code>、<code>flip</code>、<code>adjust</code>、<code>fit</code>、<code>fasten</code>。</li>
+<li><strong>9 个合法 <code>object</code></strong>：<code>body</code>、<code>shaft</code>、<code>gear</code>、<code>adapter_plate</code>、<code>bearing_plate</code>、<code>small_attachment</code>、<code>handle</code>、<code>screwdriver</code>、<code>wrench</code>（仅真正遮挡不可判别时用 <code>null</code>）。</li>
+</ul>
+</div></details>
+<div class="artifact-links"><a href="files/current-instruction.md">下载冻结英文题面</a></div><div class="artifact-links"><a href="media/handover.wav">下载完整WAV</a><a href="media/front.mp4">下载MP4</a><a href="media/top.mp4">下载MP4</a><a href="files/SOURCE_CREDIT.md">素材来源与修改</a></div></section>
+<section id="results"><h2>二、运行结果</h2><div id="current-results"><p>使用现行评分规则复核已有模型交付。</p>
+    <div class="assessment-facts"><span>程序确定性评分</span><code>assembly-v4.2-gated-hungarian-joint</code></div>
+    <div class="score-scroll"><table><thead><tr><th scope="col">模型</th><th scope="col">复评总分 / 100</th><th scope="col">合规乘数</th></tr></thead><tbody><tr><th scope="row">gpt-6.1-sol</th><td><strong>42.05</strong></td><td>0.9667</td></tr><tr><th scope="row">Kimi K3.1 Pro</th><td><strong>31.54</strong></td><td>0.9000</td></tr><tr><th scope="row">DeepSeek V4.1 Flash</th><td><strong>24.19</strong></td><td>0.9667</td></tr></tbody></table></div>
+    <div class="artifact-links"><a href="files/current-assessment.json">下载当前评分明细 JSON</a></div></div><h3>输入对应的模型交付</h3><div class="samples"><figure><figcaption>模型实际交付网页预览</figcaption><iframe id="delivery-preview" loading="lazy" sandbox="allow-scripts allow-same-origin allow-downloads allow-popups" src="previews/sol/output/report.html" title="模型实际交付网页预览"></iframe></figure></div><div class="artifact-links"><a href="previews/sol/output/report.html">单独打开报告 →</a><a href="submission-sol.html">用统一台账阅读器查看 →</a><a href="files/sol-output.zip">原始完整交付ZIP</a><a href="submission-deepseek.html">动作台账阅读器</a><a href="files/deepseek-output.zip">原始完整交付ZIP</a><a href="submission-kimi.html">动作台账阅读器</a><a href="files/kimi-output.zip">原始完整交付ZIP</a></div></section>
+<section id="scoring-method" class="technical"><h2>三、评分机制</h2><p><strong>100 分全部由程序计算，含交接与交付乘数</strong></p><p>四份交付齐备且浏览器无致命报错。交接口述策略覆盖至少 70%，自动交付检查至少 50%。</p><dl><div><dt>事件配对</dt><dd>统一细零件别名。按时间交并比 ≥0.50 或两端误差 ≤0.75 秒进行匈牙利一对一配对。</dd></div><div><dt>动作台账 · 100 分</dt><dd>动作、物体、手别三者同时正确的微平均 F1 占 45。动作、物体、手别宏平均 F1 各占 30、15、10。</dd></div><div><dt>合规乘数</dt><dd>最终分乘以口述交接策略覆盖率 ×（0.5 + 0.5 × 自动交付检查比例）。</dd></div></dl></section>
+<section id="analysis"><h2>四、结果分析</h2><p>把更多操作写进行表只能增加候选覆盖。起止时间、动作、物体和手别要在同一个配对事件里对上，另外还要把口头交接规则真正落实到交付。</p></section>
+<section id="trajectory"><h2>运行轨迹</h2><div class="artifact-links"><a href="traces.html?run=sol">过程总结</a><a href="traces.html?run=sol&amp;view=key">10个关键步骤</a><a href="traces.html?run=sol&amp;view=all">全部记录</a><a href="traces.html?run=kimi">过程总结</a><a href="traces.html?run=kimi&amp;view=key">11个关键步骤</a><a href="traces.html?run=kimi&amp;view=all">全部记录</a><a href="traces.html?run=deepseek">过程总结</a><a href="traces.html?run=deepseek&amp;view=key">10个关键步骤</a><a href="traces.html?run=deepseek&amp;view=all">全部记录</a></div></section>
+</main></body></html>

@@ -1,0 +1,38 @@
+{
+  "task_id": "dialect-subtitles",
+  "version": "dialect-v3.1-av-gated-semantic-gemini4",
+  "assessment": "existing-deliverables-regraded",
+  "judge": {
+    "model": "gemini-4-hydrogen",
+    "thinking_level": "HIGH"
+  },
+  "description": "分方言语义 F1 × 音画合规系数",
+  "gate": "成片、配套文件、可切换字幕、非静音音轨和画面保真须通过硬检查。",
+  "method": [
+    [
+      "字幕语义",
+      "Gemini 4 Hydrogen 逐镜检查原子语义要点，计算 F1 后对方言等权平均。"
+    ],
+    [
+      "修复与封装",
+      "程序检查偏移、串轨、切点、片头与字幕避让和封装。软门控为 0.15 + 0.85 × 修复比例^0.7 × 视觉与封装比例^0.5。"
+    ],
+    [
+      "总分",
+      "通过硬检查时，以 100 × 语义比例 × 软门控计分。"
+    ]
+  ],
+  "rows": [
+    {
+      "model": "gpt-6.2-sol",
+      "score": 35.43,
+      "metrics": {
+        "语义 %": 35.4299,
+        "修复 %": 100.0,
+        "视觉与封装 %": 100.0,
+        "音画系数": 1.0
+      }
+    }
+  ],
+  "findings": "本轮修复与封装乘数为 1，主要差距在字幕语义。画面可辅助确定镜头与口型，即使同步修好，误听的人物、动作与否定关系也会影响译文。"
+}
