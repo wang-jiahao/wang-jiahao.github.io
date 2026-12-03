@@ -87,8 +87,9 @@ details>summary{cursor:pointer;color:var(--accent);font-size:14px}
 没有固定运行时长截止。完成后说明交付位置和实际验证情况；有未知项仍应交付其余可确认结果。
 </pre><p>完整冻结输入包（不含作者参考或评分文件）：<a href="files/materials.zip.part01" download>分片1（80.0 MiB）</a> · <a href="files/materials.zip.part02" download>分片2（48.5 MiB）</a>。将全部分片、<a href="files/material-parts.json">校验清单</a>与<a href="files/join-materials.ps1">PowerShell合并脚本</a>保存到同一目录后运行脚本；ZIP SHA256：<code>7d2b1e55ebd466020ac5aee9579c75b0ffe16845a0f3fd6e4c66f4c2c24e2f97</code>。</p><p><a href="files/TASK.md">任务原文</a> · <a href="files/material-manifest.json">冻结清单</a> · <a href="files/SOURCE_CREDIT.md">素材来源与修改</a>。</p></details>
 <h2 id="results">二、运行结果</h2>
-<!-- scoring-method:start -->
-<style>#scoring-method {margin: 1rem 0 1.25rem; border: 1px solid #8795a655; border-radius: 12px; padding: 0.9rem 1rem; min-width: 0;}
+<!-- dec03-regrade:start -->
+<style>
+#scoring-method {margin: 1rem 0 1.25rem; border: 1px solid #8795a655; border-radius: 12px; padding: 0.9rem 1rem; min-width: 0;}
 #scoring-method > summary {cursor: pointer; color: inherit; line-height: 1.5;}
 #scoring-method .scoring-lead {display: block; margin: 0.3rem 0 0; font-size: 0.93em; font-weight: normal;}
 #scoring-method .scoring-items {margin: 0.75rem 0 0;}
@@ -96,9 +97,40 @@ details>summary{cursor:pointer;color:var(--accent);font-size:14px}
 #scoring-method dt {font-weight: 650;}
 #scoring-method dt span {display: inline-block; margin-inline-start: 0.5rem; font-size: 0.88em; font-weight: 500;}
 #scoring-method dd {margin: 0.25rem 0 0; line-height: 1.65; overflow-wrap: anywhere;}
-#scoring-method .scoring-note {margin: 0.6rem 0 0; font-size: 0.92em; line-height: 1.65;}</style>
+#scoring-method .scoring-note {margin: 0.6rem 0 0; font-size: 0.92em; line-height: 1.65;}
+.dec03-score {margin:1rem 0 1.5rem}
+.dec03-score .dec03-version {font-weight:650}
+.dec03-table {overflow-x:auto;margin:.6rem 0}
+.dec03-table table {width:100%;font-variant-numeric:tabular-nums;margin:0}
+.dec03-table th[scope="row"] {text-align:left}
+.dec03-table small {display:block;font-weight:normal}
+.dec03-archive {margin:1rem 0;padding:.75rem .9rem;border:1px solid #8795a655;border-radius:12px;min-width:0}
+.dec03-archive > summary {cursor:pointer}
+</style>
+<div class="dec03-score" id="current-results">
+<p class="dec03-version">assembly-v4.2-gated-hungarian-joint</p>
+<div class="dec03-table"><table><thead><tr><th scope="col">模型</th><th scope="col">新版得分</th><th scope="col">对应旧评分</th><th scope="col">合规乘数</th></tr></thead><tbody><tr><th scope="row">gpt-6.1-sol</th><td><strong>42.05</strong></td><td>66.95</td><td>0.97</td></tr><tr><th scope="row">kimi-k3.1-pro</th><td><strong>31.54</strong></td><td>61.44</td><td>0.90</td></tr><tr><th scope="row">DeepSeek V4.1 Flash</th><td><strong>24.19</strong></td><td>56.06</td><td>0.97</td></tr></tbody></table></div>
 <details id="scoring-method">
-<summary><strong>评分方法</strong><span class="scoring-lead">v4.1 的 100 分全部由程序计算。动作台账与口述规则共 85 分，可回放网页和文档共 15 分。</span></summary>
+<summary><strong>新版评分方法</strong><span class="scoring-lead">全自动评分。先验收交付与口述规则，再给动作台账计分。</span></summary>
+<dl class="scoring-items"><div><dt>合规门控</dt><dd>检查交付、报告回放及口述规则。口述规则低于 70% 或交付分低于 50% 归零。合规乘数 = 口述规则比例 ×（0.5 + 0.5 × 交付比例）。</dd></div><div><dt>动作台账</dt><dd>用时间 IoU ≥0.50 的匈牙利一对一匹配。动作、物体、手别联合微平均 F1 占 45%，三字段各自宏平均 F1 分别占 30%、15%、10%。加权分乘合规系数。</dd></div></dl>
+</details>
+<p class="note">原运行的交付、轨迹和旧版判定证据保留供对照。 <a href="files/scoring-20261203.json">下载新版分数与权重 JSON</a></p>
+</div>
+<!-- dec03-regrade:end -->
+
+<details class="dec03-archive"><summary>历史评分与结果</summary>
+<!-- scoring-method:start -->
+<style>#historical-scoring-method {margin: 1rem 0 1.25rem; border: 1px solid #8795a655; border-radius: 12px; padding: 0.9rem 1rem; min-width: 0;}
+#historical-scoring-method > summary {cursor: pointer; color: inherit; line-height: 1.5;}
+#historical-scoring-method .scoring-lead {display: block; margin: 0.3rem 0 0; font-size: 0.93em; font-weight: normal;}
+#historical-scoring-method .scoring-items {margin: 0.75rem 0 0;}
+#historical-scoring-method .scoring-items > div {border-top: 1px solid #8795a655; padding: 0.6rem 0;}
+#historical-scoring-method dt {font-weight: 650;}
+#historical-scoring-method dt span {display: inline-block; margin-inline-start: 0.5rem; font-size: 0.88em; font-weight: 500;}
+#historical-scoring-method dd {margin: 0.25rem 0 0; line-height: 1.65; overflow-wrap: anywhere;}
+#historical-scoring-method .scoring-note {margin: 0.6rem 0 0; font-size: 0.92em; line-height: 1.65;}</style>
+<details id="historical-scoring-method">
+<summary><strong>旧版评分方法</strong><span class="scoring-lead">v4.1 的 100 分全部由程序计算。动作台账与口述规则共 85 分，可回放网页和文档共 15 分。</span></summary>
 <dl class="scoring-items">
 <div><dt>动作、物体、左右手 <span>程序 · 70</span></dt><dd>先过滤不评分区间，再按字段做最大二分图匹配。时间接受条件为区间 IoU ≥0.25，或同时满足起点相差 ≤1.2 秒、终点相差 ≤2.0 秒。分别对 7 类动作、9 类物体、左右手算宏平均 F1，权重为 35／20／15。</dd></div>
 <div><dt>时间定位 <span>程序 · 5</span></dt><dd>忽略类别和左右手，按相同的时间接受条件匹配区间并算 F1。</dd></div>
@@ -108,7 +140,6 @@ details>summary{cursor:pointer;color:var(--accent);font-size:14px}
 
 </details>
 <!-- scoring-method:end -->
-
 <div class="table-wrap"><table><thead><tr><th>模型</th><th>实际强度</th><th>接口</th><th>真实耗时</th><th>脚本总分 /100</th><th>状态</th></tr></thead><tbody><tr><td>gpt-6.1-sol</td><td>xhigh</td><td>nju</td><td>46分22.2秒</td><td><b>66.95</b></td><td>exit0 · 完成</td></tr><tr><td>kimi-k3.1-pro</td><td>max</td><td>dashscope</td><td>124分53.4秒</td><td><b>61.44</b></td><td>exit0 · 完成</td></tr><tr><td>deepseek-v4.1-flash-1017</td><td>max</td><td>dashscope</td><td>78分14.3秒</td><td><b>56.06</b></td><td>exit0 · 完成</td></tr></tbody></table></div><p>三模型使用相同冻结v4.1材料，各独立求解一次、串行运行、允许联网，无固定时长截止。Sol沿用xhigh，DeepSeek与Kimi使用max；不将耗时写成严格等强度速度对照。模型API直连，素材／依赖下载保留正常代理。</p><details class="card"><summary>分项成绩与固定评分口径</summary><div class="table-wrap"><table><tr><th>模型</th><th>动作/35</th><th>对象/20</th><th>手别/15</th><th>定位/5</th><th>音频口径/10</th><th>网页/10</th><th>说明/5</th></tr><tr><td>gpt-6.1-sol</td><td>17.948</td><td>12.232</td><td>9.492</td><td>3.278</td><td>10.000</td><td>9</td><td>5</td></tr><tr><td>kimi-k3.1-pro</td><td>18.229</td><td>8.027</td><td>9.518</td><td>3.662</td><td>10.000</td><td>7</td><td>5</td></tr><tr><td>deepseek-v4.1-flash-1017</td><td>10.601</td><td>11.003</td><td>7.037</td><td>3.417</td><td>10.000</td><td>9</td><td>5</td></tr></table></div><p>前85分采用原冻结字段评分脚本：动作、对象、手别独立按类别宏平均F1计算，定位另计时间匹配，音频按字段比较。网页与说明15分由同一套提前冻结的浏览器和文本脚本检查；不进行作者逐项语义复核、clock归一化或事后加分。总分为确切脚本结果，不展示区间。</p><p class="note">本轮15分交付检查已自动化，与旧v4人工交付分的实现不同。三模型在新版本内统一比较；旧v4的60.32中断产物结果保留历史，不混入本表。</p><p><a href="files/evaluator-reference.zip">完整评分脚本、参考和复算说明（非模型输入）</a> · <a href="files/evaluation-freeze.json">评分冻结记录</a> · <a href="files/results.json">完整结果JSON</a>。</p></details><details class="card"><summary>三模型都恢复了哪些口头要求？</summary><p class="note">这是运行后的结果解读，以下文字表格不在模型测试输入包内。可点击时间回听原交接。</p>
 <table><tr><th>录音中的最后要求</th><th>三模型提交</th><th>原交接</th></tr>
 <tr><td>前段0–83秒，双手记录六类动作；不记放下、扶持</td><td>全部一致</td><td><button data-audio="57.1">回听57.1秒</button></td></tr>
@@ -117,6 +148,7 @@ details>summary{cursor:pointer;color:var(--accent);font-size:14px}
 <tr><td>不采纳“省略所有取起”的最后建议</td><td>全部保留取起</td><td><button data-audio="195.4">回听195.4秒</button></td></tr>
 <tr><td>主时钟front，clock字段小写、不带扩展名</td><td>全部写front</td><td><button data-audio="29.7">回听29.7秒</button></td></tr></table>
 <p>音频相关字段全部匹配参考，三者均得10/10。这只能说明本轮口径恢复成功，不能证明每条视觉记录都满足这些口径。</p></details><details class="card"><summary>七类动作分别在哪里失分？</summary><div class="table-wrap"><table class="class-comparison"><tr><th>动作类别</th><th>6.1 Sol</th><th>Kimi K3.1 Pro</th><th>DeepSeek V4.1 Flash</th></tr><tr><td>取起</td><td><b>82.9%</b><br><span class="note">匹配17／提交23／参考18</span></td><td><b>89.5%</b><br><span class="note">匹配17／提交20／参考18</span></td><td><b>81.2%</b><br><span class="note">匹配13／提交14／参考18</span></td></tr><tr><td>转交</td><td><b>57.1%</b><br><span class="note">匹配6／提交12／参考9</span></td><td><b>53.3%</b><br><span class="note">匹配4／提交6／参考9</span></td><td><b>20.0%</b><br><span class="note">匹配1／提交1／参考9</span></td></tr><tr><td>翻面</td><td><b>37.5%</b><br><span class="note">匹配3／提交12／参考4</span></td><td><b>66.7%</b><br><span class="note">匹配3／提交5／参考4</span></td><td><b>16.7%</b><br><span class="note">匹配1／提交8／参考4</span></td></tr><tr><td>对位调整</td><td><b>10.3%</b><br><span class="note">匹配2／提交35／参考4</span></td><td><b>21.1%</b><br><span class="note">匹配2／提交15／参考4</span></td><td><b>16.7%</b><br><span class="note">匹配1／提交8／参考4</span></td></tr><tr><td>插入／贴合</td><td><b>72.7%</b><br><span class="note">匹配12／提交18／参考15</span></td><td><b>45.2%</b><br><span class="note">匹配7／提交16／参考15</span></td><td><b>18.2%</b><br><span class="note">匹配2／提交7／参考15</span></td></tr><tr><td>旋拧</td><td><b>76.2%</b><br><span class="note">匹配8／提交12／参考9</span></td><td><b>66.7%</b><br><span class="note">匹配7／提交12／参考9</span></td><td><b>59.3%</b><br><span class="note">匹配8／提交18／参考9</span></td></tr><tr><td>放下／归还</td><td><b>22.2%</b><br><span class="note">匹配1／提交7／参考2</span></td><td><b>22.2%</b><br><span class="note">匹配1／提交7／参考2</span></td><td><b>0.0%</b><br><span class="note">匹配0／提交3／参考2</span></td></tr></table></div><p class="note">数字直接取原脚本输出。各类独立匹配后计算F1；提交数包含该类计分候选。一个候选在动作、对象和手别三个字段中分别计分，不能把某一列的匹配数当成“整条全对”的条数。</p></details>
+</details>
 <h3>直接查看模型交付的网页</h3><p>选择模型即可查看它实际制作的报告。页面布局、记录、备注和交互脚本来自原交付；发布预览只适配媒体与来源链接，不回填模型得分。</p>
 <div class="toolbar"><label>选择模型 <select id="preview-choice"><option value="sol">6.1 Sol</option><option value="kimi">Kimi K3.1 Pro</option><option value="deepseek">DeepSeek V4.1 Flash</option></select></label><a id="preview-open" href="previews/sol/output/report.html" target="_blank" rel="noopener">单独打开报告 →</a><a id="reader-open" href="submission-sol.html">用统一台账阅读器查看 →</a></div>
 <iframe id="delivery-preview" title="模型实际交付网页预览" loading="lazy" src="previews/sol/output/report.html" sandbox="allow-scripts allow-same-origin allow-downloads allow-popups"></iframe>

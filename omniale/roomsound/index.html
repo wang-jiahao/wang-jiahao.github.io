@@ -99,8 +99,9 @@ figcaption{color:var(--muted);font-size:12.5px;margin-top:5px}
 <p class="note">使用已知四通道探针信号，测量不同朝向的解码幅度。解码公式：<code>L=0.5*(W−X·sin a+Y·cos a)</code>，<code>R=0.5*(W+X·sin a−Y·cos a)</code>。筛选只影响标记与时间线。</p>
 </details>
 <h2 id="codex-results">二、运行结果</h2>
-<!-- scoring-method:start -->
-<style>#scoring-method {margin: 1rem 0 1.25rem; border: 1px solid #8795a655; border-radius: 12px; padding: 0.9rem 1rem; min-width: 0;}
+<!-- dec03-regrade:start -->
+<style>
+#scoring-method {margin: 1rem 0 1.25rem; border: 1px solid #8795a655; border-radius: 12px; padding: 0.9rem 1rem; min-width: 0;}
 #scoring-method > summary {cursor: pointer; color: inherit; line-height: 1.5;}
 #scoring-method .scoring-lead {display: block; margin: 0.3rem 0 0; font-size: 0.93em; font-weight: normal;}
 #scoring-method .scoring-items {margin: 0.75rem 0 0;}
@@ -108,9 +109,40 @@ figcaption{color:var(--muted);font-size:12.5px;margin-top:5px}
 #scoring-method dt {font-weight: 650;}
 #scoring-method dt span {display: inline-block; margin-inline-start: 0.5rem; font-size: 0.88em; font-weight: 500;}
 #scoring-method dd {margin: 0.25rem 0 0; line-height: 1.65; overflow-wrap: anywhere;}
-#scoring-method .scoring-note {margin: 0.6rem 0 0; font-size: 0.92em; line-height: 1.65;}</style>
+#scoring-method .scoring-note {margin: 0.6rem 0 0; font-size: 0.92em; line-height: 1.65;}
+.dec03-score {margin:1rem 0 1.5rem}
+.dec03-score .dec03-version {font-weight:650}
+.dec03-table {overflow-x:auto;margin:.6rem 0}
+.dec03-table table {width:100%;font-variant-numeric:tabular-nums;margin:0}
+.dec03-table th[scope="row"] {text-align:left}
+.dec03-table small {display:block;font-weight:normal}
+.dec03-archive {margin:1rem 0;padding:.75rem .9rem;border:1px solid #8795a655;border-radius:12px;min-width:0}
+.dec03-archive > summary {cursor:pointer}
+</style>
+<div class="dec03-score" id="current-results">
+<p class="dec03-version">roomsound-v5-seld-primary</p>
+<div class="dec03-table"><table><thead><tr><th scope="col">模型</th><th scope="col">新版得分</th><th scope="col">对应旧评分</th><th scope="col">工程乘数</th></tr></thead><tbody><tr><th scope="row">gpt-6.1-sol</th><td><strong>46.34</strong></td><td>74.12</td><td>1.00</td></tr><tr><th scope="row">gpt-6-astra</th><td><strong>43.88</strong></td><td>72.81</td><td>1.00</td></tr><tr><th scope="row">gpt-6.1-terra</th><td><strong>15.59</strong></td><td>57.52</td><td>1.00</td></tr></tbody></table></div>
 <details id="scoring-method">
-<summary><strong>评分方法</strong><span class="scoring-lead">程序检查 98 分，证据说明的模型裁判 2 分。感知结果与浏览器里的实际播放器分别验证。</span></summary>
+<summary><strong>新版评分方法</strong><span class="scoring-lead">主要评空间声事件。工程分低于原 48 分的一半归零，其余情况用工程得分比例作为乘数。</span></summary>
+<dl class="scoring-items"><div><dt>空间感知 · 75 分</dt><dd>瞬态声音类别的时间宏 F1 计 15（铃声、鼓掌、笑声、说话），联合方位 F1（25°）计 25，事件段覆盖 15，人物 IDF1 计 20。</dd></div><div><dt>审阅 · 25 分</dt><dd>原审阅语义分占 20，证据说明裁判占 5。保留原 R3 判定数据。</dd></div></dl>
+</details>
+<p class="note">原运行的交付、轨迹和旧版判定证据保留供对照。 <a href="files/scoring-20261203.json">下载新版分数与权重 JSON</a></p>
+</div>
+<!-- dec03-regrade:end -->
+
+<details class="dec03-archive"><summary>历史评分与结果</summary>
+<!-- scoring-method:start -->
+<style>#historical-scoring-method {margin: 1rem 0 1.25rem; border: 1px solid #8795a655; border-radius: 12px; padding: 0.9rem 1rem; min-width: 0;}
+#historical-scoring-method > summary {cursor: pointer; color: inherit; line-height: 1.5;}
+#historical-scoring-method .scoring-lead {display: block; margin: 0.3rem 0 0; font-size: 0.93em; font-weight: normal;}
+#historical-scoring-method .scoring-items {margin: 0.75rem 0 0;}
+#historical-scoring-method .scoring-items > div {border-top: 1px solid #8795a655; padding: 0.6rem 0;}
+#historical-scoring-method dt {font-weight: 650;}
+#historical-scoring-method dt span {display: inline-block; margin-inline-start: 0.5rem; font-size: 0.88em; font-weight: 500;}
+#historical-scoring-method dd {margin: 0.25rem 0 0; line-height: 1.65; overflow-wrap: anywhere;}
+#historical-scoring-method .scoring-note {margin: 0.6rem 0 0; font-size: 0.92em; line-height: 1.65;}</style>
+<details id="historical-scoring-method">
+<summary><strong>旧版评分方法</strong><span class="scoring-lead">程序检查 98 分，证据说明的模型裁判 2 分。感知结果与浏览器里的实际播放器分别验证。</span></summary>
 <dl class="scoring-items">
 <div><dt>空间音画感知 <span>程序 · 50</span></dt><dd>12 类声音在 100 ms 网格上的时间宏平均 F1 占 20；同帧同类且球面角距 ≤25° 的最大匹配联合 F1 占 20；长事件按时间重叠算覆盖召回和预测时长加权精确率，合成 F1 占 10。</dd></div>
 <div><dt>播放与空间音频 <span>程序 · 22</span></dt><dd>真实浏览器检测媒体加载、全景拖动、轨迹投影、事件导航、筛选、跳转、循环、窄屏、音量和播放同步。注入五频点 FOA 探针，在六个转头角度截获 PCM，实测解码后的增益和相位。</dd></div>
@@ -120,14 +152,14 @@ figcaption{color:var(--muted);font-size:12.5px;margin-top:5px}
 <p class="scoring-note">感知评测以可解析且通过结构校验的事件、时间区间与空间坐标为前提。浏览器探针直接操作交付网页并监测媒体行为。</p>
 </details>
 <!-- scoring-method:end -->
-
 <div class="table-scroll"><table class="codex-table"><tr><th>模型</th><th>推理强度</th><th>总分</th><th>内容 /50</th><th>实现 /48</th><th>审查 /2</th></tr><tr><td>gpt-6.1-sol</td><td>xhigh</td><td class="num"><b>74.12</b></td><td class="num">24.62</td><td class="num">48.00</td><td class="num">1.5</td></tr>
 <tr><td>gpt-6-astra</td><td>xhigh</td><td class="num"><b>72.81</b></td><td class="num">23.55</td><td class="num">47.76</td><td class="num">1.5</td></tr>
 <tr><td>gpt-6.1-terra</td><td>xhigh</td><td class="num"><b>57.52</b></td><td class="num">8.02</td><td class="num">48.00</td><td class="num">1.5</td></tr></table></div>
 <div class="table-scroll"><table class="codex-table"><tr><th>模型</th><th>类别时序 F1</th><th>类别＋方向 F1</th><th>分段覆盖</th><th>人物 IDF1</th><th>书签</th></tr><tr><td>gpt-6.1-sol</td><td class="num">0.703</td><td class="num">0.497</td><td class="num">0.539</td><td class="num">0.488</td><td class="num">2/10</td></tr>
 <tr><td>gpt-6-astra</td><td class="num">0.689</td><td class="num">0.461</td><td class="num">0.408</td><td class="num">0.434</td><td class="num">3/10</td></tr>
 <tr><td>gpt-6.1-terra</td><td class="num">0.395</td><td class="num">0.104</td><td class="num">0.196</td><td class="num">0.059</td><td class="num">0/10</td></tr></table></div>
-<h3>最终交付截图</h3><div class="model-grid"><figure><a href="assets/codex-sol-desktop.png"><img alt="Codex + Sol 的最终交付" loading="lazy" src="assets/codex-sol-desktop.png"/></a><figcaption>Codex + Sol · 74.12 · <a href="assets/codex-sol-mobile.png">手机截图</a></figcaption></figure>
+</details>
+<h3>最终交付截图（附原评分）</h3><div class="model-grid"><figure><a href="assets/codex-sol-desktop.png"><img alt="Codex + Sol 的最终交付" loading="lazy" src="assets/codex-sol-desktop.png"/></a><figcaption>Codex + Sol · 74.12 · <a href="assets/codex-sol-mobile.png">手机截图</a></figcaption></figure>
 <figure><a href="assets/codex-astra-desktop.png"><img alt="Codex + Astra 的最终交付" loading="lazy" src="assets/codex-astra-desktop.png"/></a><figcaption>Codex + Astra · 72.81 · <a href="assets/codex-astra-mobile.png">手机截图</a></figcaption></figure>
 <figure><a href="assets/codex-terra-desktop.png"><img alt="Codex + Terra 的最终交付" loading="lazy" src="assets/codex-terra-desktop.png"/></a><figcaption>Codex + Terra · 57.52 · <a href="assets/codex-terra-mobile.png">手机截图</a></figcaption></figure></div>
 <h2>三、运行轨迹</h2><div data-case="roomsound" data-editorial="traces"><p>先阅读每次运行的过程总结，再按需查看关键节点或完整记录。点击编号可直接定位原命令与输出。</p><div class="editorial-cards"><article class="editorial-card"><h3>gpt-6.1-sol · R3</h3><p>追加YAMNet与方向分析，产品实现接近完整，声音边界与人物归属仍失分。</p><p class="editorial-note">35条命令记录 · 8个关键节点</p><div class="editorial-links"><a href="traces.html?run=sol">过程总结</a><a href="traces.html?run=sol&amp;view=key">关键步骤</a><a href="traces.html?run=sol&amp;view=all">全部记录</a></div></article><article class="editorial-card"><h3>gpt-6-astra · R3</h3><p>浏览器29项自测通过，声音方向、完整时段和空列表切换仍有盲区。</p><p class="editorial-note">18条命令记录 · 6个关键节点</p><div class="editorial-links"><a href="traces.html?run=astra">过程总结</a><a href="traces.html?run=astra&amp;view=key">关键步骤</a><a href="traces.html?run=astra&amp;view=all">全部记录</a></div></article><article class="editorial-card"><h3>gpt-6.1-terra · R3</h3><p>修好了标记拖动与播放器，最终声音目录仍只有四类。</p><p class="editorial-note">25条命令记录 · 6个关键节点</p><div class="editorial-links"><a href="traces.html?run=terra">过程总结</a><a href="traces.html?run=terra&amp;view=key">关键步骤</a><a href="traces.html?run=terra&amp;view=all">全部记录</a></div></article></div><p class="editorial-note">这些是对执行过程的整理；模型自测与组织者正式验收分别标注，不把工具调用次数当作推理质量。</p></div><h2>四、失败分析</h2><div data-case="roomsound" data-editorial="analysis"><article class="editorial-finding"><h3>1. 播放器功能通过，声音标注仍有误差</h3><p>Sol、Astra、Terra的实现分分别为48/48、47.76/48、48/48，内容分为24.62/50、23.55/50、8.02/50。</p><p class="editorial-note">Terra验证了四通道解码，修复导入入口被遮挡（<a href="traces.html?run=terra&amp;view=all&amp;event=24#event-24">#24</a>）和标记拖动不稳定（<a href="traces.html?run=terra&amp;view=all&amp;event=29#event-29">#29</a>），最终声音目录仍只有四类。</p></article><article class="editorial-finding"><h3>2. 短时事件和人物归属失分</h3><p>Sol交付50个声音事件，两类贯穿全片的背景声时序F1均为1.00；但铃声只累计7.55秒、笑声5.95秒，参考分别19.4秒和13.1秒。更多切段没有自动补足事件边界，人物IDF1仍只有0.488。</p><p class="editorial-note">Sol追加了声音分类和方向分析（<a href="traces.html?run=sol&amp;view=all&amp;event=20#event-20">#20</a>、<a href="traces.html?run=sol&amp;view=all&amp;event=25#event-25">#25</a>），但仍漏标部分声音区间。时长按人物事件求和，重叠可重复计时。</p></article><article class="editorial-finding"><h3>3. 书签答案与完整目录表现不同</h3><p>Astra书签答对3/10、弃答2/10；Sol答对2/10、弃答5/10。Astra在书签任务上多答对一道，但音乐方位为−135°，参考为+45°，相差180°；类别＋方向F1为0.461，低于Sol的0.497。</p><p class="editorial-note">书签按特定问题评分；完整目录另行检查声音时段、方向和人物归属。</p></article><article class="editorial-finding"><h3>4. 浏览器自测遗漏空列表导入</h3><p>Astra记录29项浏览器自测通过（<a href="traces.html?run=astra&amp;view=all&amp;event=23#event-23">#23</a>、<a href="traces.html?run=astra&amp;view=all&amp;event=24#event-24">#24</a>），组织者随后在原始有活跃事件场景导入合法空列表，发现旧活跃视图残留、轨迹访问异常和空状态未正确持久化。</p><p class="editorial-note">空列表导入未清除旧状态，Astra实现分为47.76/48。</p></article></div><details class="card editorial-legacy"><summary>原逐项结果、截图与评分边界</summary>

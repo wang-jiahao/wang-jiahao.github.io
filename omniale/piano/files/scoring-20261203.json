@@ -1,0 +1,47 @@
+{
+  "version": "piano-v4-mireval50ms-clipverified",
+  "description": "全程序评分。先核对原录音切片，再评逐音问题、系统性归因、跟进及练习计划。",
+  "method": [
+    [
+      "逐音问题 · 55 分",
+      "用收紧后的容差匹配错音，起音 50 ms、拍位 0.25 拍。至少一段切片须通过原录音核验。有效证据给整条命中，缺失或时长不符的证据只给一半，来源或覆盖不符不给分。"
+    ],
+    [
+      "其他 · 45 分",
+      "严格系统性错因分组 F1 占 35，课后跟进 5，练习计划 5。"
+    ]
+  ],
+  "rows": [
+    {
+      "model": "gpt-6-astra",
+      "score": 65.82,
+      "prior": 79.83,
+      "note": "三次有效运行取最高",
+      "metrics": {}
+    },
+    {
+      "model": "Claude Fable 5",
+      "score": 45.0,
+      "prior": 55.8,
+      "note": "",
+      "metrics": {}
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "score": 9.17,
+      "prior": 24.5,
+      "note": "",
+      "metrics": {}
+    }
+  ],
+  "historical": [
+    {
+      "model": "Claude Opus 5.5",
+      "score": 86.07,
+      "prior": 98.08,
+      "note": "历史运行复评",
+      "metrics": {}
+    }
+  ],
+  "prior_label": "同组 v3 得分"
+}

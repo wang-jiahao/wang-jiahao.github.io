@@ -171,8 +171,9 @@ details>summary{cursor:pointer;color:var(--accent);font-size:14px}
 </pre></details>
 
 <h2>二、运行结果</h2>
-<!-- scoring-method:start -->
-<style>#scoring-method {margin: 1rem 0 1.25rem; border: 1px solid #8795a655; border-radius: 12px; padding: 0.9rem 1rem; min-width: 0;}
+<!-- dec03-regrade:start -->
+<style>
+#scoring-method {margin: 1rem 0 1.25rem; border: 1px solid #8795a655; border-radius: 12px; padding: 0.9rem 1rem; min-width: 0;}
 #scoring-method > summary {cursor: pointer; color: inherit; line-height: 1.5;}
 #scoring-method .scoring-lead {display: block; margin: 0.3rem 0 0; font-size: 0.93em; font-weight: normal;}
 #scoring-method .scoring-items {margin: 0.75rem 0 0;}
@@ -180,9 +181,40 @@ details>summary{cursor:pointer;color:var(--accent);font-size:14px}
 #scoring-method dt {font-weight: 650;}
 #scoring-method dt span {display: inline-block; margin-inline-start: 0.5rem; font-size: 0.88em; font-weight: 500;}
 #scoring-method dd {margin: 0.25rem 0 0; line-height: 1.65; overflow-wrap: anywhere;}
-#scoring-method .scoring-note {margin: 0.6rem 0 0; font-size: 0.92em; line-height: 1.65;}</style>
+#scoring-method .scoring-note {margin: 0.6rem 0 0; font-size: 0.92em; line-height: 1.65;}
+.dec03-score {margin:1rem 0 1.5rem}
+.dec03-score .dec03-version {font-weight:650}
+.dec03-table {overflow-x:auto;margin:.6rem 0}
+.dec03-table table {width:100%;font-variant-numeric:tabular-nums;margin:0}
+.dec03-table th[scope="row"] {text-align:left}
+.dec03-table small {display:block;font-weight:normal}
+.dec03-archive {margin:1rem 0;padding:.75rem .9rem;border:1px solid #8795a655;border-radius:12px;min-width:0}
+.dec03-archive > summary {cursor:pointer}
+</style>
+<div class="dec03-score" id="current-results">
+<p class="dec03-version">piano-v4-mireval50ms-clipverified</p>
+<div class="dec03-table"><table><thead><tr><th scope="col">模型</th><th scope="col">新版得分</th><th scope="col">同组 v3 得分</th></tr></thead><tbody><tr><th scope="row">gpt-6-astra <small>三次有效运行取最高</small></th><td><strong>65.82</strong></td><td>79.83</td></tr><tr><th scope="row">Claude Fable 5</th><td><strong>45.00</strong></td><td>55.80</td></tr><tr><th scope="row">gpt-5.6-sol</th><td><strong>9.17</strong></td><td>24.50</td></tr></tbody></table></div><details class="dec03-archive"><summary>钢琴历史运行复评</summary><p>新版主比较采用本轮统计口径，历史运行另列。</p><div class="dec03-table"><table><thead><tr><th scope="col">模型</th><th scope="col">新版得分</th><th scope="col">同组 v3 得分</th></tr></thead><tbody><tr><th scope="row">Claude Opus 5.5 <small>历史运行复评</small></th><td><strong>86.07</strong></td><td>98.08</td></tr></tbody></table></div></details>
 <details id="scoring-method">
-<summary><strong>评分方法</strong><span class="scoring-lead">当前展示采用程序验证器 0.6.1，所有五项均自动评分。</span></summary>
+<summary><strong>新版评分方法</strong><span class="scoring-lead">全程序评分。先核对原录音切片，再评逐音问题、系统性归因、跟进及练习计划。</span></summary>
+<dl class="scoring-items"><div><dt>逐音问题 · 55 分</dt><dd>用收紧后的容差匹配错音，起音 50 ms、拍位 0.25 拍。至少一段切片须通过原录音核验。有效证据给整条命中，缺失或时长不符的证据只给一半，来源或覆盖不符不给分。</dd></div><div><dt>其他 · 45 分</dt><dd>严格系统性错因分组 F1 占 35，课后跟进 5，练习计划 5。</dd></div></dl>
+</details>
+<p class="note">原运行的交付、轨迹和旧版判定证据保留供对照。 <a href="files/scoring-20261203.json">下载新版分数与权重 JSON</a></p>
+</div>
+<!-- dec03-regrade:end -->
+
+<details class="dec03-archive"><summary>历史评分与结果</summary>
+<!-- scoring-method:start -->
+<style>#historical-scoring-method {margin: 1rem 0 1.25rem; border: 1px solid #8795a655; border-radius: 12px; padding: 0.9rem 1rem; min-width: 0;}
+#historical-scoring-method > summary {cursor: pointer; color: inherit; line-height: 1.5;}
+#historical-scoring-method .scoring-lead {display: block; margin: 0.3rem 0 0; font-size: 0.93em; font-weight: normal;}
+#historical-scoring-method .scoring-items {margin: 0.75rem 0 0;}
+#historical-scoring-method .scoring-items > div {border-top: 1px solid #8795a655; padding: 0.6rem 0;}
+#historical-scoring-method dt {font-weight: 650;}
+#historical-scoring-method dt span {display: inline-block; margin-inline-start: 0.5rem; font-size: 0.88em; font-weight: 500;}
+#historical-scoring-method dd {margin: 0.25rem 0 0; line-height: 1.65; overflow-wrap: anywhere;}
+#historical-scoring-method .scoring-note {margin: 0.6rem 0 0; font-size: 0.92em; line-height: 1.65;}</style>
+<details id="historical-scoring-method">
+<summary><strong>旧版评分方法</strong><span class="scoring-lead">当前展示采用程序验证器 0.6.1，所有五项均自动评分。</span></summary>
 <dl class="scoring-items">
 <div><dt>问题识别 <span>程序 · 65</span></dt><dd>逐条匹配后按 F1 给分。单音错误检查类型、小节、拍位（±0.5 拍）、手别、适用的 MIDI 音高和时间（±1.5 秒）。段落性问题核对覆盖区间和方向，犹豫核对两音间区间，重弹核对小节和时间（±2 秒）。</dd></div>
 <div><dt>系统性问题 <span>程序 · 15</span></dt><dd>核对同一错因的核心条目是否归为一组，并检查有无混入其他错因的核心条目。</dd></div>
@@ -193,11 +225,11 @@ details>summary{cursor:pointer;color:var(--accent);font-size:14px}
 <p class="scoring-note">当前网页的通过线为总分至少 75、问题识别精确率与召回率均至少 75%。录音证据按 5 分项计算。</p>
 </details>
 <!-- scoring-method:end -->
-
 <table><tr><th>模型</th><th>harness</th><th>思考深度</th><th>总分</th><th>通过</th><th>命中/真值</th><th>精确率</th><th>召回率</th><th>上周跟进</th><th>P1</th><th>P2</th></tr><tr><td>gpt-6.1-sol</td><td>Codex</td><td>xhigh</td><td><b>0.646</b></td><td>❌</td><td>11/20</td><td>0.79</td><td>0.55</td><td>1.00</td><td>✓</td><td>✗</td></tr><tr><td>claude-opus-5</td><td>Claude Code</td><td>xhigh</td><td><b>0.642</b></td><td>❌</td><td>13/20</td><td>0.68</td><td>0.65</td><td>0.83</td><td>✓</td><td>✗</td></tr><tr><td>gpt-6-sol</td><td>Codex</td><td>xhigh</td><td><b>0.505</b></td><td>❌</td><td>7/20</td><td>0.78</td><td>0.35</td><td>0.67</td><td>✓</td><td>✗</td></tr><tr><td>qwen3.8-max</td><td>Claude Code</td><td>xhigh</td><td><b>0.438</b></td><td>❌</td><td>6/20</td><td>0.43</td><td>0.30</td><td>0.83</td><td>✓</td><td>✗</td></tr><tr><td>glm-5.3</td><td>Codex</td><td>xhigh</td><td><b>0.416</b></td><td>❌</td><td>4/20</td><td>0.80</td><td>0.20</td><td>0.83</td><td>✓</td><td>✗</td></tr><tr><td>kimi-k3</td><td>Claude Code</td><td>xhigh</td><td><b>0.268</b></td><td>❌</td><td>5/20</td><td>0.22</td><td>0.25</td><td>0.67</td><td>✗</td><td>✗</td></tr><tr><td>deepseek-v4-pro</td><td>Claude Code</td><td>xhigh</td><td><b>0.244</b></td><td>❌</td><td>3/20</td><td>0.43</td><td>0.15</td><td>0.50</td><td>✗</td><td>✗</td></tr></table>
 <p class="note">P1 = 系统性归因"忽略调号中的升 G"，P2 = "第二遍照搬第一遍，没看出谱面差异"。
 7 个模型全部未通过，最高 0.646。</p>
 
+</details>
 <h2>三、运行轨迹</h2>
 <p>每个模型的完整执行过程都保留了下来：推理、执行的每一条命令及其输出、以及最后给出的结论。</p>
 <table><tr><th>模型</th><th>事件数</th><th>工具调用</th><th>可见推理步</th><th>自行安装的依赖</th></tr><tr><td>gpt-6.1-sol</td><td>120</td><td>103</td><td>0</td><td>matplotlib、numpy、pymupdf、scipy、soundfile</td></tr><tr><td>claude-opus-5</td><td>385</td><td>248</td><td>133</td><td>basic-pitch、librosa、numpy、pillow、pymupdf、resampy、scipy 等 8 个</td></tr><tr><td>gpt-6-sol</td><td>46</td><td>36</td><td>0</td><td>librosa、matplotlib、numpy、pymupdf、scipy、soundfile</td></tr><tr><td>qwen3.8-max</td><td>257</td><td>114</td><td>109</td><td>basic-pitch、librosa、mir-eval、numpy、pillow、pretty-midi、resampy 等 10 个</td></tr><tr><td>glm-5.3</td><td>278</td><td>136</td><td>131</td><td>basic-pitch、librosa、matplotlib、mir_eval、music21、numpy、pretty_midi 等 14 个</td></tr><tr><td>kimi-k3</td><td>1115</td><td>591</td><td>371</td><td>basic-pitch、librosa、matplotlib、numpy、pymupdf、scipy、soundfile</td></tr><tr><td>deepseek-v4-pro</td><td>89</td><td>56</td><td>32</td><td>basic-pitch、crepe、librosa、numpy、pillow、pydub、pymupdf 等 9 个</td></tr></table>

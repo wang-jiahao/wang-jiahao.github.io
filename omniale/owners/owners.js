@@ -45,6 +45,14 @@ async function refreshOwners() {
     const head = document.createElement('div'); head.className = 'owner-head';
     const title = document.createElement('h2'); title.textContent = owner.name;
     const summary = document.createElement('p'); summary.textContent = `${count} 题 · ${owner.variants.length} 个变体`;
+    if (id === 'wang-jiahao' && count > 0) {
+      const cards = [...owner.original, ...owner.variants];
+      const highestScores = cards.map(card => Number.parseFloat(card.dataset.scoreMax));
+      if (highestScores.every(Number.isFinite)) {
+        const average = highestScores.reduce((total, score) => total + score, 0) / count;
+        summary.textContent += ` · 每题最高分均值 ${average.toFixed(2)}`;
+      }
+    }
     head.append(title, summary); section.append(head);
     for (const [label, cards] of [['新题及原有案例', owner.original], ['变体题', owner.variants]]) {
       if (!cards.length) continue;

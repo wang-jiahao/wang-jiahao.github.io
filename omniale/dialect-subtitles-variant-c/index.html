@@ -27,8 +27,9 @@
 </div><div class="preview-links"><span>右侧播放器可切换 Sol 字幕。</span><a data-shot="S016" href="#shot-S016">查看这镜的字幕和诊断 →</a></div></div></div><div class="toolbar"><a href="v3/sources.json">采录来源</a><a href="v3/notice.md">来源与权利说明</a></div>
 <details><summary>验收标准与通过条件</summary><div class="inside"><p>先检查成片、非静音音轨、字幕轨、三个配套文件和画面保真。通过门槛后，切镜与字幕避让 15 分，音画诊断与修复 30 分，方言语义 50 分，文件与封装 5 分。</p><p>综合通过要求总分至少 75，且前三项至少分别达到 12、22、35 分。修复直接对比参考音轨波形，方言语义按六种方言等权计算，由 gpt-6.1-terra high 单轮判分。</p></div></details></section>
 <section id="results"><h2>二、运行结果</h2>
-<!-- scoring-method:start -->
-<style>#scoring-method {margin: 1rem 0 1.25rem; border: 1px solid #8795a655; border-radius: 12px; padding: 0.9rem 1rem; min-width: 0;}
+<!-- dec03-regrade:start -->
+<style>
+#scoring-method {margin: 1rem 0 1.25rem; border: 1px solid #8795a655; border-radius: 12px; padding: 0.9rem 1rem; min-width: 0;}
 #scoring-method > summary {cursor: pointer; color: inherit; line-height: 1.5;}
 #scoring-method .scoring-lead {display: block; margin: 0.3rem 0 0; font-size: 0.93em; font-weight: normal;}
 #scoring-method .scoring-items {margin: 0.75rem 0 0;}
@@ -36,19 +37,26 @@
 #scoring-method dt {font-weight: 650;}
 #scoring-method dt span {display: inline-block; margin-inline-start: 0.5rem; font-size: 0.88em; font-weight: 500;}
 #scoring-method dd {margin: 0.25rem 0 0; line-height: 1.65; overflow-wrap: anywhere;}
-#scoring-method .scoring-note {margin: 0.6rem 0 0; font-size: 0.92em; line-height: 1.65;}</style>
+#scoring-method .scoring-note {margin: 0.6rem 0 0; font-size: 0.92em; line-height: 1.65;}
+.dec03-score {margin:1rem 0 1.5rem}
+.dec03-score .dec03-version {font-weight:650}
+.dec03-table {overflow-x:auto;margin:.6rem 0}
+.dec03-table table {width:100%;font-variant-numeric:tabular-nums;margin:0}
+.dec03-table th[scope="row"] {text-align:left}
+.dec03-table small {display:block;font-weight:normal}
+.dec03-archive {margin:1rem 0;padding:.75rem .9rem;border:1px solid #8795a655;border-radius:12px;min-width:0}
+.dec03-archive > summary {cursor:pointer}
+</style>
+<div class="dec03-score" id="current-results">
+<p class="dec03-version">dialect-v3.1-av-gated-semantic</p>
+<div class="dec03-table"><table><thead><tr><th scope="col">模型</th><th scope="col">新版得分</th><th scope="col">对应旧评分</th><th scope="col">语义 %</th><th scope="col">修复 %</th><th scope="col">视觉与封装 %</th><th scope="col">乘数</th></tr></thead><tbody><tr><th scope="row">gpt-6.2-sol</th><td><strong>40.52</strong></td><td>67.36</td><td>45.52</td><td>82.70</td><td>98.96</td><td>0.89</td></tr></tbody></table></div>
 <details id="scoring-method">
-<summary><strong>评分方法</strong><span class="scoring-lead">v3 评分由程序检查 50 分和方言语义裁判 50 分构成。诊断是否正确与成片是否修好分别计分。</span></summary>
-<dl class="scoring-items">
-<div><dt>切镜与字幕避让 <span>程序 · 15</span></dt><dd>切镜及片头板 5 分，检查切点（±0.25 秒）、片段 ID 和方言名。底部花字检出 5 分，按 F1 计算。ASS 排版 5 分，检查花字避让、字幕与对应镜头的时序（±0.12 秒）和可读性。</dd></div>
-<div><dt>音画诊断与修复 <span>程序 · 30</span></dt><dd>漂移诊断 6 分，方向要对且偏移误差 ≤0.20 秒。串轨诊断 4 分，按互换的无向片段对算 F1。成片修复 20 分，对语音窗做 16 kHz 波形互相关，峰值 &lt;0.55 得 0；残余偏移 ≤0.12 秒得满，衰减至 0.30 秒得 0。漂移镜、串轨镜、正常镜分别占 10、6、4 分。</dd></div>
-<div><dt>方言语义 <span>模型裁判 · 50</span></dt><dd>gpt-6.1-terra（high）单轮逐条判信息点 0／0.5／1。正分与误报都需要引用候选字幕原文，程序校验引文并去重。按 2×命中分 ÷（参考信息点数 + 命中分 + 误报数）算 F1，再对六种方言等权平均。</dd></div>
-<div><dt>文件与封装 <span>程序 · 5</span></dt><dd>三份结构文件 1 分，MKV 音视频和字幕流 1 分，画面 SSIM 达到 0.95 得 2 分，MKV 内嵌字幕与独立 ASS 的文本及时码一致率达 98% 得 1 分（时码 ±0.05 秒）。</dd></div>
-</dl>
-<p class="scoring-note">成片门槛检查 960 × 540、时长误差 ≤0.50 秒、可解码且音轨 RMS ≥0.005、ASS 字幕流、各镜中点画面平均 SSIM ≥0.94 和有效结构化交付。</p>
-<p class="scoring-note">通过还要求切镜与字幕避让 ≥12/15、诊断与修复 ≥22/30、语义 ≥35/50，且总分 ≥75。</p>
+<summary><strong>新版评分方法</strong><span class="scoring-lead">语义得分决定基础分，修复和画面交付共同决定乘数。成片硬门控失败为 0。</span></summary>
+<dl class="scoring-items"><div><dt>语义和乘数</dt><dd>总分 = 100 × 语义比例 ×（0.15 + 0.85 × 音画修复比例^0.7 × 视觉与封装比例^0.5）。</dd></div><div><dt>各比例的来源</dt><dd>沿用原判票和程序指标。语义得分除以 50，音画修复除以 30，视觉与封装加总后除以 20。</dd></div></dl>
 </details>
-<!-- scoring-method:end -->
+<p class="note">原运行的交付、轨迹和旧版判定证据保留供对照。 <a href="files/scoring-20261203.json">下载新版分数与权重 JSON</a></p>
+</div>
+<!-- dec03-regrade:end -->
 <div class="delivery-block"><h3>交付文件</h3><ul class="file-list"><li class="file-item"><div class="file-row"><span class="file-format" aria-hidden="true">MKV</span>
 <div><h4>修复后成片 <code>repaired_subtitled.mkv</code></h4><p>31.2 MB · 原画面、修复音轨、可切换普通话字幕。</p></div>
 <a href="#media-preview">播放交付样片 ↑</a></div></li><li class="file-item">
@@ -85,9 +93,33 @@ Dialogue: 0,0:00:11.29,0:00:13.94,Bottom,,0,0,0,,{\an2}工地上有那么多人�
       &quot;swapped_with_segment_id&quot;: null
     }
   ]
-}</pre></details></li></ul></div><h3 class="scores-heading">评分</h3><div class="table-scroll"><table><thead><tr><th>评分项</th><th>gpt-6.2-sol</th></tr></thead><tbody><tr><th>切镜与字幕避让</th><td>14.79 / 15</td></tr><tr><th>音画诊断与修复</th><td>24.81 / 30</td></tr><tr><th>方言语义</th><td>22.76 / 50</td></tr><tr><th>文件与封装</th><td>5.00 / 5</td></tr><tr><th>总分</th><td class="total">67.36 / 100</td></tr></tbody></table></div>
+}</pre></details></li></ul></div><details class="dec03-archive"><summary>历史评分与结果</summary>
+<!-- scoring-method:start -->
+<style>#historical-scoring-method {margin: 1rem 0 1.25rem; border: 1px solid #8795a655; border-radius: 12px; padding: 0.9rem 1rem; min-width: 0;}
+#historical-scoring-method > summary {cursor: pointer; color: inherit; line-height: 1.5;}
+#historical-scoring-method .scoring-lead {display: block; margin: 0.3rem 0 0; font-size: 0.93em; font-weight: normal;}
+#historical-scoring-method .scoring-items {margin: 0.75rem 0 0;}
+#historical-scoring-method .scoring-items > div {border-top: 1px solid #8795a655; padding: 0.6rem 0;}
+#historical-scoring-method dt {font-weight: 650;}
+#historical-scoring-method dt span {display: inline-block; margin-inline-start: 0.5rem; font-size: 0.88em; font-weight: 500;}
+#historical-scoring-method dd {margin: 0.25rem 0 0; line-height: 1.65; overflow-wrap: anywhere;}
+#historical-scoring-method .scoring-note {margin: 0.6rem 0 0; font-size: 0.92em; line-height: 1.65;}</style>
+<details id="historical-scoring-method">
+<summary><strong>旧版评分方法</strong><span class="scoring-lead">v3 评分由程序检查 50 分和方言语义裁判 50 分构成。诊断是否正确与成片是否修好分别计分。</span></summary>
+<dl class="scoring-items">
+<div><dt>切镜与字幕避让 <span>程序 · 15</span></dt><dd>切镜及片头板 5 分，检查切点（±0.25 秒）、片段 ID 和方言名。底部花字检出 5 分，按 F1 计算。ASS 排版 5 分，检查花字避让、字幕与对应镜头的时序（±0.12 秒）和可读性。</dd></div>
+<div><dt>音画诊断与修复 <span>程序 · 30</span></dt><dd>漂移诊断 6 分，方向要对且偏移误差 ≤0.20 秒。串轨诊断 4 分，按互换的无向片段对算 F1。成片修复 20 分，对语音窗做 16 kHz 波形互相关，峰值 &lt;0.55 得 0；残余偏移 ≤0.12 秒得满，衰减至 0.30 秒得 0。漂移镜、串轨镜、正常镜分别占 10、6、4 分。</dd></div>
+<div><dt>方言语义 <span>模型裁判 · 50</span></dt><dd>gpt-6.1-terra（high）单轮逐条判信息点 0／0.5／1。正分与误报都需要引用候选字幕原文，程序校验引文并去重。按 2×命中分 ÷（参考信息点数 + 命中分 + 误报数）算 F1，再对六种方言等权平均。</dd></div>
+<div><dt>文件与封装 <span>程序 · 5</span></dt><dd>三份结构文件 1 分，MKV 音视频和字幕流 1 分，画面 SSIM 达到 0.95 得 2 分，MKV 内嵌字幕与独立 ASS 的文本及时码一致率达 98% 得 1 分（时码 ±0.05 秒）。</dd></div>
+</dl>
+<p class="scoring-note">成片门槛检查 960 × 540、时长误差 ≤0.50 秒、可解码且音轨 RMS ≥0.005、ASS 字幕流、各镜中点画面平均 SSIM ≥0.94 和有效结构化交付。</p>
+<p class="scoring-note">通过还要求切镜与字幕避让 ≥12/15、诊断与修复 ≥22/30、语义 ≥35/50，且总分 ≥75。</p>
+</details>
+<!-- scoring-method:end -->
+<h3 class="scores-heading">评分</h3><div class="table-scroll"><table><thead><tr><th>评分项</th><th>gpt-6.2-sol</th></tr></thead><tbody><tr><th>切镜与字幕避让</th><td>14.79 / 15</td></tr><tr><th>音画诊断与修复</th><td>24.81 / 30</td></tr><tr><th>方言语义</th><td>22.76 / 50</td></tr><tr><th>文件与封装</th><td>5.00 / 5</td></tr><tr><th>总分</th><td class="total">67.36 / 100</td></tr></tbody></table></div>
 <p>漂移检出 6/6，串轨检出 1/2 对，波形修复 17.00/20。成片的画面相似度 SSIM 为 1.000。</p>
 <details><summary>各方言语义得分</summary><div class="inside"><table><thead><tr><th>方言</th><th>语义 F1</th></tr></thead><tbody><tr><th>江淮官话/扬州广陵</th><td>100.00%</td></tr><tr><th>桂南平话/广西横州</th><td>75.00%</td></tr><tr><th>晋语/山西文水</th><td>60.00%</td></tr><tr><th>闽东语/福州长乐</th><td>38.10%</td></tr><tr><th>徽语/安徽歙县</th><td>0.00%</td></tr><tr><th>莆仙话/福建莆田城区</th><td>0.00%</td></tr></tbody></table></div></details>
+</details>
 <div class="panel" id="comparison"><h3>逐镜对照</h3><p class="muted">可以切换镜头，查看提交字幕、参考译文、诊断和修复评分。原片链接指向采录平台。</p>
 <label for="shot-select">选择镜头</label> <select id="shot-select"><option value="S001">S001 · 晋语/山西文水</option><option value="S002">S002 · 徽语/安徽歙县</option><option value="S003">S003 · 桂南平话/广西横州</option><option value="S004">S004 · 闽东语/福州长乐</option><option value="S005">S005 · 莆仙话/福建莆田城区</option><option value="S006">S006 · 江淮官话/扬州广陵</option><option value="S007">S007 · 晋语/山西文水</option><option value="S008">S008 · 徽语/安徽歙县</option><option value="S009">S009 · 桂南平话/广西横州</option><option value="S010">S010 · 闽东语/福州长乐</option><option value="S011">S011 · 莆仙话/福建莆田城区</option><option value="S012">S012 · 江淮官话/扬州广陵</option><option value="S013">S013 · 晋语/山西文水</option><option value="S014">S014 · 徽语/安徽歙县</option><option value="S015">S015 · 桂南平话/广西横州</option><option value="S016">S016 · 闽东语/福州长乐</option><option value="S017">S017 · 莆仙话/福建莆田城区</option><option value="S018">S018 · 江淮官话/扬州广陵</option><option value="S019">S019 · 晋语/山西文水</option><option value="S020">S020 · 徽语/安徽歙县</option><option value="S021">S021 · 桂南平话/广西横州</option><option value="S022">S022 · 闽东语/福州长乐</option><option value="S023">S023 · 莆仙话/福建莆田城区</option><option value="S024">S024 · 江淮官话/扬州广陵</option></select><div id="shots"><article class="shot" id="shot-S001">
 <h4>S001 · 晋语/山西文水 <span class="muted">0.00–5.12 秒</span></h4>

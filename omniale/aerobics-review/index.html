@@ -50,8 +50,9 @@ review.json格式：
 允许正常联网、通用规则查阅、安装工具、FFmpeg、图像分析和本地ASR。不得检索这些特定示范的源片标签、标题、现成答案、本站评测参考、其他模型交付，也不得读作者目录、凭据或其他会话。应从提供的动作独立识别。没有固定时长截止或媒体调用次数限制。完成并核对交付后结束。
 </pre><div class="artifact-links"><a download="" href="files/input.zip">完整正式输入包</a><a href="files/TASK.md">任务原文</a><a href="files/rules.md">199条冻结目录</a><a href="files/attempt_boundaries.json">单元位置</a><a href="files/input-manifest.json">输入校验清单</a></div></details>
 <h2 id="results">二、运行结果</h2>
-<!-- scoring-method:start -->
-<style>#scoring-method {margin: 1rem 0 1.25rem; border: 1px solid #8795a655; border-radius: 12px; padding: 0.9rem 1rem; min-width: 0;}
+<!-- dec03-regrade:start -->
+<style>
+#scoring-method {margin: 1rem 0 1.25rem; border: 1px solid #8795a655; border-radius: 12px; padding: 0.9rem 1rem; min-width: 0;}
 #scoring-method > summary {cursor: pointer; color: inherit; line-height: 1.5;}
 #scoring-method .scoring-lead {display: block; margin: 0.3rem 0 0; font-size: 0.93em; font-weight: normal;}
 #scoring-method .scoring-items {margin: 0.75rem 0 0;}
@@ -59,9 +60,40 @@ review.json格式：
 #scoring-method dt {font-weight: 650;}
 #scoring-method dt span {display: inline-block; margin-inline-start: 0.5rem; font-size: 0.88em; font-weight: 500;}
 #scoring-method dd {margin: 0.25rem 0 0; line-height: 1.65; overflow-wrap: anywhere;}
-#scoring-method .scoring-note {margin: 0.6rem 0 0; font-size: 0.92em; line-height: 1.65;}</style>
+#scoring-method .scoring-note {margin: 0.6rem 0 0; font-size: 0.92em; line-height: 1.65;}
+.dec03-score {margin:1rem 0 1.5rem}
+.dec03-score .dec03-version {font-weight:650}
+.dec03-table {overflow-x:auto;margin:.6rem 0}
+.dec03-table table {width:100%;font-variant-numeric:tabular-nums;margin:0}
+.dec03-table th[scope="row"] {text-align:left}
+.dec03-table small {display:block;font-weight:normal}
+.dec03-archive {margin:1rem 0;padding:.75rem .9rem;border:1px solid #8795a655;border-radius:12px;min-width:0}
+.dec03-archive > summary {cursor:pointer}
+</style>
+<div class="dec03-score" id="current-results">
+<p class="dec03-version">aerobics-v2.1-ale-aligned</p>
+<div class="dec03-table"><table><thead><tr><th scope="col">模型</th><th scope="col">新版得分</th><th scope="col">对应旧评分</th><th scope="col">动作 / 60</th><th scope="col">D 分 / 20</th><th scope="col">申诉 / 20</th></tr></thead><tbody><tr><th scope="row">Qwen 3.8 Omni Flash</th><td><strong>50.83</strong></td><td>75.25</td><td>37.50</td><td>0.00</td><td>13.33</td></tr><tr><th scope="row">gpt-6.1-sol</th><td><strong>18.33</strong></td><td>52.75</td><td>15.00</td><td>0.00</td><td>3.33</td></tr></tbody></table></div>
 <details id="scoring-method">
-<summary><strong>评分方法</strong><span class="scoring-lead">字段部分分共 100 分，全部由程序算出。动作台账 60 分，口头申诉复核 40 分。</span></summary>
+<summary><strong>新版评分方法</strong><span class="scoring-lead">三个分项均由程序评定，按完整命中计分。</span></summary>
+<dl class="scoring-items"><div><dt>动作台账 · 60 分</dt><dd>同一尝试的动作代码、难度值和视频证据都正确才算命中。</dd></div><div><dt>整套 D 分 · 20 分</dt><dd>逐套核对。先要求该套逐项证据均有效，再核对模型申报 D 分，容差 0.02。</dd></div><div><dt>申诉处理 · 20 分</dt><dd>视频与尝试路由、原主张、裁定、核实结果和音画证据需全部通过。</dd></div></dl>
+</details>
+<p class="note">原运行的交付、轨迹和旧版判定证据保留供对照。 <a href="files/scoring-20261203.json">下载新版分数与权重 JSON</a></p>
+</div>
+<!-- dec03-regrade:end -->
+
+<details class="dec03-archive"><summary>历史评分与结果</summary>
+<!-- scoring-method:start -->
+<style>#historical-scoring-method {margin: 1rem 0 1.25rem; border: 1px solid #8795a655; border-radius: 12px; padding: 0.9rem 1rem; min-width: 0;}
+#historical-scoring-method > summary {cursor: pointer; color: inherit; line-height: 1.5;}
+#historical-scoring-method .scoring-lead {display: block; margin: 0.3rem 0 0; font-size: 0.93em; font-weight: normal;}
+#historical-scoring-method .scoring-items {margin: 0.75rem 0 0;}
+#historical-scoring-method .scoring-items > div {border-top: 1px solid #8795a655; padding: 0.6rem 0;}
+#historical-scoring-method dt {font-weight: 650;}
+#historical-scoring-method dt span {display: inline-block; margin-inline-start: 0.5rem; font-size: 0.88em; font-weight: 500;}
+#historical-scoring-method dd {margin: 0.25rem 0 0; line-height: 1.65; overflow-wrap: anywhere;}
+#historical-scoring-method .scoring-note {margin: 0.6rem 0 0; font-size: 0.92em; line-height: 1.65;}</style>
+<details id="historical-scoring-method">
+<summary><strong>旧版评分方法</strong><span class="scoring-lead">字段部分分共 100 分，全部由程序算出。动作台账 60 分，口头申诉复核 40 分。</span></summary>
 <dl class="scoring-items">
 <div><dt>动作台账 <span>程序 · 60</span></dt><dd>按视频和尝试编号匹配。规范化 FIG 动作代码 40 分，难度值 10 分（误差 &lt;0.011），视频证据 10 分（证据点在动作窗口两端放宽 ±0.25 秒后仍落在窗口内）。</dd></div>
 <div><dt>口头申诉复核 <span>程序 · 40</span></dt><dd>按申诉 ID 匹配。正确路由到视频和尝试 8 分，申诉人主张的动作和分值 8 分，裁定状态 8 分，核实后的动作和分值 12 分，视频证据 2 分，申诉或撤回的音频证据 2 分。证据时间按 ±0.25 秒容差核对。</dd></div>
@@ -69,8 +101,8 @@ review.json格式：
 
 </details>
 <!-- scoring-method:end -->
-
-<div class="table-wrap"><table id="scores"><thead><tr><th>模型</th><th>实际推理强度</th><th>综合分</th><th>求解耗时</th><th>完成状态</th></tr></thead><tbody><tr><td>Qwen 3.8 Omni Flash</td><td>xhigh</td><td class="score">75.25</td><td>8小时13分34.046秒</td><td>正常完成 · exit 0</td></tr><tr><td>gpt-6.1-sol</td><td>xhigh</td><td class="score">52.75</td><td>18分22.390秒</td><td>正常完成 · exit 0</td></tr></tbody></table></div><p class="note results-note">各模型使用同一份冻结材料与字段部分分脚本，各展示一次有效完成结果。Sol使用Codex CLI／xhigh／NJU Link；Qwen 3.8 Omni Flash 使用 Qwen Code／xhigh／DashScope并可原生读取音视频。都允许联网、不设固定截止，感知工具能力随各自模型与agent提供。报告可用性另行检查。</p><details class="card" id="qwen-runtime"><summary>Qwen 3.8 Omni Flash 为什么用了8个多小时</summary><p>这次反复陷入“数圈 → 写工具 → 发现结果不可靠 → 换方法 → 重看同一动作”的检查循环；准备交付后也多次回到A01，最终共调用模型383次、使用444组工具。不是连续看了8小时视频。</p><p>按逐次请求的起止时间合并重叠区间，API请求进行中占7.73小时（93.94%），平均每次72.65秒；其余约29.9分钟为工具执行及客户端间隔。API时间包含上传、服务端处理和响应传输，不能全部算成模型思考。没有传输故障或API错误重试；本轮未设固定截止，记录了它自行完成的真实耗时，不包含后续评分和网页制作。</p><div class="artifact-links"><a href="files/qwen-timing.json">时间统计</a><a href="traces-qwen.html">过程总结与原始操作</a></div></details><details class="card"><summary>Qwen 3.8 Omni Flash实际推理参数</summary><p>主对话显式xhigh；Qwen Code的10次web_fetch内部网页摘要未携带effort，未改写原请求或严格审计结果。完整参数见<a href="files/qwen-run.json">运行记录</a>与<a href="files/qwen-request-parameters.jsonl">逐次请求</a>。</p></details>
+<div class="table-wrap"><table id="scores"><thead><tr><th>模型</th><th>实际推理强度</th><th>综合分</th><th>求解耗时</th><th>完成状态</th></tr></thead><tbody><tr><td>Qwen 3.8 Omni Flash</td><td>xhigh</td><td class="score">75.25</td><td>8小时13分34.046秒</td><td>正常完成 · exit 0</td></tr><tr><td>gpt-6.1-sol</td><td>xhigh</td><td class="score">52.75</td><td>18分22.390秒</td><td>正常完成 · exit 0</td></tr></tbody></table></div><p class="note results-note">各模型使用同一份冻结材料与字段部分分脚本，各展示一次有效完成结果。Sol使用Codex CLI／xhigh／NJU Link；Qwen 3.8 Omni Flash 使用 Qwen Code／xhigh／DashScope并可原生读取音视频。都允许联网、不设固定截止，感知工具能力随各自模型与agent提供。报告可用性另行检查。</p></details>
+<details class="card" id="qwen-runtime"><summary>Qwen 3.8 Omni Flash 为什么用了8个多小时</summary><p>这次反复陷入“数圈 → 写工具 → 发现结果不可靠 → 换方法 → 重看同一动作”的检查循环；准备交付后也多次回到A01，最终共调用模型383次、使用444组工具。不是连续看了8小时视频。</p><p>按逐次请求的起止时间合并重叠区间，API请求进行中占7.73小时（93.94%），平均每次72.65秒；其余约29.9分钟为工具执行及客户端间隔。API时间包含上传、服务端处理和响应传输，不能全部算成模型思考。没有传输故障或API错误重试；本轮未设固定截止，记录了它自行完成的真实耗时，不包含后续评分和网页制作。</p><div class="artifact-links"><a href="files/qwen-timing.json">时间统计</a><a href="traces-qwen.html">过程总结与原始操作</a></div></details><details class="card"><summary>Qwen 3.8 Omni Flash实际推理参数</summary><p>主对话显式xhigh；Qwen Code的10次web_fetch内部网页摘要未携带effort，未改写原请求或严格审计结果。完整参数见<a href="files/qwen-run.json">运行记录</a>与<a href="files/qwen-request-parameters.jsonl">逐次请求</a>。</p></details>
 <details class="card"><summary>展开分项评分与运行条件</summary><div class="table-wrap"><table class=""><thead><tr><th>计分项</th><th>满分</th><th>所得部分分</th></tr></thead><tbody><tr><td>实际动作编码</td><td>40</td><td>10<span class="bar low"><i style="width:25.00%"></i></span></td></tr><tr><td>实际基础价值</td><td>10</td><td>3.75<span class="bar low"><i style="width:37.50%"></i></span></td></tr><tr><td>动作视频定位</td><td>10</td><td>10<span class="bar"><i style="width:100.00%"></i></span></td></tr><tr><td>事项对象与编号</td><td>8</td><td>7.6667<span class="bar"><i style="width:95.83%"></i></span></td></tr><tr><td>口头请求代码与价值</td><td>8</td><td>7.6667<span class="bar"><i style="width:95.83%"></i></span></td></tr><tr><td>最终事项状态</td><td>8</td><td>5.3333<span class="bar"><i style="width:66.67%"></i></span></td></tr><tr><td>事项对应的实际动作</td><td>12</td><td>4.5<span class="bar low"><i style="width:37.50%"></i></span></td></tr><tr><td>事项视频定位</td><td>2</td><td>2<span class="bar"><i style="width:100.00%"></i></span></td></tr><tr><td>事项录音定位</td><td>2</td><td>1.8333<span class="bar"><i style="width:91.67%"></i></span></td></tr></tbody></table></div><p class="note">各字段独立计分，编码规范化空格与大小写，按文件与编号对应；一条错误不会让整表归零。完整台账为60分，12条口头事项为40分。</p><div class="table-wrap"><table class=""><thead><tr><th>设置</th><th>实际条件</th></tr></thead><tbody><tr><td>运行入口</td><td>真实Windows Codex CLI codex-cli 0.167.0-alpha.4.1</td></tr><tr><td>模型 / API</td><td>gpt-6.1-sol / NJU Link，API直连</td></tr><tr><td>实际推理强度</td><td>xhigh，由会话记录核对</td></tr><tr><td>联网与截止</td><td>正常联网，继承用户下载代理，无固定总时长或媒体读取次数截止</td></tr><tr><td>材料 / 评分</td><td>v2-floor / partial-v1</td></tr><tr><td>运行核查</td><td>题目可读写；作者参考和凭据读取被阻止；实际访问PyPI与Hugging Face返回200</td></tr><tr><td>交付</td><td>8条动作、12条事项、JSON、工作簿、中文网页报告</td></tr></tbody></table></div></details>
 <h3>实际交付</h3><p class="delivery-status">两模型均交付JSON、Excel和中文HTML，分别包含8条动作台账与12条事项；原始报告保留模型内容，下方逐项对照为Sol的脚本匹配结果。Qwen 3.8 Omni Flash 的完整逐项评分可在其交付页签下载。</p>
 <div aria-label="交付展示" class="tabs" role="tablist"><button aria-selected="true" data-delivery-tab="qwen" role="tab">Qwen 3.8 Omni Flash原始报告</button><button aria-selected="false" data-delivery-tab="report" role="tab">Sol原始报告</button><button aria-selected="false" data-delivery-tab="compare" role="tab">Sol逐项对照</button></div>

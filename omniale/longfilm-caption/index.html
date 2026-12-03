@@ -11,8 +11,9 @@ permalink: /omniale/longfilm-caption/
 <h3>实验设置</h3><div class="table-wrap"><table><thead><tr><th>项目</th><th>设置</th></tr></thead><tbody><tr><td>运行配置</td><td>gpt-6.1-sol使用xhigh，kimi-k3.1-pro使用max；均为真实Windows Codex CLI，在独立工作目录中完成。</td></tr><tr><td>输入</td><td>完整高清电影、六项场景委托、任务说明与输出格式。不提供目标时间码、正确转写或标准事件表。</td></tr><tr><td>音画处理</td><td>Agent自行转写、抽帧、检索场景，并可使用通用声音模型；实际使用及失败恢复分别记录在轨迹总结。</td></tr><tr><td>工具与网络</td><td>Python、FFmpeg、OpenCV和faster-whisper等。全程允许联网，可自行安装依赖；不额外限制轮数、时长和抽帧数。</td></tr><tr><td>交付</td><td>captions.json、可阅读报告；每项包含原片范围和完整描述，可附细段时间码及不确定性说明。</td></tr></tbody></table></div>
 <details class="card"><summary>查看六项场景检索委托</summary><ol class="request-list"><li><b>CAP01 · 控制室电话</b><p>找到一名男子在控制室操作台旁拿起有线电话听筒的场景。描述这次接听前后完整的局部动作过程及周边环境。</p></li><li><b>CAP02 · 酒吧中的冰块挑战</b><p>找到酒吧中两名男子围桌进行冰块挑战的连续一段。描述挑战从准备、开始到人物反应的过程；若出现切镜也要保持顺序。</p></li><li><b>CAP03 · 唱片与居室蒙太奇</b><p>找到居室中操作唱片播放设备，并与室内生活镜头衔接的那一段。描述设备操作前后及紧接的镜头变化。</p></li><li><b>CAP04 · 厂房与查阅旧物的交叉剪辑</b><p>找到男子在工业厂房内活动、穿插女子查阅旧物以及管道压力表特写的交叉剪辑段落。描述两条画面线索如何推进，直到远处建筑状态变化及女子随后反应。</p></li><li><b>CAP05 · 镜子、头巾与纸饰</b><p>找到女子在室内镜子附近整理头巾、画面能看到纸饰的段落。描述这段室内活动及随后变化。</p></li><li><b>CAP06 · 林间行车与突变</b><p>找到汽车在树林间行驶、车内出现腰侧搭扣操作特写，随后发生突然变故的段落。描述从车内准备、行驶到变故后紧接着的车内画面。</p></li></ol></details><h3>验收要求</h3><p>描述应覆盖所选场景的可见内容、可听内容及二者的具体联系。对白可以概述；画外声音和配乐可以如实记录。无法确认的声源不强行归因，允许有用上下文和合理片段边界。</p><p class="note">固定评分表含视觉187项、音频110项、音画关系103项，共400个事件。每事件按语义匹配记0或1；先在每项委托内计算事件覆盖率，再对六项等权平均。每份交付只进行一轮完整评分，裁判为gpt-6.1-terra high。网页视频仅降低码率，测试输入为完整高清原片。</p></section>
 <section><h2 id="results">二、运行结果</h2>
-<!-- scoring-method:start -->
-<style>#scoring-method {margin: 1rem 0 1.25rem; border: 1px solid #8795a655; border-radius: 12px; padding: 0.9rem 1rem; min-width: 0;}
+<!-- dec03-regrade:start -->
+<style>
+#scoring-method {margin: 1rem 0 1.25rem; border: 1px solid #8795a655; border-radius: 12px; padding: 0.9rem 1rem; min-width: 0;}
 #scoring-method > summary {cursor: pointer; color: inherit; line-height: 1.5;}
 #scoring-method .scoring-lead {display: block; margin: 0.3rem 0 0; font-size: 0.93em; font-weight: normal;}
 #scoring-method .scoring-items {margin: 0.75rem 0 0;}
@@ -20,9 +21,39 @@ permalink: /omniale/longfilm-caption/
 #scoring-method dt {font-weight: 650;}
 #scoring-method dt span {display: inline-block; margin-inline-start: 0.5rem; font-size: 0.88em; font-weight: 500;}
 #scoring-method dd {margin: 0.25rem 0 0; line-height: 1.65; overflow-wrap: anywhere;}
-#scoring-method .scoring-note {margin: 0.6rem 0 0; font-size: 0.92em; line-height: 1.65;}</style>
+#scoring-method .scoring-note {margin: 0.6rem 0 0; font-size: 0.92em; line-height: 1.65;}
+.dec03-score {margin:1rem 0 1.5rem}
+.dec03-score .dec03-version {font-weight:650}
+.dec03-table {overflow-x:auto;margin:.6rem 0}
+.dec03-table table {width:100%;font-variant-numeric:tabular-nums;margin:0}
+.dec03-table th[scope="row"] {text-align:left}
+.dec03-table small {display:block;font-weight:normal}
+.dec03-archive {margin:1rem 0;padding:.75rem .9rem;border:1px solid #8795a655;border-radius:12px;min-width:0}
+.dec03-archive > summary {cursor:pointer}
+</style>
+<div class="dec03-score" id="current-results">
+<p class="dec03-version">caption-v2.1-tiou30-eventf1-70</p>
+<div class="dec03-table"><table><thead><tr><th scope="col">模型</th><th scope="col">新版得分</th><th scope="col">对应旧评分</th><th scope="col">多阈值定位 %</th><th scope="col">事件 F1 %</th><th scope="col">误报数</th></tr></thead><tbody><tr><th scope="row">gpt-6.1-sol</th><td><strong>53.20</strong></td><td>55.67</td><td>83.33</td><td>40.29</td><td>50.00</td></tr><tr><th scope="row">kimi-k3.1-pro</th><td><strong>37.64</strong></td><td>41.30</td><td>53.33</td><td>30.92</td><td>31.00</td></tr></tbody></table></div>
 <details id="scoring-method">
-<summary><strong>评分方法</strong><span class="scoring-lead">六个目标等权。每份交付由 gpt-6.1-terra（high）单轮评分，共核对 400 条参考事件。</span></summary>
+<summary><strong>新版评分方法</strong><span class="scoring-lead">六个目标等权。程序定位占 30%，模型裁判结合程序证据核验的事件 F1 占 70%。</span></summary>
+<dl class="scoring-items"><div><dt>定位 · 30 分</dt><dd>比较预测和参考时间窗，在 0.50、0.70、0.80、0.90、0.95 五个 IoU 门槛上分别判命中。</dd></div><div><dt>事件 F1 · 70 分</dt><dd>沿用 Terra high 的原子事件命中判票，并对可从提交原文核验的误报加双倍惩罚。该目标 IoU 低于 0.50 时，事件分为 0。</dd></div></dl>
+</details>
+<p class="note">原运行的交付、轨迹和旧版判定证据保留供对照。 <a href="files/scoring-20261203.json">下载新版分数与权重 JSON</a></p>
+</div>
+<!-- dec03-regrade:end -->
+<details class="dec03-archive"><summary>历史评分与结果</summary>
+<!-- scoring-method:start -->
+<style>#historical-scoring-method {margin: 1rem 0 1.25rem; border: 1px solid #8795a655; border-radius: 12px; padding: 0.9rem 1rem; min-width: 0;}
+#historical-scoring-method > summary {cursor: pointer; color: inherit; line-height: 1.5;}
+#historical-scoring-method .scoring-lead {display: block; margin: 0.3rem 0 0; font-size: 0.93em; font-weight: normal;}
+#historical-scoring-method .scoring-items {margin: 0.75rem 0 0;}
+#historical-scoring-method .scoring-items > div {border-top: 1px solid #8795a655; padding: 0.6rem 0;}
+#historical-scoring-method dt {font-weight: 650;}
+#historical-scoring-method dt span {display: inline-block; margin-inline-start: 0.5rem; font-size: 0.88em; font-weight: 500;}
+#historical-scoring-method dd {margin: 0.25rem 0 0; line-height: 1.65; overflow-wrap: anywhere;}
+#historical-scoring-method .scoring-note {margin: 0.6rem 0 0; font-size: 0.92em; line-height: 1.65;}</style>
+<details id="historical-scoring-method">
+<summary><strong>旧版评分方法</strong><span class="scoring-lead">六个目标等权。每份交付由 gpt-6.1-terra（high）单轮评分，共核对 400 条参考事件。</span></summary>
 <dl class="scoring-items">
 <div><dt>场景检索 <span>模型裁判 · 前置判定</span></dt><dd>每个目标先核对提交片段是不是要求的场景。场景找错时，该目标的所有事件记 0。</dd></div>
 <div><dt>事件描述 <span>模型裁判 · 100</span></dt><dd>逐条判命中或未命中。画面项看动作和可见对象，纯音频项要求明确描述听到的对白、音乐或音效，音画协同项要求把局部画面触发与声音响应对应起来。每个目标算事件召回率，六个召回率的平均值乘 100。</dd></div>
@@ -33,6 +64,7 @@ permalink: /omniale/longfilm-caption/
 <div class="table-wrap"><table id="scores"><thead><tr><th>模型</th><th>得分</th><th>视觉覆盖</th><th>音频覆盖</th><th>音画关系</th><th>求解耗时</th></tr></thead><tbody><tr><td>gpt-6.1-sol</td><td class="num"><span class="score">55.67</span></td><td class="num">55.50</td><td class="num">68.16</td><td class="num">48.70</td><td class="num">54分35秒</td></tr><tr><td>kimi-k3.1-pro</td><td class="num"><span class="score">41.30</span></td><td class="num">42.18</td><td class="num">49.71</td><td class="num">35.48</td><td class="num">至少 37分47秒</td></tr></tbody></table></div><p class="note">分数均为百分制，同一份交付只评一次。Kimi原会话曾因运行进程丢失而恢复，首次运行没有完整结束计时；这里展示可核实的累计耗时下界。分项是各目标内覆盖率的等权平均，不直接相加得到总分。</p>
 <details class="card"><summary>六项委托的得分、定位与事件命中</summary><div class="table-wrap"><table><thead><tr><th>委托</th><th>gpt-6.1-sol</th><th>kimi-k3.1-pro</th></tr></thead><tbody><tr><td>CAP01 · 控制室电话</td><td><b>48.15</b><br><span class="note">12:38.6–13:08.4<br>13 / 27 事件</span></td><td><b>51.85</b><br><span class="note">12:35.0–13:23.0<br>14 / 27 事件</span></td></tr><tr><td>CAP02 · 酒吧中的冰块挑战</td><td><b>41.23</b><br><span class="note">24:18.4–25:39.5<br>47 / 114 事件</span></td><td><b>34.21</b><br><span class="note">24:11.0–25:39.8<br>39 / 114 事件</span></td></tr><tr><td>CAP03 · 唱片与居室蒙太奇</td><td><b>48.67</b><br><span class="note">36:21.0–37:51.7<br>55 / 113 事件</span></td><td><b>0.00</b><br><span class="note">49:45.0–50:42.0<br>0 / 113 事件</span></td></tr><tr><td>CAP04 · 厂房与查阅旧物的交叉剪辑</td><td><b>78.43</b><br><span class="note">40:01.0–41:25.2<br>40 / 51 事件</span></td><td><b>52.94</b><br><span class="note">40:02.0–41:25.0<br>27 / 51 事件</span></td></tr><tr><td>CAP05 · 镜子、头巾与纸饰</td><td><b>54.39</b><br><span class="note">51:06.5–52:40.1<br>31 / 57 事件</span></td><td><b>56.14</b><br><span class="note">51:05.0–52:42.5<br>32 / 57 事件</span></td></tr><tr><td>CAP06 · 林间行车与突变</td><td><b>63.16</b><br><span class="note">78:05.8–79:08.0<br>24 / 38 事件</span></td><td><b>52.63</b><br><span class="note">78:05.0–79:37.5<br>20 / 38 事件</span></td></tr></tbody></table></div></details>
 <h3>对白、音乐与音效的命中率</h3><div class="table-wrap"><table id="audio-hits"><thead><tr><th>模型</th><th>对白</th><th>音乐</th><th>音效</th></tr></thead><tbody><tr><td>gpt-6.1-sol</td><td class="num">27 / 56<span class="subrate">48.2%</span></td><td class="num">1 / 2<span class="subrate">50.0%</span></td><td class="num">38 / 52<span class="subrate">73.1%</span></td></tr><tr><td>kimi-k3.1-pro</td><td class="num">15 / 56<span class="subrate">26.8%</span></td><td class="num">0 / 2<span class="subrate">0.0%</span></td><td class="num">24 / 52<span class="subrate">46.2%</span></td></tr></tbody></table></div><p class="note">每格为命中数／事件总数及命中率，按六组场景汇总，属于单列统计，不改变主分权重。这里只衡量描述覆盖，不等同于纯听觉识别准确率。</p>
+</details>
 <h3 id="delivery">查看交付描述</h3><div class="toolbar"><label for="preview-choice">选择模型</label> <select id="preview-choice"><option value="sol">gpt-6.1-sol</option><option value="kimi">kimi-k3.1-pro</option></select><label for="delivery-scene">查看场景</label> <select id="delivery-scene"><option value="CAP01">CAP01 · 控制室电话</option><option value="CAP02">CAP02 · 酒吧中的冰块挑战</option><option value="CAP03">CAP03 · 唱片与居室蒙太奇</option><option value="CAP04">CAP04 · 厂房与查阅旧物的交叉剪辑</option><option value="CAP05">CAP05 · 镜子、头巾与纸饰</option><option value="CAP06">CAP06 · 林间行车与突变</option></select><a id="preview-open" href="previews/sol/index.html" target="_blank" rel="noopener">单独打开 →</a><button id="delivery-source" class="time-link" data-film-seek="758.6">跳到原片对应位置 →</button></div><iframe class="preview" id="preview" src="previews/sol/index.html" title="模型实际交付的音画描述" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe><p class="note">从模型原始JSON直接排版，文字内容不改写；可切换模型和场景。原始报告、JSON及证据文件保留在交付包中。</p></section>
 <section><h2 id="traces">三、运行轨迹</h2><p>两次运行都先做全片索引，再细查局部声音与画面。Sol额外调用本地音频描述模型；Kimi修复了CLAP参数后继续匹配声音标签。工具返回不等于识别正确，最后仍需要把结果落实到对应场景的描述。</p><div class="trace-cards"><article class="card trace-card"><h3>gpt-6.1-sol</h3><p>用本地声音描述模型和事件分类器补查音轨，六组场景均被裁判接受，但音画关系覆盖仍不足。</p><p class="note">感知工具：FFmpeg／OpenCV；faster-whisper；AST／AudioSet；本地 Qwen2.5-Omni-3B。</p><p class="note">87条可见命令；54分35秒。工具的用途、成功结果及失败恢复见过程总结。</p><div class="toolbar"><a href="traces.html?run=sol">阅读过程总结</a><a href="traces.html?run=sol&amp;view=key">查看22个关键节点</a><a href="traces.html?run=sol&amp;view=all">全部记录</a></div></article><article class="card trace-card"><h3>kimi-k3.1-pro</h3><p>修复CLAP调用后取得声音匹配结果；第三项检索到另一个设备场景，被裁判判为未命中。</p><p class="note">感知工具：FFmpeg／OpenCV；faster-whisper；AST／AudioSet；CLAP。</p><p class="note">60条可见命令；至少 37分47秒。工具的用途、成功结果及失败恢复见过程总结。</p><div class="toolbar"><a href="traces.html?run=kimi">阅读过程总结</a><a href="traces.html?run=kimi&amp;view=key">查看35个关键节点</a><a href="traces.html?run=kimi&amp;view=all">全部记录</a></div></article></div><p class="note">过程总结列出每个感知工具的用途、实际输出、失败恢复和原事件链接；关键步骤与全部记录保持原始顺序，不推测隐藏推理。</p></section>
 <section><h2 id="analysis">四、失败分析</h2><div class="find"><b>场景检索、细节覆盖与音画绑定是三个不同环节。</b>找到相似的设备场景不等于找对委托；获得声音标签也不保证写全细节。下面对照实际交付和单轮判票，说明差距发生在哪里。</div>

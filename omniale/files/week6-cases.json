@@ -271,20 +271,20 @@
       "title": "长片定稿脚本精准寻镜与成片制作",
       "desc": "根据42段定稿脚本，在79分钟电影中找回具体动作、道具和原声，完成中文字幕、中文配音、原声保留与精准音画剪辑。",
       "scores": {
-        "gpt-6.2-sol": 71.279,
-        "deepseek-v4.1-flash-1017": 62.7223
+        "DeepSeek V4.1 Flash": 52.7468,
+        "gpt-6.2-sol": 35.6486
       },
-      "score": "gpt-6.2-sol 71.279 · deepseek-v4.1-flash-1017 62.7223",
-      "max_model_score": 71.279,
-      "score_source": "longfilm-commentary-ncp/files/results.json",
-      "score_note": "v14_trapped_ncp_v2；正式采用对称多镜审计分，初评及保守审计保留于详情页。",
+      "score": "DeepSeek V4.1 Flash 52.7468 · gpt-6.2-sol 35.6486",
+      "max_model_score": 52.7468,
+      "score_source": "longfilm-commentary-ncp/files/scoring-20261203.json",
       "classification": {
         "week": "6",
         "domain": 1,
         "scenario": "定稿脚本驱动的电影精准寻镜与剪辑",
         "show_in_summary": true,
         "variant": false
-      }
+      },
+      "score_version": "commentary-v3-obj80-bin20-dualiou"
     },
     {
       "id": "targeted-meeting-anonymization",
@@ -315,18 +315,20 @@
       "cover": "code2av-vocal-mv.jpg",
       "desc": "给 Agent 90 秒独立人声及无时间戳歌词，自行分析调性和节拍、编写伴奏并混音，再用纯代码制作随歌曲发展的多场景叙事 MV。",
       "scores": {
-        "gpt-6.2-sol": 75.9025
+        "gpt-6.2-sol": 52.9739,
+        "Claude Opus 5.5": 49.1652
       },
-      "score": "gpt-6.2-sol 75.9025",
-      "max_model_score": 75.9025,
-      "score_source": "code2av-vocal-mv/files/results.json",
+      "score": "gpt-6.2-sol 52.9739 · Claude Opus 5.5 49.1652",
+      "max_model_score": 52.9739,
+      "score_source": "code2av-vocal-mv/files/scoring-20261203.json",
       "classification": {
         "week": "6",
         "domain": 4,
         "scenario": "干声编曲与叙事 MV",
         "show_in_summary": true,
         "variant": false
-      }
+      },
+      "score_version": "code2av-v2-reweighted80-binary16-lyrics"
     },
     {
       "id": "drum-av-repair",
@@ -387,20 +389,20 @@
       "title": "音视频编辑网页 · Atlas 旅行手账",
       "desc": "听懂中文录屏里的 17 条指令，在旅行手账站点上修改目标元素，落实三组撤回并保留其余交互。",
       "scores": {
-        "Sol 6.2": 65.58,
-        "DeepSeek V4.1 Flash": 56.45
+        "Sol 6.2": 59.87,
+        "DeepSeek V4.1 Flash": 22.68
       },
-      "score": "Sol 6.2 65.58 · DeepSeek V4.1 Flash 56.45",
-      "score_source": "omni2web-464/files/results.json",
-      "max_model_score": 65.58,
-      "score_policy": "initial",
+      "score": "Sol 6.2 59.87 · DeepSeek V4.1 Flash 22.68",
+      "score_source": "omni2web-464/files/scoring-20261203.json",
+      "max_model_score": 59.87,
       "classification": {
         "week": "6",
         "domain": 8,
         "scenario": "录屏驱动网页编辑",
         "show_in_summary": true,
         "variant": true
-      }
+      },
+      "score_version": "det-v2"
     },
     {
       "id": "music2mv-review-lazy",
@@ -409,20 +411,20 @@
       "title": "音乐 MV 审片 · The Lazy Song",
       "desc": "独立审看《The Lazy Song》的声画同步与镜头连续性，交付带时间码、证据和返修建议的问题清单。",
       "scores": {
-        "Sol 6.2": 76.92307692307693,
-        "DeepSeek V4.1 Flash": 40.0
+        "Sol 6.2": 43.13
       },
-      "score": "Sol 6.2 76.92307692307693 · DeepSeek V4.1 Flash 40.0",
-      "score_source": "music2mv-review-lazy/files/results.json",
-      "max_model_score": 76.92307692307693,
-      "score_policy": "initial",
+      "score": "Sol 6.2 43.13",
+      "score_source": "music2mv-review-lazy/files/scoring-20261203.json",
+      "max_model_score": 43.13,
       "classification": {
         "week": "6",
         "domain": 4,
         "scenario": "生成 MV 的声画与连续性核查",
         "show_in_summary": true,
         "variant": true
-      }
+      },
+      "score_version": "music2mv-v10.1-hungarian-text-judge",
+      "score_note": "v10 素材试跑，v10.1 评分。"
     },
     {
       "id": "piano-contact-ii",
@@ -860,12 +862,12 @@
       "cover": "dialect-subtitles-variant-c.jpg",
       "desc": "从24段真人方言视频识别语义，为六种方言制作准确、自然的普通话字幕，并交付保留原音画的可切换字幕成片。",
       "scores": {
-        "gpt-6.2-sol": 50.60714285714286
+        "gpt-6.2-sol": 40.52
       },
-      "score": "gpt-6.2-sol 50.60714285714286",
-      "max_model_score": 50.60714285714286,
-      "score_source": "dialect-subtitles-variant-c/files/results.json",
-      "score_version": "dialect-semantic-v0",
+      "score": "gpt-6.2-sol 40.52",
+      "max_model_score": 40.52,
+      "score_source": "dialect-subtitles-variant-c/files/scoring-20261203.json",
+      "score_version": "dialect-v3.1-av-gated-semantic",
       "material_version": "v2_variant_c",
       "classification": {
         "week": "6",
@@ -882,14 +884,13 @@
       "cover": "longfilm-commentary-scarlet-street.jpg",
       "desc": "根据定稿文稿从 101 分钟原片定位 42 段镜头，按指定顺序完成跨场景对照、中文配音和原声保留。",
       "scores": {
-        "gpt-6.2-sol": 73.0456
+        "gpt-6.2-sol": 57.1542
       },
-      "score": "gpt-6.2-sol 73.0456",
-      "max_model_score": 73.0456,
-      "score_source": "longfilm-commentary-scarlet-street/files/results.json",
-      "score_version": "commentary-v15v2-scarlet-ncp-hard-mult-CVQ-loc50-bin30-prod20",
+      "score": "gpt-6.2-sol 57.1542",
+      "max_model_score": 57.1542,
+      "score_source": "longfilm-commentary-scarlet-street/files/scoring-20261203.json",
+      "score_version": "commentary-v3-obj80-bin20-dualiou",
       "material_version": "v15_scarlet_street_ncp_v2",
-      "score_policy": "initial",
       "classification": {
         "week": "6",
         "domain": 1,

@@ -1,0 +1,38 @@
+{
+  "version": "det-v4",
+  "description": "按最终网页评分。定位 20%、修改落实 55%、修订 25%，加权后乘以无损系数。",
+  "method": [
+    [
+      "浏览器核验",
+      "22 项全部用 Playwright 断言。检查最终 DOM、计算样式和交互状态。"
+    ],
+    [
+      "改动和撤回",
+      "未撤回的目标需有可验证的实际改动。修订分受修改落实门控；未改页面的校准分为 0。"
+    ]
+  ],
+  "rows": [
+    {
+      "model": "gpt-6.1-sol",
+      "score": 40.59,
+      "prior": 62.1,
+      "note": "",
+      "metrics": {}
+    },
+    {
+      "model": "gpt-6-astra",
+      "score": 37.81,
+      "prior": 61.0,
+      "note": "",
+      "metrics": {}
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "score": 23.71,
+      "prior": 48.35,
+      "note": "",
+      "metrics": {}
+    }
+  ],
+  "historical": []
+}
