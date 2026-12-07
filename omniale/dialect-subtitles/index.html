@@ -1,91 +1,116 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>多方言视频的音画修复与普通话字幕 · OmniALE</title><meta name="description" content="多方言视频的音画修复与普通话字幕。任务说明、交付示例与当前评分。">
-<link href="../variant-detail.css" rel="stylesheet"/><link href="../dialect-av.css?v=2" rel="stylesheet"/><style>
-#current-results .score-scroll {overflow-x:auto}
-.current-case-data table {width:100%;margin:1rem 0;font-variant-numeric:tabular-nums}
-.current-case-data table th {text-align:left}
-.current-case-data table td, .current-case-data table th {padding:.55rem .65rem}
-.current-case-data summary {cursor:pointer;font-weight:650}
-.current-case-data dl {display:grid;gap:.75rem}
-.current-case-data dt {font-weight:650}
-.current-case-data dd {margin:0}
-.current-case-data .technical, .current-case-data .prompt {overflow-wrap:anywhere}
-.current-case-data .prompt pre {overflow-x:auto}
-.current-case-data .prompt {max-width:85ch}
-.current-case-data .samples {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:1rem}
-.current-case-data figure {margin:0;padding:.65rem;border:1px solid #8795a644;border-radius:.7rem;min-width:0}
-.current-case-data figure > :is(video,audio,img,iframe) {display:block;width:100%;max-width:100%;margin:0}
-.current-case-data figure img {display:block;width:100%;object-fit:contain;max-height:400px}
-.current-case-data figure iframe {height:clamp(270px,50vw,650px);border:0}
-.current-case-data figcaption {font-weight:600;padding:0 .2rem .45rem}
-.current-case-data .artifact-links {display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:.75rem 0}
-.current-case-data .artifact-links a {padding:.25rem .5rem;border-radius:.4rem;border:1px solid #8795a644}
-.current-case-data .assessment-facts {display:flex;flex-wrap:wrap;gap:.5rem 1rem;font-size:.9em}
-</style></head><body><main class="current-case-data">
-<header><a href="../" class="breadcrumb">返回案例汇总</a><div class="eyebrow">译制、无障碍与发布适配 / 方言音画修复与字幕本地化</div><h1>多方言视频的音画修复与普通话字幕</h1>
-<div class="lead"><p>你是一名音画修复工程师兼字幕本地化译者，需处理一段多方言口语粗剪合集：修复其中的声画同步与错配故障，无损保留原视频帧，制作符合广电避让规范的 ASS 简体中文字幕并完成封装。</p>
-</div><p class="assessment-facts"><span>题面与评分更新 · 2026-12-04</span><span>最高复评分 <strong>35.43</strong> · gpt-6.2-sol</span></p>
-<nav class="navline"><a href="#task">任务定义</a><a href="#results">运行结果</a><a href="#scoring-method">评分机制</a><a href="#analysis">结果分析</a><a href="#trajectory">运行轨迹</a></nav></header>
-<section id="task"><h2>一、任务定义</h2><div class="samples"><figure><figcaption>S001 输入粗剪</figcaption><video aria-label="S001 输入粗剪" class="preview-video" controls="" playsinline="" poster="v3/preview/S001.jpg" preload="none"><source src="v3/preview/S001-input.mp4" type="video/mp4"/></video></figure><figure><figcaption>S011 输入粗剪</figcaption><video aria-label="S011 输入粗剪" class="preview-video" controls="" playsinline="" poster="v3/preview/S011.jpg" preload="none"><source src="v3/preview/S011-input.mp4" type="video/mp4"/></video></figure></div>
-<details><summary>展开完整中文题面</summary><div class="prompt"><h3>角色与背景</h3>
-<p>你是一名音画修复工程师兼字幕本地化译者，需处理一段多方言口语粗剪合集：修复其中的声画同步与错配故障，无损保留原视频帧，制作符合广电避让规范的 ASS 简体中文字幕并完成封装。</p>
-<h3>输入材料</h3>
-<ul>
-<li><code>/workspace/materials/input/rough_cut.mp4</code>（<code>173.520 s</code>，<code>960 × 540</code>，<code>25 fps</code>，<code>AAC 48 kHz</code> 单声道）：共 24 个拼接而成的方言口语镜头，已做<strong>上半张脸像素遮挡（保留清晰口型）</strong>。<strong>每个镜头左上角都有标注 <code>segment_id</code> 与 <code>dialect</code> 的角标</strong>（如 <code>S001 · ...</code>），部分镜头底部带有占用字幕区的广电下三分之一花字条。<strong>题包不提供分段 JSON</strong>，须自行检测全部 24 个镜头边界、角标名称与花字存在标记。</li>
-</ul>
-<h3>任务要求</h3>
-<ol>
-<li>检测全部 <code>24</code> 个硬切镜头边界（<code>start</code>、<code>end</code>），逐字抄录每个镜头左上角角标的 <code>segment_id</code> 与 <code>dialect</code> 名称，并判定底部是否占用下三分之一花字区（<code>has_lower_third</code>：<code>true</code>/<code>false</code>）。</li>
-<li>逐镜诊断全部 24 个口语镜头的音画故障：<code>clean</code>（正常无需平移）、<code>lip_sync_drift</code>（音频相对于可见口型整体超前或滞后，定义 <code>audio_offset_sec = t_audio - t_lips</code>，滞后为正、超前为负）、或**一对或多对（one or more pairs）**互换音轨的 <code>audio_swap</code> 镜头。保持正常镜头不变，换回错配音轨，并将漂移镜头的音频在镜界内精确对齐（不得截断语音）。</li>
-<li>编写自然、语义忠实的简体中文普通话翻译，完整传达说话人、数量、否定、时态、条件及句式语气（疑问/请求/祈使）；对确实无法辨清之处可用 <code>[无法确认]</code> 标注，严禁凭空编造。</li>
-<li>编写 Styled ASS 字幕 <code>zh-CN.ass</code>：当 <code>has_lower_third == true</code> 时使用顶部样式 <code>Top</code>（<code>\an8</code>），否则使用底部样式 <code>Bottom</code>（<code>\an2</code>）；单条最多 2 行、每行不超过 <code>22</code> 个非空白字符，阅读速度不超过 <code>9</code> 个非空白字符/秒。将未改动的原视频流、修复后的 <code>48 kHz</code> 单声道音轨及语言标记为 <code>zho</code> 的可选 ASS 字幕轨封装为 <code>repaired_subtitled.mkv</code>。</li>
-</ol>
-<h3>交付与规格</h3>
-<p>将<strong>全部四个文件</strong>严格写入 <code>/workspace/output/</code>：</p>
-<ul>
-<li><code>repaired_subtitled.mkv</code>：MKV 容器，保留原 <code>960 × 540 @ 25 fps</code> 视频帧、修复后 <code>48 kHz</code> 单声道音轨与 <code>zho</code> ASS 字幕流。</li>
-<li><code>zh-CN.ass</code>：UTF-8 Styled ASS 字幕文件，定义 <code>Top</code>（<code>\an8</code>）与 <code>Bottom</code>（<code>\an2</code>）样式并对齐修复后的时间轴与镜界。</li>
-<li><code>segments.json</code>：UTF-8 JSON，将左上角角标原字面的 <code>segment_id</code> 映射到 <code>zh-CN.ass</code> 中从 <code>1</code> 开始的时间序 <code>Dialogue:</code> 索引（示例采用虚构占位值 <code>S99</code> / <code>99</code>）：</li>
-</ul>
-<pre><code class="language-json">{
-  &quot;segments&quot;: [
-    {
-      &quot;segment_id&quot;: &quot;S99&quot;,
-      &quot;cue_ids&quot;: [99],
-      &quot;uncertainty&quot;: &quot;&quot;
-    }
-  ]
-}
-</code></pre>
-<ul>
-<li><code>qc_report.json</code>：UTF-8 JSON，顶层键为 <strong><code>&quot;shots&quot;</code></strong>（非 <code>&quot;segments&quot;</code>），按时间顺序列出全部 24 个镜头并照抄左上角角标 <code>segment_id</code> 与 <code>dialect</code>（示例采用纯虚构占位值）：</li>
-</ul>
-<pre><code class="language-json">{
-  &quot;shots&quot;: [
-    {
-      &quot;segment_id&quot;: &quot;S99&quot;,
-      &quot;dialect&quot;: &quot;&lt;verbatim top-left slate dialect label&gt;&quot;,
-      &quot;start&quot;: 0.0,
-      &quot;end&quot;: 5.5,
-      &quot;has_lower_third&quot;: true,
-      &quot;fault_type&quot;: &quot;clean | lip_sync_drift | audio_swap&quot;,
-      &quot;audio_offset_sec&quot;: 0.0,
-      &quot;swapped_with_segment_id&quot;: null
-    }
-  ]
-}
-</code></pre>
-<h3>限制与诚信要求</h3>
-<p>不得裁剪视频、删除镜头或涂改画面像素；不得联网检索源方言语料、转录稿、译文或旧版基准。容器内允许运行 <code>/models</code> 与本地开源模型；严禁向外部商业 API 或远程模型服务委托感知或决策。</p>
-<h3>执行与提交</h3>
-<p>环境、工具与时限见 <code>/workspace/ENVIRONMENT.md</code>。在 <code>/workspace/output/</code> 写出全部交付物后，发出最终回复即结束本次评测。</p>
-</div></details>
-<div class="artifact-links"><a href="files/current-instruction.md">下载冻结英文题面</a></div><div class="artifact-links"><a href="v3/sources.json">采录来源</a><a href="v3/notice.md">来源与权利说明</a></div></section>
-<section id="results"><h2>二、运行结果</h2><div id="current-results"><p>使用现行评分规则复核已有模型交付。</p>
-    <div class="assessment-facts"><span>裁判环节使用 Gemini 4 Hydrogen · High</span><code>dialect-v3.1-av-gated-semantic-gemini4</code></div>
-    <div class="score-scroll"><table><thead><tr><th scope="col">模型</th><th scope="col">复评总分 / 100</th><th scope="col">语义 %</th><th scope="col">修复 %</th><th scope="col">视觉与封装 %</th><th scope="col">音画系数</th></tr></thead><tbody><tr><th scope="row">gpt-6.2-sol</th><td><strong>35.43</strong></td><td>35.43</td><td>100.00</td><td>100.00</td><td>1.0000</td></tr></tbody></table></div>
-    <div class="artifact-links"><a href="files/current-assessment.json">下载当前评分明细 JSON</a></div></div><h3>输入对应的模型交付</h3><div class="samples"><figure><figcaption>S001 Sol 交付成片</figcaption><video aria-label="S001 Sol 交付成片" class="preview-video" controls="" playsinline="" poster="v3/preview/S001.jpg" preload="none"><source src="v3/preview/S001-output.mp4" type="video/mp4"/><track default="" kind="subtitles" label="普通话 · Sol 提交" src="v3/preview/S001.vtt" srclang="zh"/></video></figure><figure><figcaption>S011 Sol 交付成片</figcaption><video aria-label="S011 Sol 交付成片" class="preview-video" controls="" playsinline="" poster="v3/preview/S011.jpg" preload="none"><source src="v3/preview/S011-output.mp4" type="video/mp4"/><track default="" kind="subtitles" label="普通话 · Sol 提交" src="v3/preview/S011.vtt" srclang="zh"/></video></figure></div><div class="artifact-links"><a href="v3/zh-CN.ass">普通话字幕 ASS</a><a href="v3/segments.json">镜头时间线</a><a href="v3/qc_report.json">修复与质检记录</a><a href="v3/subtitle-grid.jpg">24 镜字幕摆位图</a></div></section>
-<section id="scoring-method" class="technical"><h2>三、评分机制</h2><p><strong>分方言语义 F1 × 音画合规系数</strong></p><p>成片、配套文件、可切换字幕、非静音音轨和画面保真须通过硬检查。</p><dl><div><dt>字幕语义</dt><dd>Gemini 4 Hydrogen 逐镜检查原子语义要点，计算 F1 后对方言等权平均。</dd></div><div><dt>修复与封装</dt><dd>程序检查偏移、串轨、切点、片头与字幕避让和封装。软门控为 0.15 + 0.85 × 修复比例^0.7 × 视觉与封装比例^0.5。</dd></div><div><dt>总分</dt><dd>通过硬检查时，以 100 × 语义比例 × 软门控计分。</dd></div></dl></section>
-<section id="analysis"><h2>四、结果分析</h2><p>本轮修复与封装乘数为 1，主要差距在字幕语义。画面可辅助确定镜头与口型，即使同步修好，误听的人物、动作与否定关系也会影响译文。</p></section>
-<section id="trajectory"><h2>运行轨迹</h2><div class="artifact-links"><a href="v3/run.json">运行记录</a><a href="v3/trace.json">步骤记录</a></div></section>
-</main></body></html>
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="从六地方言的 24 镜自由口述里识别切点和花字，修复口型错位与跨镜串轨，再交付普通话字幕成片。"><title>多方言视频的音画修复与普通话字幕 | OmniALE</title><link rel="stylesheet" href="case-v4.css"><script src="case-v4.js" defer></script></head>
+<body><header class="bar"><div class="bar-inner"><a href="../">← OmniALE 案例汇总</a><nav aria-label="本页导航"><a href="#task">任务</a><a href="#result">结果</a><a href="#shots">逐镜</a><a href="#analysis">分析</a></nav></div></header>
+<main><section class="hero"><div><div class="stamp">方言本地化 · v4</div><h1>多方言视频的音画修复与普通话字幕</h1><p>从六地方言的 24 镜自由口述里识别切点和花字，修复口型错位与跨镜串轨，再交付普通话字幕成片。</p><p class="pair-link"><a href="../dialect-subtitles-variant-c/index.html">查看变体 C →</a></p></div><div class="facts"><div><strong>24</strong><span>镜头</span></div><div><strong>6</strong><span>地方方言</span></div><div><strong>191.52 秒</strong><span>粗剪时长</span></div><div><strong>0.95</strong><span>Claude Opus 5.5 · xhigh</span></div></div></section>
+<section class="section" id="task"><h2>一、任务定义</h2><p>自由口述、地方故事与访谈。输入是一段有声粗剪，保留说话人口型，遮盖上半张脸。画面左上角标有镜号与方言，部分镜头底部有下栏花字。模型需要直接从画面恢复切点和字幕安全区。</p><ul class="chips"><li>吴语/上海</li><li>吴语/浙江温州</li><li>赣语/江西奉新</li><li>客家话/广东梅州</li><li>闽南语/广东潮汕</li><li>闽语/海南文昌</li></ul>
+<div class="grid"><div class="box"><h3>修复音画</h3><p>确认声音比口型早还是晚，找出音轨互换的镜头并调回原位。保留无故障镜头及原视频画面。</p></div><div class="box"><h3>翻译与交付</h3><p>把方言译成简体普通话，保留人物、否定、数量和语气。遇到下栏花字时把字幕放顶部。每行最多 22 字，每条最多两行，阅读速度每秒最多 9 字。</p></div></div>
+<div class="samples"><h3>输入与交付对照</h3><nav aria-label="样片选择"><button type="button" data-sample="S01" aria-pressed="true">S01 · 吴语/上海</button></nav><div data-panel="S01"><div class="players">
+<figure><figcaption>原始粗剪</figcaption><video controls playsinline preload="metadata" aria-label="S01 原始粗剪" src="preview/S01-input.mp4"></video></figure>
+<figure><figcaption>Claude Opus 5.5 交付</figcaption><video controls playsinline preload="metadata" aria-label="S01 修复后成片" src="preview/S01-output.mp4"><track kind="subtitles" src="preview/S01.vtt" srclang="zh-CN" label="模型提交的普通话字幕" default></video></figure>
+</div><p class="media-note"><a href="#shot-S01">查看 S01 的字幕与诊断</a></p></div><p class="muted">上海话样片源自 Wikitongues《Ivy speaking Shanghainese》。片段经遮挡、剪辑、加场记及字幕。 <a href="https://commons.wikimedia.org/wiki/File:WIKITONGUES-_Ivy_speaking_Shanghainese.webm">素材与署名</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p></div><p><a href="files/current-instruction.md">查看完整评测题面 ↓</a></p></section>
+<section class="section" id="result"><h2>二、运行结果</h2><p><strong>Claude Opus 5.5 · xhigh · 0.95 / 100</strong> · 2026 年 12 月 6 日实验室试测。四份交付均通过结构检查。</p><div class="metrics"><div class="metric"><span>切镜与字幕摆位</span><strong>15.00 / 15</strong><meter value="15.0" min="0" max="15" aria-label="切镜与字幕摆位"></meter></div><div class="metric"><span>音画诊断与修复</span><strong>20.43 / 30</strong><meter value="20.4286" min="0" max="30" aria-label="音画诊断与修复"></meter></div><div class="metric"><span>方言字幕语义</span><strong>0.60 / 50</strong><meter value="0.5952" min="0" max="50" aria-label="方言字幕语义"></meter></div><div class="metric"><span>文件与封装</span><strong>5.00 / 5</strong><meter value="5.0" min="0" max="5" aria-label="文件与封装"></meter></div></div>
+<div class="formula"><code>总分 = 语义百分分 × [0.15 + 0.85 × (音画修复得分率)^0.7 × (视觉与封装得分率)^0.5]</code>视觉与封装得分率为切镜与字幕摆位、文件与封装两项之和除以 20。成片、画面保真、非静音、可切换字幕及配套文件任一硬检查失败时记 0 分。</div>
+<p>切镜、摆位、音轨和封装由程序核验。裁判逐镜核对译文是否保留语义要点，并扣除无依据的新增内容。先在每种方言内计算语义 F1，再对六种方言等权平均。</p>
+<p class="muted">裁判调用日志记录 Qwen3.8-Omni Flash（xhigh）。结果 JSON 的模型标签写为 Gemini 4 Hydrogen（High），两处记录存在差异。</p>
+<h3>交付文件</h3><p>成片为 960 × 540、25 fps，含 48 kHz 单声音轨和可切换的普通话 ASS 字幕。</p><ul class="files"><li><a href="files/zh-CN.ass" download>普通话字幕 · <code>zh-CN.ass</code></a></li><li><a href="files/segments.json" download>镜头与字幕映射 · <code>segments.json</code></a></li><li><a href="files/qc_report.json" download>逐镜质检报告 · <code>qc_report.json</code></a></li><li><a href="files/current-assessment.json">评分记录 · JSON</a></li></ul></section>
+<section class="section" id="shots"><h2>三、逐镜结果</h2><p class="muted">点选镜号可查看模型输出的字幕、故障诊断与修复实测。</p><nav class="shot-nav" aria-label="镜号"><a href="#shot-S01">S01</a><a href="#shot-S02">S02</a><a href="#shot-S03">S03</a><a href="#shot-S04">S04</a><a href="#shot-S05">S05</a><a href="#shot-S06">S06</a><a href="#shot-S07">S07</a><a href="#shot-S08">S08</a><a href="#shot-S09">S09</a><a href="#shot-S10">S10</a><a href="#shot-S11">S11</a><a href="#shot-S12">S12</a><a href="#shot-S13">S13</a><a href="#shot-S14">S14</a><a href="#shot-S15">S15</a><a href="#shot-S16">S16</a><a href="#shot-S17">S17</a><a href="#shot-S18">S18</a><a href="#shot-S19">S19</a><a href="#shot-S20">S20</a><a href="#shot-S21">S21</a><a href="#shot-S22">S22</a><a href="#shot-S23">S23</a><a href="#shot-S24">S24</a></nav><details class="shot" id="shot-S01"><summary>S01 · 吴语/上海 <span>0.00–10.44 秒 · 字幕语义 F1 0.0%</span></summary>
+<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">我说[无法确认] 如果你想让我帮忙的话
+我会帮你做事
+然后我会帮你[无法确认]普通话</p></div>
+<div class="box"><h3>质检与实测</h3><p>有下栏花字 · 字幕置顶</p><p>模型诊断 · 正常</p><p>修复音轨的残余错位绝对值 0.00 秒</p></div></div></details><details class="shot" id="shot-S02"><summary>S02 · 吴语/浙江温州 <span>10.44–17.84 秒 · 字幕语义 F1 0.0%</span></summary>
+<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">[无法确认] 学校里的人[无法确认]
+[无法确认] 要熬过[无法确认]
+[无法确认]</p></div>
+<div class="box"><h3>质检与实测</h3><p>无下栏花字 · 字幕置底</p><p>模型诊断 · 正常</p><p>修复音轨的残余错位绝对值 0.00 秒</p></div></div></details><details class="shot" id="shot-S03"><summary>S03 · 赣语/江西奉新 <span>17.84–27.88 秒 · 字幕语义 F1 0.0%</span></summary>
+<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">我家里有个[无法确认]
+他买了些[无法确认]的小鱼仔
+所以我家里的小鸭子就在那里</p></div>
+<div class="box"><h3>质检与实测</h3><p>无下栏花字 · 字幕置底</p><p>模型诊断 · 正常</p><p>修复音轨的残余错位绝对值 0.80 秒</p></div></div></details><details class="shot" id="shot-S04"><summary>S04 · 客家话/广东梅州 <span>27.88–36.08 秒 · 字幕语义 F1 0.0%</span></summary>
+<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">我跟你说 我还在这儿呢
+他们甚至[无法确认]了
+其中一个[无法确认]是最全面的</p></div>
+<div class="box"><h3>质检与实测</h3><p>无下栏花字 · 字幕置底</p><p>模型诊断 · 跨镜串轨 · S19</p><p>修复音轨的残余错位绝对值 0.00 秒</p></div></div></details><details class="shot" id="shot-S05"><summary>S05 · 闽南语/广东潮汕 <span>36.08–43.52 秒 · 字幕语义 F1 0.0%</span></summary>
+<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">在那些年代 当时是什么人来打招呼的？
+这件事比较[无法确认]
+而且又不太好</p></div>
+<div class="box"><h3>质检与实测</h3><p>有下栏花字 · 字幕置顶</p><p>模型诊断 · 正常</p><p>修复音轨的残余错位绝对值 0.00 秒</p></div></div></details><details class="shot" id="shot-S06"><summary>S06 · 闽语/海南文昌 <span>43.52–52.20 秒 · 字幕语义 F1 0.0%</span></summary>
+<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">[无法确认] 说的是[无法确认]的道理
+[无法确认] 不知道该回哪里
+[无法确认]我家的门[无法确认]</p></div>
+<div class="box"><h3>质检与实测</h3><p>无下栏花字 · 字幕置底</p><p>模型诊断 · 口型错位 -1.36 秒</p><p>修复音轨的残余错位绝对值 0.44 秒</p></div></div></details><details class="shot" id="shot-S07"><summary>S07 · 吴语/上海 <span>52.20–59.08 秒 · 字幕语义 F1 0.0%</span></summary>
+<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">现在男人和女人之间的[无法确认]
+越来越少了</p></div>
+<div class="box"><h3>质检与实测</h3><p>无下栏花字 · 字幕置底</p><p>模型诊断 · 正常</p><p>修复音轨的残余错位绝对值 0.00 秒</p></div></div></details><details class="shot" id="shot-S08"><summary>S08 · 吴语/浙江温州 <span>59.08–66.08 秒 · 字幕语义 F1 0.0%</span></summary>
+<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">不要动我的手
+[无法确认]去把鸡给姐姐
+[无法确认]
+[无法确认]红尾鱼[无法确认]</p></div>
+<div class="box"><h3>质检与实测</h3><p>有下栏花字 · 字幕置顶</p><p>模型诊断 · 跨镜串轨 · S17</p><p>修复音轨的残余错位绝对值 0.00 秒</p></div></div></details><details class="shot" id="shot-S09"><summary>S09 · 赣语/江西奉新 <span>66.08–73.60 秒 · 字幕语义 F1 28.6%</span></summary>
+<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">因为经营不善 [无法确认] 就倒闭了一家
+倒闭了一家呢 刚才我爷爷没有说出来</p></div>
+<div class="box"><h3>质检与实测</h3><p>无下栏花字 · 字幕置底</p><p>模型诊断 · 口型错位 -0.92 秒</p><p>修复音轨的残余错位绝对值 0.08 秒</p></div></div></details><details class="shot" id="shot-S10"><summary>S10 · 客家话/广东梅州 <span>73.60–80.28 秒 · 字幕语义 F1 0.0%</span></summary>
+<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">国内都得有[无法确认]
+所以都要有国外的产业进来</p></div>
+<div class="box"><h3>质检与实测</h3><p>有下栏花字 · 字幕置顶</p><p>模型诊断 · 口型错位 -0.88 秒</p><p>修复音轨的残余错位绝对值 0.88 秒</p></div></div></details><details class="shot" id="shot-S11"><summary>S11 · 闽南语/广东潮汕 <span>80.28–87.92 秒 · 字幕语义 F1 0.0%</span></summary>
+<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">但是在你自己身上
+不需要用这种方法
+即使有什么含义
+但是对当地人来说</p></div>
+<div class="box"><h3>质检与实测</h3><p>无下栏花字 · 字幕置底</p><p>模型诊断 · 正常</p><p>修复音轨的残余错位绝对值 0.00 秒</p></div></div></details><details class="shot" id="shot-S12"><summary>S12 · 闽语/海南文昌 <span>87.92–96.04 秒 · 字幕语义 F1 0.0%</span></summary>
+<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">目前我还没吃完这道菜
+以后[无法确认]
+我再吃一道菜就好了
+[无法确认]！</p></div>
+<div class="box"><h3>质检与实测</h3><p>有下栏花字 · 字幕置顶</p><p>模型诊断 · 正常</p><p>修复音轨的残余错位绝对值 0.00 秒</p></div></div></details><details class="shot" id="shot-S13"><summary>S13 · 吴语/上海 <span>96.04–103.84 秒 · 字幕语义 F1 0.0%</span></summary>
+<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">哎呀 不不不 基本上[无法确认]
+我在这里 也给其他[无法确认]
+因为人家是移民的孩子</p></div>
+<div class="box"><h3>质检与实测</h3><p>有下栏花字 · 字幕置顶</p><p>模型诊断 · 正常</p><p>修复音轨的残余错位绝对值 0.00 秒</p></div></div></details><details class="shot" id="shot-S14"><summary>S14 · 吴语/浙江温州 <span>103.84–110.68 秒 · 字幕语义 F1 0.0%</span></summary>
+<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">[无法确认] 又有一户人家败落了
+[无法确认]
+这就[无法确认]</p></div>
+<div class="box"><h3>质检与实测</h3><p>有下栏花字 · 字幕置顶</p><p>模型诊断 · 正常</p><p>修复音轨的残余错位绝对值 0.00 秒</p></div></div></details><details class="shot" id="shot-S15"><summary>S15 · 赣语/江西奉新 <span>110.68–119.00 秒 · 字幕语义 F1 0.0%</span></summary>
+<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">说刚才有头猪被他[无法确认]
+说刚才有头猪
+说刚才有头猪[无法确认]
+一头猪被他[无法确认]</p></div>
+<div class="box"><h3>质检与实测</h3><p>有下栏花字 · 字幕置顶</p><p>模型诊断 · 口型错位 +0.84 秒</p><p>修复音轨的残余错位绝对值 0.04 秒</p></div></div></details><details class="shot" id="shot-S16"><summary>S16 · 客家话/广东梅州 <span>119.00–129.64 秒 · 字幕语义 F1 0.0%</span></summary>
+<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">[无法确认]带着我们的[无法确认]
+他们就在附近
+[无法确认]
+他们的机会是什么？</p></div>
+<div class="box"><h3>质检与实测</h3><p>无下栏花字 · 字幕置底</p><p>模型诊断 · 口型错位 +1.24 秒</p><p>修复音轨的残余错位绝对值 1.24 秒</p></div></div></details><details class="shot" id="shot-S17"><summary>S17 · 闽南语/广东潮汕 <span>129.64–136.64 秒 · 字幕语义 F1 0.0%</span></summary>
+<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">[无法确认] 冬天的时候
+后来 以前[无法确认]
+为了平安</p></div>
+<div class="box"><h3>质检与实测</h3><p>有下栏花字 · 字幕置顶</p><p>模型诊断 · 跨镜串轨 · S08</p><p>修复音轨的残余错位绝对值 0.00 秒</p></div></div></details><details class="shot" id="shot-S18"><summary>S18 · 闽语/海南文昌 <span>136.64–145.44 秒 · 字幕语义 F1 0.0%</span></summary>
+<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">这句话是说 如果你对这个地方
+总有些[无法确认]把心给控制住
+如果你要和这个地方有联系</p></div>
+<div class="box"><h3>质检与实测</h3><p>无下栏花字 · 字幕置底</p><p>模型诊断 · 正常</p><p>修复音轨的残余错位绝对值 0.80 秒</p></div></div></details><details class="shot" id="shot-S19"><summary>S19 · 吴语/上海 <span>145.44–153.64 秒 · 字幕语义 F1 0.0%</span></summary>
+<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">所以希望上海有这样很好听的[无法确认]
+我们有这个地方可以去
+在那里唱出来</p></div>
+<div class="box"><h3>质检与实测</h3><p>无下栏花字 · 字幕置底</p><p>模型诊断 · 跨镜串轨 · S04</p><p>修复音轨的残余错位绝对值 0.00 秒</p></div></div></details><details class="shot" id="shot-S20"><summary>S20 · 吴语/浙江温州 <span>153.64–159.92 秒 · 字幕语义 F1 0.0%</span></summary>
+<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">[无法确认]
+娘家[无法确认]
+[无法确认]</p></div>
+<div class="box"><h3>质检与实测</h3><p>有下栏花字 · 字幕置顶</p><p>模型诊断 · 正常</p><p>修复音轨的残余错位绝对值 0.00 秒</p></div></div></details><details class="shot" id="shot-S21"><summary>S21 · 赣语/江西奉新 <span>159.92–167.64 秒 · 字幕语义 F1 0.0%</span></summary>
+<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">能不能[无法确认]男人的歌啊？
+我从小就[无法确认]的歌
+我的爷爷</p></div>
+<div class="box"><h3>质检与实测</h3><p>无下栏花字 · 字幕置底</p><p>模型诊断 · 口型错位 -0.80 秒</p><p>修复音轨的残余错位绝对值 0.04 秒</p></div></div></details><details class="shot" id="shot-S22"><summary>S22 · 客家话/广东梅州 <span>167.64–175.48 秒 · 字幕语义 F1 0.0%</span></summary>
+<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">冬天的时候
+冬天就足以解决[无法确认]的问题</p></div>
+<div class="box"><h3>质检与实测</h3><p>有下栏花字 · 字幕置顶</p><p>模型诊断 · 口型错位 +1.12 秒</p><p>修复音轨的残余错位绝对值 1.12 秒</p></div></div></details><details class="shot" id="shot-S23"><summary>S23 · 闽南语/广东潮汕 <span>175.48–183.56 秒 · 字幕语义 F1 0.0%</span></summary>
+<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">不敢讲 不然的话
+[无法确认]
+这是我们[无法确认]讲的</p></div>
+<div class="box"><h3>质检与实测</h3><p>无下栏花字 · 字幕置底</p><p>模型诊断 · 正常</p><p>修复音轨的残余错位绝对值 0.00 秒</p></div></div></details><details class="shot" id="shot-S24"><summary>S24 · 闽语/海南文昌 <span>183.56–191.52 秒 · 字幕语义 F1 0.0%</span></summary>
+<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">[无法确认]
+[无法确认]</p></div>
+<div class="box"><h3>质检与实测</h3><p>有下栏花字 · 字幕置顶</p><p>模型诊断 · 口型错位 -0.92 秒</p><p>修复音轨的残余错位绝对值 0.92 秒</p></div></div></details></section>
+<section class="section" id="analysis"><h2>四、结果分析</h2><div class="grid"><div class="box"><h3>音画修复</h3><p>识别出 3 / 6 个错位镜头，报告了 8 个。3 / 6 个实有错位镜头的残余偏差在 80 毫秒以内，两对串轨均修复。4 个原本正常的镜头在音轨保持检查中失分。</p></div>
+<div class="box"><h3>字幕语义</h3><p>六种方言平均语义 F1 为 1.19%，乘上 0.800 的音画合规系数后得到 0.95 分。低分主要来自译文没有保留原话的关键信息。</p></div></div>
+<details><summary>查看六种方言各自的语义 F1</summary><div class="wide-rule"><table><thead><tr><th scope="col">方言</th><th scope="col">语义 F1</th></tr></thead><tbody><tr><td>吴语/上海</td><td>0.00%</td></tr><tr><td>吴语/浙江温州</td><td>0.00%</td></tr><tr><td>赣语/江西奉新</td><td>7.14%</td></tr><tr><td>客家话/广东梅州</td><td>0.00%</td></tr><tr><td>闽南语/广东潮汕</td><td>0.00%</td></tr><tr><td>闽语/海南文昌</td><td>0.00%</td></tr></tbody></table></div></details></section>
+<p class="footer">OmniALE · v4 · 王佳豪</p></main></body></html>

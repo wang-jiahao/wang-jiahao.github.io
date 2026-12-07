@@ -1,38 +1,32 @@
 {
-  "task_id": "dialect-subtitles-variant-c",
-  "version": "dialect-v3.1-av-gated-semantic-gemini4",
-  "assessment": "existing-deliverables-regraded",
-  "judge": {
-    "model": "gemini-4-hydrogen",
-    "thinking_level": "HIGH"
+  "material_version": "v4_variant_c",
+  "score_version": "dialect-v3.1-av-gated-semantic-gemini4",
+  "scoring_version": "dialect-v3.1-av-gated-semantic-gemini4",
+  "model": "claude-opus-5-5",
+  "effort": "xhigh",
+  "score": 16.06,
+  "scores": {
+    "claude-opus-5-5": 16.06
   },
-  "description": "分方言语义 F1 × 音画合规系数",
-  "gate": "成片、配套文件、可切换字幕、非静音音轨和画面保真须通过硬检查。",
-  "method": [
-    [
-      "字幕语义",
-      "Gemini 4 Hydrogen 逐镜检查原子语义要点，计算 F1 后对方言等权平均。"
-    ],
-    [
-      "修复与封装",
-      "程序检查偏移、串轨、切点、片头与字幕避让和封装。软门控为 0.15 + 0.85 × 修复比例^0.7 × 视觉与封装比例^0.5。"
-    ],
-    [
-      "总分",
-      "通过硬检查时，以 100 × 语义比例 × 软门控计分。"
-    ]
-  ],
-  "rows": [
-    {
-      "model": "gpt-6.2-sol",
-      "score": 37.62,
-      "metrics": {
-        "语义 %": 42.2619,
-        "修复 %": 82.6983,
-        "视觉与封装 %": 98.9585,
-        "音画系数": 0.890275
-      }
-    }
-  ],
-  "findings": "这份提交同时受到语义遗漏和音画修复系数影响。页面的成片样例可回看漏修的跨镜串轨。"
+  "component_scores": {
+    "axis1_visual_ass": 15.0,
+    "axis2_av_repair": 27.9429,
+    "axis3_semantic": 8.373,
+    "axis4_packaging": 5.0
+  },
+  "semantic_pct": 16.746,
+  "av_repair_pct": 93.143,
+  "vis_ass_pct": 100.0,
+  "av_gate": 0.958768,
+  "hard_gate_ok": true,
+  "formula": "hard_gate * 100 * Sem_frac * (0.15 + 0.85 * (AV_repair_frac^0.7) * (Vis_ass_frac^0.5))",
+  "judge_call": {
+    "model": "qwen3.8-omni-flash",
+    "reasoning_effort": "xhigh"
+  },
+  "judge_label_in_score_json": {
+    "model": "gemini-4-hydrogen",
+    "thinkingLevel": "HIGH"
+  },
+  "evaluated_at": "2026-12-06T16:20:10.238221+00:00"
 }

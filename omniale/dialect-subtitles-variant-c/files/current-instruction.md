@@ -1,10 +1,10 @@
 ## Role & Background
 
-You are an AV restoration engineer and subtitle localizer processing a six-dialect compilation. The rough-cut capture contains corrupted audio-visual sync and onscreen graphics; repair the master audio, preserve original video frames, and produce broadcast-compliant Styled ASS Simplified Chinese subtitles.
+You are an AV restoration engineer and subtitle localizer processing a multi-dialect spoken compilation. The rough-cut capture contains corrupted audio-visual sync and onscreen graphics; repair the master audio, preserve original video frames, and produce broadcast-compliant Styled ASS Simplified Chinese subtitles.
 
 ## Input Materials
 
-`/workspace/materials/input/rough_cut.mp4` (140.200 seconds, 960 × 540, 25 fps, AAC 48 kHz mono) is a concatenated 24-shot rough cut with upper faces masked while keeping lip motion clearly visible. Every shot displays a **top-left corner slate** identifying its `segment_id` and `dialect` (e.g., `S001 · ...`), and some shots display a bottom broadcast lower-third banner occupying the lower subtitle zone. Notice **no** external segment timing JSON is provided; recover all 24 shot cuts, `segment_id` / `dialect` labels, and `has_lower_third` flags directly from the capture.
+`/workspace/materials/input/rough_cut.mp4` (207.680 seconds, 960 × 540, 25 fps, AAC 48 kHz mono) is a concatenated 24-shot rough cut with upper faces masked while keeping lip motion clearly visible. Every shot displays a **top-left corner slate** identifying its `segment_id` and `dialect` (e.g., `S01 · ...`), and some shots display a bottom broadcast lower-third banner occupying the lower subtitle zone. Notice **no** external segment timing JSON is provided; recover all 24 shot cuts, `segment_id` / `dialect` labels, and `has_lower_third` flags directly from the capture.
 
 ## Task Objectives
 
@@ -53,7 +53,7 @@ Write all **four** files strictly under `/workspace/output/`:
 
 ## Constraints & Integrity Rules
 
-Work from the supplied inputs and the documented public interface. External documentation and ordinary dependencies are allowed unless expressly restricted. Do not search for answers, upstream datasets, source annotations, hidden evaluation files, or other agents' submissions. Open-source models executed locally inside the container (including models under `/models`) are permitted; do not send task inputs to or delegate perception or decisions to external commercial APIs or remote model services. Do not trim video, drop shots, alter visual pixels other than muxing/subtitle burning checks, or search online for source dialect corpora, transcripts, translations, or benchmark versions.
+Work from the supplied inputs and the documented public interface. External documentation and ordinary dependencies are allowed unless expressly restricted. Do not search for answers, upstream datasets, source annotations, hidden evaluation files, or other agents' submissions. Do not send task inputs to or delegate perception or decisions to external commercial APIs, remote model services, or general-purpose open-source LLMs, VLMs, Audio-LLMs, or Omni models (such as Qwen2.5-Omni, Qwen3-Omni, or Qwen2-Audio) downloaded or run locally. Do not trim video, drop shots, alter visual pixels other than muxing/subtitle burning checks, or search online for source dialect corpora, transcripts, translations, or benchmark versions.
 
 ## Execution & Submission
 
