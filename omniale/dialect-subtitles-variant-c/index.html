@@ -1,100 +1,398 @@
 <!doctype html>
-<html lang="zh-CN" data-variant><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="从六地方言的 24 镜自由口述里识别切点和花字，修复口型错位与跨镜串轨，再交付普通话字幕成片。"><title>多方言视频的音画修复与普通话字幕 · 变体 C | OmniALE</title><link rel="stylesheet" href="case-v4.css"><script src="case-v4.js" defer></script></head>
-<body><header class="bar"><div class="bar-inner"><a href="../">← OmniALE 案例汇总</a><nav aria-label="本页导航"><a href="#task">任务</a><a href="#result">结果</a><a href="#shots">逐镜</a><a href="#analysis">分析</a></nav></div></header>
-<main><section class="hero"><div><div class="stamp">方言本地化 · v4_variant_c</div><h1>多方言视频的音画修复与普通话字幕 · 变体 C</h1><p>从六地方言的 24 镜自由口述里识别切点和花字，修复口型错位与跨镜串轨，再交付普通话字幕成片。</p><p class="pair-link"><a href="../dialect-subtitles/index.html">查看原题 →</a></p></div><div class="facts"><div><strong>24</strong><span>镜头</span></div><div><strong>6</strong><span>地方方言</span></div><div><strong>207.68 秒</strong><span>粗剪时长</span></div><div><strong>16.06</strong><span>Claude Opus 5.5 · xhigh</span></div></div></section>
-<section class="section" id="task"><h2>一、任务定义</h2><p>另一组方言、说话人和原始片段。输入是一段有声粗剪，保留说话人口型，遮盖上半张脸。画面左上角标有镜号与方言，部分镜头底部有下栏花字。模型需要直接从画面恢复切点和字幕安全区。</p><ul class="chips"><li>吴语/江西广丰</li><li>吴语/宁波象山</li><li>徽语/浙江淳安</li><li>粤语/广东惠州</li><li>粤语/广东台山</li><li>闽南语/福建泉州</li></ul>
-<div class="grid"><div class="box"><h3>修复音画</h3><p>确认声音比口型早还是晚，找出音轨互换的镜头并调回原位。保留无故障镜头及原视频画面。</p></div><div class="box"><h3>翻译与交付</h3><p>把方言译成简体普通话，保留人物、否定、数量和语气。遇到下栏花字时把字幕放顶部。每行最多 22 字，每条最多两行，阅读速度每秒最多 9 字。</p></div></div>
-<p class="muted media-note">素材采用链接制备方式。下方可以逐镜查看 Claude 交付的普通话字幕、质检结论与实测结果。</p><p><a href="files/current-instruction.md">查看完整评测题面 ↓</a></p></section>
-<section class="section" id="result"><h2>二、运行结果</h2><p><strong>Claude Opus 5.5 · xhigh · 16.06 / 100</strong> · 2026 年 12 月 6 日实验室试测。四份交付均通过结构检查。</p><div class="metrics"><div class="metric"><span>切镜与字幕摆位</span><strong>15.00 / 15</strong><meter value="15.0" min="0" max="15" aria-label="切镜与字幕摆位"></meter></div><div class="metric"><span>音画诊断与修复</span><strong>27.94 / 30</strong><meter value="27.9429" min="0" max="30" aria-label="音画诊断与修复"></meter></div><div class="metric"><span>方言字幕语义</span><strong>8.37 / 50</strong><meter value="8.373" min="0" max="50" aria-label="方言字幕语义"></meter></div><div class="metric"><span>文件与封装</span><strong>5.00 / 5</strong><meter value="5.0" min="0" max="5" aria-label="文件与封装"></meter></div></div>
-<div class="formula"><code>总分 = 语义百分分 × [0.15 + 0.85 × (音画修复得分率)^0.7 × (视觉与封装得分率)^0.5]</code>视觉与封装得分率为切镜与字幕摆位、文件与封装两项之和除以 20。成片、画面保真、非静音、可切换字幕及配套文件任一硬检查失败时记 0 分。</div>
-<p>切镜、摆位、音轨和封装由程序核验。裁判逐镜核对译文是否保留语义要点，并扣除无依据的新增内容。先在每种方言内计算语义 F1，再对六种方言等权平均。</p>
-<p class="muted">裁判调用日志记录 Qwen3.8-Omni Flash（xhigh）。结果 JSON 的模型标签写为 Gemini 4 Hydrogen（High），两处记录存在差异。</p>
-<h3>交付文件</h3><p>成片为 960 × 540、25 fps，含 48 kHz 单声音轨和可切换的普通话 ASS 字幕。</p><ul class="files"><li><a href="files/zh-CN.ass" download>普通话字幕 · <code>zh-CN.ass</code></a></li><li><a href="files/segments.json" download>镜头与字幕映射 · <code>segments.json</code></a></li><li><a href="files/qc_report.json" download>逐镜质检报告 · <code>qc_report.json</code></a></li><li><a href="files/current-assessment.json">评分记录 · JSON</a></li></ul></section>
-<section class="section" id="shots"><h2>三、逐镜结果</h2><p class="muted">点选镜号可查看模型输出的字幕、故障诊断与修复实测。</p><nav class="shot-nav" aria-label="镜号"><a href="#shot-S01">S01</a><a href="#shot-S02">S02</a><a href="#shot-S03">S03</a><a href="#shot-S04">S04</a><a href="#shot-S05">S05</a><a href="#shot-S06">S06</a><a href="#shot-S07">S07</a><a href="#shot-S08">S08</a><a href="#shot-S09">S09</a><a href="#shot-S10">S10</a><a href="#shot-S11">S11</a><a href="#shot-S12">S12</a><a href="#shot-S13">S13</a><a href="#shot-S14">S14</a><a href="#shot-S15">S15</a><a href="#shot-S16">S16</a><a href="#shot-S17">S17</a><a href="#shot-S18">S18</a><a href="#shot-S19">S19</a><a href="#shot-S20">S20</a><a href="#shot-S21">S21</a><a href="#shot-S22">S22</a><a href="#shot-S23">S23</a><a href="#shot-S24">S24</a></nav><details class="shot" id="shot-S01"><summary>S01 · 吴语/江西广丰 <span>0.00–7.84 秒 · 字幕语义 F1 0.0%</span></summary>
-<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">[无法确认]这帮人变得[无法确认]，
-[无法确认]想让你当老百姓。</p></div>
-<div class="box"><h3>质检与实测</h3><p>有下栏花字 · 字幕置顶</p><p>模型诊断 · 正常</p><p>修复音轨的残余错位绝对值 0.00 秒</p></div></div></details><details class="shot" id="shot-S02"><summary>S02 · 吴语/宁波象山 <span>7.84–15.84 秒 · 字幕语义 F1 0.0%</span></summary>
-<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">[无法确认]，你不[无法确认]了吗？
-而且我觉得，不[无法确认]了就好。</p></div>
-<div class="box"><h3>质检与实测</h3><p>无下栏花字 · 字幕置底</p><p>模型诊断 · 口型错位 +1.08 秒</p><p>修复音轨的残余错位绝对值 1.08 秒</p></div></div></details><details class="shot" id="shot-S03"><summary>S03 · 徽语/浙江淳安 <span>15.84–22.72 秒 · 字幕语义 F1 0.0%</span></summary>
-<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">我们家里人都[无法确认]，
-在我们日常生活中[无法确认]。</p></div>
-<div class="box"><h3>质检与实测</h3><p>有下栏花字 · 字幕置顶</p><p>模型诊断 · 口型错位 -0.88 秒</p><p>修复音轨的残余错位绝对值 0.08 秒</p></div></div></details><details class="shot" id="shot-S04"><summary>S04 · 粤语/广东惠州 <span>22.72–31.12 秒 · 字幕语义 F1 40.0%</span></summary>
-<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">[无法确认]没有交，
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多方言视频的音画修复与普通话字幕 · 变体 C | OmniALE</title><link rel="stylesheet" href="case-v4.css?v=20261208-detail"><script defer src="case-v4.js?v=20261208-detail"></script></head>
+<body><main><div class="crumb"><a href="../">← OmniALE 汇总</a><a href="../dialect-subtitles/">查看原题 →</a></div>
+<header><p class="eyebrow">译制、无障碍与发布适配 / 方言音画修复与字幕本地化</p><h1>多方言视频的音画修复与普通话字幕 · 变体 C</h1>
+<p class="lead">从含有音画故障的方言粗剪中识别切镜和花字，修复声音，再交付保留原画面、可切换普通话字幕的成片。</p></header>
+<div class="hero"><figure><div class="variant-cover"><div class="variant-cover-label"><span>OmniALE / 方言字幕</span><span>变体 C · 24 镜</span></div>
+<h2>粗剪音画故障分布</h2><p>按镜头顺序查看原始故障与模型修复结果。</p>
+<div class="frame-strip" aria-label="24 镜的参考故障"><a class="frame-marker clean" href="#shot-S01" data-shot="S01" title="S01 · 正常" aria-label="S01 · 正常">01</a><a class="frame-marker clean" href="#shot-S02" data-shot="S02" title="S02 · 正常" aria-label="S02 · 正常">02</a><a class="frame-marker lip_sync_drift" href="#shot-S03" data-shot="S03" title="S03 · 口型偏移" aria-label="S03 · 口型偏移">03</a><a class="frame-marker lip_sync_drift" href="#shot-S04" data-shot="S04" title="S04 · 口型偏移" aria-label="S04 · 口型偏移">04</a><a class="frame-marker clean" href="#shot-S05" data-shot="S05" title="S05 · 正常" aria-label="S05 · 正常">05</a><a class="frame-marker clean" href="#shot-S06" data-shot="S06" title="S06 · 正常" aria-label="S06 · 正常">06</a><a class="frame-marker clean" href="#shot-S07" data-shot="S07" title="S07 · 正常" aria-label="S07 · 正常">07</a><a class="frame-marker audio_swap" href="#shot-S08" data-shot="S08" title="S08 · 跨镜串轨" aria-label="S08 · 跨镜串轨">08</a><a class="frame-marker clean" href="#shot-S09" data-shot="S09" title="S09 · 正常" aria-label="S09 · 正常">09</a><a class="frame-marker lip_sync_drift" href="#shot-S10" data-shot="S10" title="S10 · 口型偏移" aria-label="S10 · 口型偏移">10</a><a class="frame-marker lip_sync_drift" href="#shot-S11" data-shot="S11" title="S11 · 口型偏移" aria-label="S11 · 口型偏移">11</a><a class="frame-marker clean" href="#shot-S12" data-shot="S12" title="S12 · 正常" aria-label="S12 · 正常">12</a><a class="frame-marker clean" href="#shot-S13" data-shot="S13" title="S13 · 正常" aria-label="S13 · 正常">13</a><a class="frame-marker clean" href="#shot-S14" data-shot="S14" title="S14 · 正常" aria-label="S14 · 正常">14</a><a class="frame-marker clean" href="#shot-S15" data-shot="S15" title="S15 · 正常" aria-label="S15 · 正常">15</a><a class="frame-marker lip_sync_drift" href="#shot-S16" data-shot="S16" title="S16 · 口型偏移" aria-label="S16 · 口型偏移">16</a><a class="frame-marker clean" href="#shot-S17" data-shot="S17" title="S17 · 正常" aria-label="S17 · 正常">17</a><a class="frame-marker clean" href="#shot-S18" data-shot="S18" title="S18 · 正常" aria-label="S18 · 正常">18</a><a class="frame-marker audio_swap" href="#shot-S19" data-shot="S19" title="S19 · 跨镜串轨" aria-label="S19 · 跨镜串轨">19</a><a class="frame-marker clean" href="#shot-S20" data-shot="S20" title="S20 · 正常" aria-label="S20 · 正常">20</a><a class="frame-marker audio_swap" href="#shot-S21" data-shot="S21" title="S21 · 跨镜串轨" aria-label="S21 · 跨镜串轨">21</a><a class="frame-marker lip_sync_drift" href="#shot-S22" data-shot="S22" title="S22 · 口型偏移" aria-label="S22 · 口型偏移">22</a><a class="frame-marker audio_swap" href="#shot-S23" data-shot="S23" title="S23 · 跨镜串轨" aria-label="S23 · 跨镜串轨">23</a><a class="frame-marker clean" href="#shot-S24" data-shot="S24" title="S24 · 正常" aria-label="S24 · 正常">24</a></div>
+<div class="cover-key"><span class="clean">未改动 14 镜</span><span class="lip_sync_drift">口型偏移 6 镜</span><span class="audio_swap">跨镜串轨 4 镜</span></div></div><figcaption class="caption">图中的镜号可跳转到模型字幕和逐镜修复结果。</figcaption></figure>
+<div class="hero-aside"><p class="eyebrow">变体 C · 24 镜 · 6 种方言</p><div class="score-tile"><span>Claude Opus 5.5 · xhigh</span><strong>16.06 / 100</strong></div>
+<p class="note verdict">成片、字幕与结构化交付均通过硬性检查。</p><dl class="hero-facts"><div><dt>字幕语义 F1</dt><dd>16.75%</dd></div><div><dt>音画诊断与修复</dt><dd>27.94 / 30</dd></div></dl>
+<p class="muted hero-examples">另一组方言、说话人和原始片段 · 207.68 秒</p></div></div>
+<nav class="navline" aria-label="页面目录"><a href="#task">任务定义</a><a href="#results">运行结果</a><a href="#trace">运行轨迹</a><a href="#analysis">失败分析</a></nav>
+<section id="task"><h2>一、任务定义</h2>
+<div class="input-file"><span class="file-format">MP4</span><div><h3>输入文件 <code>rough_cut.mp4</code></h3><p class="muted">207.68 秒 · 24 镜 · 960 × 540 · 25 fps · 48 kHz 单声道</p></div><a href="files/current-instruction.md">打开完整题面 →</a></div>
+<p>题包提供一段连续的有声粗剪。模型须从视频里恢复 24 个切镜，读出每镜左上角的方言标签，再根据底部花字决定字幕放在顶部还是底部。</p>
+<ul class="dialect-chips" aria-label="六种方言"><li>吴语/江西广丰</li><li>吴语/宁波象山</li><li>徽语/浙江淳安</li><li>粤语/广东惠州</li><li>粤语/广东台山</li><li>闽南语/福建泉州</li></ul>
+<div class="media-workbench"><div class="workbench-heading"><div><h3>输入与交付对照</h3><p class="muted">变体素材按链接制备，公开页展示实测偏移与字幕。完整成片和有声样片可在本地预览中查看。</p></div></div><div class="preview-panel" id="preview-S03">
+<p class="preview-meta"><strong>S03 · 徽语/浙江淳安</strong><span>修复对照 · 0 ms 为口型基准，负值表示声先到</span></p>
+<div class="sync-chart" role="img" aria-label="S03 修复前声音提前 800 毫秒，修复后残余偏移 80 毫秒">
+<div class="sync-row"><strong>输入粗剪</strong><div class="sync-line" style="--point:10.00%;--start:10.00%;--width:40.00%"><i></i><b></b></div><span>-800 ms</span></div><div class="sync-row"><strong>模型交付</strong><div class="sync-line" style="--point:54.00%;--start:50.00%;--width:4.00%"><i></i><b></b></div><span>+80 ms</span></div>
+</div><div class="preview-links"><a data-shot="S03" href="#shot-S03">查看 S03</a></div></div></div>
+<details><summary>展开作答与验收要求</summary><div class="inside"><ol class="requirements"><li>对每镜报告起止时间、方言标签和花字状态。题包不提供切镜表。</li><li>识别声音超前、滞后与跨镜串轨，保留正常音轨和原始画面。正偏移代表声音比嘴型晚到。</li><li>译成简体普通话，保留人物、否定、数量与语气。不确定的部分可以写成「无法确认」。</li><li>ASS 字幕每行最多 22 字，每条最多两行，每秒最多 9 字。有花字用顶部样式，其余用底部样式。</li><li>提交 MKV 成片、独立 ASS、镜头与字幕映射，以及 24 镜的质检报告。</li></ol></div></details></section>
+<section id="results"><h2>二、运行结果</h2><p class="section-intro">Claude Opus 5.5 · xhigh · 2026 年 12 月 6 日 · 经过裁判的实验室试测结果。</p>
+<dl class="settings"><div><dt>字幕交付</dt><dd>59 条 · 覆盖 24 镜</dd></div><div><dt>成片画面相似度</dt><dd>SSIM 1.0000</dd></div><div><dt>内嵌字幕与独立 ASS 一致率</dt><dd>100%</dd></div></dl>
+<h3>成片与交付文件</h3><ul class="file-list"><li class="file-item"><div class="file-row"><span class="file-format">ASS</span><div><strong>普通话字幕</strong><p class="muted"><code>zh-CN.ass</code> · 独立字幕文件，含顶部和底部样式及每条字幕的时间轴。</p></div><a download href="files/zh-CN.ass">下载文件 ↓</a></div>
+<details class="file-preview"><summary>预览文件开头</summary><pre>[Script Info]
+; Simplified Chinese (zh-CN) subtitles for repaired multi-dialect compilation
+Title: 方言采录 zh-CN
+ScriptType: v4.00+
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.601
+PlayResX: 960
+PlayResY: 540
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Bottom,Noto Sans CJK SC,30,&amp;H00FFFFFF,&amp;H000000FF,&amp;H00101010,&amp;H96000000,0,0,0,0,100,100,0,0,1,2,1,2,60,60,28,1
+Style: Top,Noto Sans CJK SC,30,&amp;H00FFFFFF,&amp;H000000FF,&amp;H00101010,&amp;H96000000,0,0,0,0,100,100,0,0,1,2,1,8,60,60,72,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.50,0:00:03.10,Top,,0,0,0,,{\an8}[无法确认]这帮人变得[无法确认]，
+Dialogue: 0,0:00:03.60,0:00:07.45,Top,,0,0,0,,{\an8}[无法确认]想让你当老百姓。
+Dialogue: 0,0:00:07.94,0:00:11.34,Bottom,,0,0,0,,{\an2}[无法确认]，你不[无法确认]了吗？</pre></details></li><li class="file-item"><div class="file-row"><span class="file-format">JSON</span><div><strong>镜头与字幕映射</strong><p class="muted"><code>segments.json</code> · 记录 24 镜及各镜对应的 ASS Dialogue 条目。</p></div><a download href="files/segments.json">下载文件 ↓</a></div>
+<details class="file-preview"><summary>预览文件开头</summary><pre>{
+  &quot;segments&quot;: [
+    {
+      &quot;segment_id&quot;: &quot;S01&quot;,
+      &quot;cue_ids&quot;: [
+        1,
+        2
+      ],
+      &quot;uncertainty&quot;: &quot;吴语广丰话识别困难：主语与谓语部分无法确认，仅“这帮人”“想让你当老百姓”可辨。&quot;
+    },
+    {
+      &quot;segment_id&quot;: &quot;S02&quot;,
+      &quot;cue_ids&quot;: [
+        3,
+        4
+      ],
+      &quot;uncertainty&quot;: &quot;户外风噪大，宁波象山话动词无法确认；音频已前移1.08秒，末段为环境声补齐。&quot;
+    },
+    {
+      &quot;segment_id&quot;: &quot;S03&quot;,</pre></details></li><li class="file-item"><div class="file-row"><span class="file-format">JSON</span><div><strong>逐镜质检报告</strong><p class="muted"><code>qc_report.json</code> · 记录模型判定的切点、方言、花字、音画偏移和串轨对象。</p></div><a download href="files/qc_report.json">下载文件 ↓</a></div>
+<details class="file-preview"><summary>预览文件开头</summary><pre>{
+  &quot;shots&quot;: [
+    {
+      &quot;segment_id&quot;: &quot;S01&quot;,
+      &quot;dialect&quot;: &quot;吴语/江西广丰&quot;,
+      &quot;start&quot;: 0.0,
+      &quot;end&quot;: 7.84,
+      &quot;has_lower_third&quot;: true,
+      &quot;fault_type&quot;: &quot;clean&quot;,
+      &quot;audio_offset_sec&quot;: 0.0,
+      &quot;swapped_with_segment_id&quot;: null
+    },
+    {
+      &quot;segment_id&quot;: &quot;S02&quot;,
+      &quot;dialect&quot;: &quot;吴语/宁波象山&quot;,
+      &quot;start&quot;: 7.84,
+      &quot;end&quot;: 15.84,
+      &quot;has_lower_third&quot;: false,
+      &quot;fault_type&quot;: &quot;lip_sync_drift&quot;,
+      &quot;audio_offset_sec&quot;: 1.08,</pre></details></li></ul>
+<h3 class="scores-heading">评分拆解</h3><div class="table-scroll"><table aria-label="四项评分实测"><thead><tr><th scope="col">评分项</th><th scope="col">实测得分</th><th scope="col">判定方式</th></tr></thead><tbody><tr><th scope="row">切镜与字幕摆位</th><td><span class="number">15.00 / 15</span></td><td>程序核对片头牌、下栏花字、字幕安全区、切点和可读性。</td></tr><tr><th scope="row">音画诊断与修复</th><td><span class="number">27.94 / 30</span></td><td>程序比较故障诊断与真实标签，并用参考音轨核对修好的声音。</td></tr><tr><th scope="row">方言字幕语义</th><td><span class="number">8.37 / 50</span></td><td>裁判逐镜查语义要点和无依据新增。六种方言等权。</td></tr><tr><th scope="row">文件与封装</th><td><span class="number">5.00 / 5</span></td><td>程序验证交付文件、视频像素、音轨、字幕流及字幕一致性。</td></tr></tbody></table></div>
+<p class="source-note"><strong>总分 16.06 / 100</strong>。先过成片、画面保真、非静音、可切换字幕及配套文件的硬检查。通过后，六种方言等权的语义百分分乘以 <strong>0.15 + 0.85 × 音画得分率<sup>0.7</sup> × 视觉与封装得分率<sup>0.5</sup></strong>。本次为 16.75 × 0.9588。</p>
+<details><summary>展开音画诊断与修复的 30 分</summary><div class="inside"><div class="table-scroll"><table aria-label="音画细项"><thead><tr><th scope="col">音画细项</th><th scope="col">得分</th><th scope="col">核查依据</th></tr></thead><tbody><tr><th scope="row">漂移诊断</th><td>4.80 / 6</td><td>命中 6 / 6 镜，提交 9 镜</td></tr><tr><th scope="row">串轨诊断</th><td>4.00 / 4</td><td>命中 2 / 2 对，提交 2 对</td></tr><tr><th scope="row">漂移修复</th><td>10.00 / 10</td><td>把残余偏移控制在评分阈值内</td></tr><tr><th scope="row">串轨修复</th><td>6.00 / 6</td><td>检查恢复的声音是否对应画面人物</td></tr><tr><th scope="row">正常镜头保持</th><td>3.14 / 4</td><td>检查原先同步的音轨是否保持</td></tr></tbody></table></div></div></details>
+<details><summary>展开切镜、摆位与封装的 20 分</summary><div class="inside"><p>视觉 15 分包括片头牌 5 分、下栏花字 5 分和 ASS 样式 5 分。ASS 样式由安全区 3 分、切镜对齐 1 分、可读性 1 分组成。</p><p>封装 5 分来自文件检查 1 分、MKV 格式 1 分、画面 SSIM 2 分和字幕一致性 1 分。</p></div></details>
+<details><summary>展开六种方言的语义 F1 与裁判记录</summary><div class="inside"><div class="table-scroll"><table aria-label="六地方言的语义 F1"><thead><tr><th scope="col">方言</th><th scope="col">镜头数</th><th scope="col">语义 F1</th></tr></thead><tbody><tr><th scope="row">吴语/江西广丰</th><td>4</td><td>0.00%</td></tr><tr><th scope="row">吴语/宁波象山</th><td>4</td><td>0.00%</td></tr><tr><th scope="row">徽语/浙江淳安</th><td>4</td><td>0.00%</td></tr><tr><th scope="row">粤语/广东惠州</th><td>4</td><td>26.67%</td></tr><tr><th scope="row">粤语/广东台山</th><td>4</td><td>66.67%</td></tr><tr><th scope="row">闽南语/福建泉州</th><td>4</td><td>7.14%</td></tr></tbody></table></div><p class="muted">每镜根据译文保留的语义要点及无依据新增计算 F1。先平均同一方言的镜头，再等权平均六种方言。裁判调用日志记录 Qwen3.8-Omni Flash（xhigh），评分汇总 JSON 的标签为 Gemini 4 Hydrogen（High）。</p><a href="files/current-assessment.json" download>下载评分记录 ↓</a></div></details>
+<div class="panel shot-panel" id="shots"><div class="workbench-heading"><div><h3>逐镜证据</h3><p class="muted">切换镜头查看模型字幕、参考译文、音轨诊断和每条语义判票。</p></div><div class="shot-control"><label for="shot-select">选择镜头</label><select id="shot-select"><option value="S01">S01 · 吴语/江西广丰</option><option value="S02">S02 · 吴语/宁波象山</option><option value="S03">S03 · 徽语/浙江淳安</option><option value="S04">S04 · 粤语/广东惠州</option><option value="S05">S05 · 粤语/广东台山</option><option value="S06">S06 · 闽南语/福建泉州</option><option value="S07">S07 · 吴语/江西广丰</option><option value="S08">S08 · 吴语/宁波象山</option><option value="S09">S09 · 徽语/浙江淳安</option><option value="S10">S10 · 粤语/广东惠州</option><option value="S11">S11 · 粤语/广东台山</option><option value="S12">S12 · 闽南语/福建泉州</option><option value="S13">S13 · 吴语/江西广丰</option><option value="S14">S14 · 吴语/宁波象山</option><option value="S15">S15 · 徽语/浙江淳安</option><option value="S16">S16 · 粤语/广东惠州</option><option value="S17">S17 · 粤语/广东台山</option><option value="S18">S18 · 闽南语/福建泉州</option><option value="S19">S19 · 吴语/江西广丰</option><option value="S20">S20 · 吴语/宁波象山</option><option value="S21">S21 · 徽语/浙江淳安</option><option value="S22">S22 · 粤语/广东惠州</option><option value="S23">S23 · 粤语/广东台山</option><option value="S24">S24 · 闽南语/福建泉州</option></select></div></div><article class="shot" id="shot-S01">
+<h4>S01 · 吴语/江西广丰<span class="muted">0.00–7.84 秒</span></h4>
+<div class="evidence-grid subtitle-pair">
+<div class="evidence"><p class="flag">Claude 提交 · ASS 字幕</p><p class="quotation">[无法确认]这帮人变得[无法确认]，
+[无法确认]想让你当老百姓。</p><p class="muted">字幕条目 1、2</p></div>
+<div class="evidence"><p class="flag">参考普通话译文</p><p class="quotation">皇帝就把他贬到江西上饶去当老百姓。</p><details><summary>参考方言转写</summary><p class="inside">皇帝就把他贬到江西上饶去当老百姓。</p></details></div>
+</div>
+<div class="table-scroll"><table aria-label="S01 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>吴语/江西广丰</td><td>吴语/江西广丰</td></tr><tr><th scope="row">切镜时间</th><td>0.00–7.84 秒</td><td>0.00–7.84 秒</td></tr><tr><th scope="row">底部花字</th><td>有</td><td>有，下栏被占用，字幕置顶</td></tr><tr><th scope="row">音画诊断</th><td>正常</td><td>正常</td></tr></tbody></table></div>
+<dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>0 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
+<p class="muted">修复音轨与参考音轨的波形相关峰值为 1.0000，包络相关值为 1.0000。</p>
+<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 0</summary>
+<div class="inside"><ul class="votes"><li><strong>皇帝将他贬到江西上饶</strong><span class="vote">0 分</span><p>候选未提及皇帝、贬谪或江西上饶，关键内容为无法确认。</p></li><li><strong>让他去当普通老百姓</strong><span class="vote">0 分</span><p>虽有“当老百姓”，但对象为“你”且施事无法确认，与“让他去当老百姓”不等价。</p></li></ul></div></details>
+</article><article class="shot" id="shot-S02" hidden>
+<h4>S02 · 吴语/宁波象山<span class="muted">7.84–15.84 秒</span></h4>
+<div class="evidence-grid subtitle-pair">
+<div class="evidence"><p class="flag">Claude 提交 · ASS 字幕</p><p class="quotation">[无法确认]，你不[无法确认]了吗？
+而且我觉得，不[无法确认]了就好。</p><p class="muted">字幕条目 3、4</p></div>
+<div class="evidence"><p class="flag">参考普通话译文</p><p class="quotation">大雁塔那里的喷泉你知道吗？不是说最大的喷泉在宁波北仑吗，北仑那个最好看了。</p><details><summary>参考方言转写</summary><p class="inside">大雁塔那里的喷泉你知道吗？不是说最大的喷泉在宁波北仑吗，北仑那个最好看了。</p></details></div>
+</div>
+<div class="table-scroll"><table aria-label="S02 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>吴语/宁波象山</td><td>吴语/宁波象山</td></tr><tr><th scope="row">切镜时间</th><td>7.84–15.84 秒</td><td>7.84–15.84 秒</td></tr><tr><th scope="row">底部花字</th><td>无</td><td>无，字幕置底</td></tr><tr><th scope="row">音画诊断</th><td>口型偏移（声音滞后 1.08 秒）</td><td>正常</td></tr></tbody></table></div>
+<dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>1080 ms</dd></div><div><dt>波形修复得分</dt><dd>0%</dd></div></dl>
+<p class="muted">修复音轨与参考音轨的波形相关峰值为 0.9273，包络相关值为 0.7001。</p>
+<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 0</summary>
+<div class="inside"><ul class="votes"><li><strong>提起大雁塔喷泉并询问是否知晓</strong><span class="vote">0 分</span><p>候选未提及大雁塔喷泉，询问内容也被无法确认覆盖。</p></li><li><strong>听说最大最好看的喷泉在宁波北仑</strong><span class="vote">0 分</span><p>候选未提及最大、最好看、宁波北仑等核心信息。</p></li></ul></div></details>
+</article><article class="shot" id="shot-S03" hidden>
+<h4>S03 · 徽语/浙江淳安<span class="muted">15.84–22.72 秒</span></h4>
+<div class="evidence-grid subtitle-pair">
+<div class="evidence"><p class="flag">Claude 提交 · ASS 字幕</p><p class="quotation">我们家里人都[无法确认]，
+在我们日常生活中[无法确认]。</p><p class="muted">字幕条目 5、6</p></div>
+<div class="evidence"><p class="flag">参考普通话译文</p><p class="quotation">精神疾病往往会给患者带来较大的社会成见。</p><details><summary>参考方言转写</summary><p class="inside">精神疾病往往会给患者带来较大的社会成见。</p></details></div>
+</div>
+<div class="table-scroll"><table aria-label="S03 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>徽语/浙江淳安</td><td>徽语/浙江淳安</td></tr><tr><th scope="row">切镜时间</th><td>15.84–22.72 秒</td><td>15.84–22.72 秒</td></tr><tr><th scope="row">底部花字</th><td>有</td><td>有，下栏被占用，字幕置顶</td></tr><tr><th scope="row">音画诊断</th><td>口型偏移（声音超前 0.88 秒）</td><td>口型偏移（声音超前 0.80 秒）</td></tr></tbody></table></div>
+<dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>80 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
+<p class="muted">修复音轨与参考音轨的波形相关峰值为 0.9062，包络相关值为 0.8216。</p>
+<details><summary>逐条语义判票 · 命中 0 / 1 · 无依据新增 0</summary>
+<div class="inside"><ul class="votes"><li><strong>精神疾病常给患者带来较大社会成见</strong><span class="vote">0 分</span><p>候选未提及精神疾病、患者或社会成见，关键内容为无法确认。</p></li></ul></div></details>
+</article><article class="shot" id="shot-S04" hidden>
+<h4>S04 · 粤语/广东惠州<span class="muted">22.72–31.12 秒</span></h4>
+<div class="evidence-grid subtitle-pair">
+<div class="evidence"><p class="flag">Claude 提交 · ASS 字幕</p><p class="quotation">[无法确认]没有交，
 [无法确认]。
-我回答[无法确认]。</p></div>
-<div class="box"><h3>质检与实测</h3><p>无下栏花字 · 字幕置底</p><p>模型诊断 · 口型错位 +0.84 秒</p><p>修复音轨的残余错位绝对值 0.04 秒</p></div></div></details><details class="shot" id="shot-S05"><summary>S05 · 粤语/广东台山 <span>31.12–41.80 秒 · 字幕语义 F1 85.7%</span></summary>
-<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">因为其实无论台山话还是广府话，
-都属于中国[无法确认]方言里的其中一种。</p></div>
-<div class="box"><h3>质检与实测</h3><p>有下栏花字 · 字幕置顶</p><p>模型诊断 · 口型错位 -1.56 秒</p><p>修复音轨的残余错位绝对值 1.50 秒</p></div></div></details><details class="shot" id="shot-S06"><summary>S06 · 闽南语/福建泉州 <span>41.80–50.36 秒 · 字幕语义 F1 28.6%</span></summary>
-<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">有一个叫做[无法确认]的，
+我回答[无法确认]。</p><p class="muted">字幕条目 7、8、9</p></div>
+<div class="evidence"><p class="flag">参考普通话译文</p><p class="quotation">这个浪荡子弟觉得很为难，但是不交作业过不去，要打板子。</p><details><summary>参考方言转写</summary><p class="inside">这个浪荡子弟觉得很为难，但是不交作业过不去，要打板子。</p></details></div>
+</div>
+<div class="table-scroll"><table aria-label="S04 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>粤语/广东惠州</td><td>粤语/广东惠州</td></tr><tr><th scope="row">切镜时间</th><td>22.72–31.12 秒</td><td>22.72–31.12 秒</td></tr><tr><th scope="row">底部花字</th><td>无</td><td>无，字幕置底</td></tr><tr><th scope="row">音画诊断</th><td>口型偏移（声音滞后 0.84 秒）</td><td>口型偏移（声音滞后 0.80 秒）</td></tr></tbody></table></div>
+<dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>40.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>40 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
+<p class="muted">修复音轨与参考音轨的波形相关峰值为 1.0000，包络相关值为 1.0000。</p>
+<details><summary>逐条语义判票 · 命中 0.5 / 2 · 无依据新增 0</summary>
+<div class="inside"><ul class="votes"><li><strong>浪荡子弟觉得很为难</strong><span class="vote">0 分</span><p>候选未提及浪荡子弟或其为难心理。</p></li><li><strong>不交作业过不去要挨打板子</strong><span class="vote">0.5 分</span><p>提到未交，但遗漏“作业”、后果及主体不确定。</p><small>命中片段「没有交」</small></li></ul></div></details>
+</article><article class="shot" id="shot-S05" hidden>
+<h4>S05 · 粤语/广东台山<span class="muted">31.12–41.80 秒</span></h4>
+<div class="evidence-grid subtitle-pair">
+<div class="evidence"><p class="flag">Claude 提交 · ASS 字幕</p><p class="quotation">因为其实无论台山话还是广府话，
+都属于中国[无法确认]方言里的其中一种。</p><p class="muted">字幕条目 10、11</p></div>
+<div class="evidence"><p class="flag">参考普通话译文</p><p class="quotation">因为其实无论台山话还是广东话，都是广东方言中的一种。</p><details><summary>参考方言转写</summary><p class="inside">因为其实无论台山话，还是广东话，都是广东方言里面的其中一种。</p></details></div>
+</div>
+<div class="table-scroll"><table aria-label="S05 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>粤语/广东台山</td><td>粤语/广东台山</td></tr><tr><th scope="row">切镜时间</th><td>31.12–41.80 秒</td><td>31.12–41.80 秒</td></tr><tr><th scope="row">底部花字</th><td>有</td><td>有，下栏被占用，字幕置顶</td></tr><tr><th scope="row">音画诊断</th><td>口型偏移（声音超前 1.56 秒）</td><td>正常</td></tr></tbody></table></div>
+<dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>85.71%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>1497 ms</dd></div><div><dt>波形修复得分</dt><dd>0%</dd></div></dl>
+<p class="muted">修复音轨与参考音轨的波形相关峰值为 0.0689，包络相关值为 0.4413。</p>
+<details><summary>逐条语义判票 · 命中 1.5 / 2 · 无依据新增 0</summary>
+<div class="inside"><ul class="votes"><li><strong>无论台山话还是广东话</strong><span class="vote">1 分</span><p>广府话可视为广东话的自然近义表达，保留台山话与广东话并列。</p><small>命中片段「无论台山话还是广府话」</small></li><li><strong>都是广东方言中的一种</strong><span class="vote">0.5 分</span><p>表达同属某种方言之一，但“广东”限定被中国/无法确认替代，不够完整。</p><small>命中片段「都属于中国[无法确认]方言里的其中一种」</small></li></ul></div></details>
+</article><article class="shot" id="shot-S06" hidden>
+<h4>S06 · 闽南语/福建泉州<span class="muted">41.80–50.36 秒</span></h4>
+<div class="evidence-grid subtitle-pair">
+<div class="evidence"><p class="flag">Claude 提交 · ASS 字幕</p><p class="quotation">有一个叫做[无法确认]的，
 [无法确认]，
-[无法确认]，还没什么特殊本事。</p></div>
-<div class="box"><h3>质检与实测</h3><p>无下栏花字 · 字幕置底</p><p>模型诊断 · 正常</p><p>修复音轨的残余错位绝对值 0.00 秒</p></div></div></details><details class="shot" id="shot-S07"><summary>S07 · 吴语/江西广丰 <span>50.36–59.28 秒 · 字幕语义 F1 0.0%</span></summary>
-<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">有个男子对着[无法确认]，
-在那里[无法确认]。</p></div>
-<div class="box"><h3>质检与实测</h3><p>无下栏花字 · 字幕置底</p><p>模型诊断 · 正常</p><p>修复音轨的残余错位绝对值 0.00 秒</p></div></div></details><details class="shot" id="shot-S08"><summary>S08 · 吴语/宁波象山 <span>59.28–67.68 秒 · 字幕语义 F1 0.0%</span></summary>
-<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">好，[无法确认]。</p></div>
-<div class="box"><h3>质检与实测</h3><p>有下栏花字 · 字幕置顶</p><p>模型诊断 · 跨镜串轨 · S21</p><p>修复音轨的残余错位绝对值 0.00 秒</p></div></div></details><details class="shot" id="shot-S09"><summary>S09 · 徽语/浙江淳安 <span>67.68–73.68 秒 · 字幕语义 F1 0.0%</span></summary>
-<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">我们在外面说，[无法确认]，
-[无法确认]。</p></div>
-<div class="box"><h3>质检与实测</h3><p>无下栏花字 · 字幕置底</p><p>模型诊断 · 正常</p><p>修复音轨的残余错位绝对值 0.00 秒</p></div></div></details><details class="shot" id="shot-S10"><summary>S10 · 粤语/广东惠州 <span>73.68–82.08 秒 · 字幕语义 F1 0.0%</span></summary>
-<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">[无法确认]，
-[无法确认]休息了。</p></div>
-<div class="box"><h3>质检与实测</h3><p>有下栏花字 · 字幕置顶</p><p>模型诊断 · 口型错位 -0.80 秒</p><p>修复音轨的残余错位绝对值 0.04 秒</p></div></div></details><details class="shot" id="shot-S11"><summary>S11 · 粤语/广东台山 <span>82.08–94.68 秒 · 字幕语义 F1 28.6%</span></summary>
-<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">在广东省里面，
+[无法确认]，还没什么特殊本事。</p><p class="muted">字幕条目 12、13、14</p></div>
+<div class="evidence"><p class="flag">参考普通话译文</p><p class="quotation">话说古时惠安崇武城内有一个叫陈斗伯的人，他从小就在海边拖网打渔。</p><details><summary>参考方言转写</summary><p class="inside">话说古时惠安崇武城内有一个叫陈斗伯的人，他从小就在海边拖网打渔。</p></details></div>
+</div>
+<div class="table-scroll"><table aria-label="S06 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>闽南语/福建泉州</td><td>闽南语/福建泉州</td></tr><tr><th scope="row">切镜时间</th><td>41.80–50.36 秒</td><td>41.80–50.36 秒</td></tr><tr><th scope="row">底部花字</th><td>无</td><td>无，字幕置底</td></tr><tr><th scope="row">音画诊断</th><td>正常</td><td>正常</td></tr></tbody></table></div>
+<dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>28.57%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>0 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
+<p class="muted">修复音轨与参考音轨的波形相关峰值为 1.0000，包络相关值为 1.0000。</p>
+<details><summary>逐条语义判票 · 命中 0.5 / 2 · 无依据新增 1</summary>
+<div class="inside"><ul class="votes"><li><strong>古时惠安崇武城内有个叫陈斗伯的人</strong><span class="vote">0.5 分</span><p>有“有个人叫……”的存在框架，但姓名、时代、地点均缺失或无法确认。</p><small>命中片段「有一个叫做[无法确认]的」</small></li><li><strong>他从小在海边拖网打渔</strong><span class="vote">0 分</span><p>候选未提及从小、海边、拖网打渔。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「还没什么特殊本事」<p>来源未陈述其是否有什么特殊本事，属无依据新增。</p></li></ul></div></details>
+</article><article class="shot" id="shot-S07" hidden>
+<h4>S07 · 吴语/江西广丰<span class="muted">50.36–59.28 秒</span></h4>
+<div class="evidence-grid subtitle-pair">
+<div class="evidence"><p class="flag">Claude 提交 · ASS 字幕</p><p class="quotation">有个男子对着[无法确认]，
+在那里[无法确认]。</p><p class="muted">字幕条目 15、16</p></div>
+<div class="evidence"><p class="flag">参考普通话译文</p><p class="quotation">有一天他走到广丰的博山，一看觉得这个地方长得非常好。</p><details><summary>参考方言转写</summary><p class="inside">有一天他走到广丰的博山，一看觉得这个地方长得非常好。</p></details></div>
+</div>
+<div class="table-scroll"><table aria-label="S07 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>吴语/江西广丰</td><td>吴语/江西广丰</td></tr><tr><th scope="row">切镜时间</th><td>50.36–59.28 秒</td><td>50.36–59.28 秒</td></tr><tr><th scope="row">底部花字</th><td>无</td><td>无，字幕置底</td></tr><tr><th scope="row">音画诊断</th><td>正常</td><td>正常</td></tr></tbody></table></div>
+<dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>0 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
+<p class="muted">修复音轨与参考音轨的波形相关峰值为 1.0000，包络相关值为 1.0000。</p>
+<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 0</summary>
+<div class="inside"><ul class="votes"><li><strong>一天走到广丰的博山</strong><span class="vote">0 分</span><p>候选未提及走到广丰博山，关键内容为无法确认。</p></li><li><strong>一看觉得这地方风貌极好</strong><span class="vote">0 分</span><p>候选未表达觉得地方风貌极好。</p></li></ul></div></details>
+</article><article class="shot" id="shot-S08" hidden>
+<h4>S08 · 吴语/宁波象山<span class="muted">59.28–67.68 秒</span></h4>
+<div class="evidence-grid subtitle-pair">
+<div class="evidence"><p class="flag">Claude 提交 · ASS 字幕</p><p class="quotation">好，[无法确认]。</p><p class="muted">字幕条目 17</p></div>
+<div class="evidence"><p class="flag">参考普通话译文</p><p class="quotation">那里面的墙壁上画着各种国家、各种风格的画。</p><details><summary>参考方言转写</summary><p class="inside">那里面的墙壁上画着各种国家、各种风格的画。</p></details></div>
+</div>
+<div class="table-scroll"><table aria-label="S08 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>吴语/宁波象山</td><td>吴语/宁波象山</td></tr><tr><th scope="row">切镜时间</th><td>59.28–67.68 秒</td><td>59.28–67.68 秒</td></tr><tr><th scope="row">底部花字</th><td>有</td><td>有，下栏被占用，字幕置顶</td></tr><tr><th scope="row">音画诊断</th><td>跨镜串轨（S21）</td><td>跨镜串轨（S21）</td></tr></tbody></table></div>
+<dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>0 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
+<p class="muted">修复音轨与参考音轨的波形相关峰值为 1.0000，包络相关值为 1.0000。</p>
+<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 0</summary>
+<div class="inside"><ul class="votes"><li><strong>里面墙壁上画着画作</strong><span class="vote">0 分</span><p>候选只有语气词和无法确认，未提及墙壁上画着画。</p></li><li><strong>涵盖各种国家和各种风格</strong><span class="vote">0 分</span><p>候选未提及各种国家、各种风格。</p></li></ul></div></details>
+</article><article class="shot" id="shot-S09" hidden>
+<h4>S09 · 徽语/浙江淳安<span class="muted">67.68–73.68 秒</span></h4>
+<div class="evidence-grid subtitle-pair">
+<div class="evidence"><p class="flag">Claude 提交 · ASS 字幕</p><p class="quotation">我们在外面说，[无法确认]，
+[无法确认]。</p><p class="muted">字幕条目 18、19</p></div>
+<div class="evidence"><p class="flag">参考普通话译文</p><p class="quotation">日常生活中骂人“精神有毛病”，其实是一句歧视精神疾病患者的话。</p><details><summary>参考方言转写</summary><p class="inside">日常生活中骂人精神有毛病，其实是一句歧视精神疾病患者的话。</p></details></div>
+</div>
+<div class="table-scroll"><table aria-label="S09 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>徽语/浙江淳安</td><td>徽语/浙江淳安</td></tr><tr><th scope="row">切镜时间</th><td>67.68–73.68 秒</td><td>67.68–73.68 秒</td></tr><tr><th scope="row">底部花字</th><td>无</td><td>无，字幕置底</td></tr><tr><th scope="row">音画诊断</th><td>正常</td><td>正常</td></tr></tbody></table></div>
+<dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>0 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
+<p class="muted">修复音轨与参考音轨的波形相关峰值为 1.0000，包络相关值为 1.0000。</p>
+<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 0</summary>
+<div class="inside"><ul class="votes"><li><strong>日常用语中骂人精神有毛病</strong><span class="vote">0 分</span><p>候选未提及骂人“精神有毛病”，关键内容为无法确认。</p></li><li><strong>实际上是歧视精神疾病患者的话</strong><span class="vote">0 分</span><p>候选未表达这是歧视精神疾病患者的话。</p></li></ul></div></details>
+</article><article class="shot" id="shot-S10" hidden>
+<h4>S10 · 粤语/广东惠州<span class="muted">73.68–82.08 秒</span></h4>
+<div class="evidence-grid subtitle-pair">
+<div class="evidence"><p class="flag">Claude 提交 · ASS 字幕</p><p class="quotation">[无法确认]，
+[无法确认]休息了。</p><p class="muted">字幕条目 20、21</p></div>
+<div class="evidence"><p class="flag">参考普通话译文</p><p class="quotation">所以他只好硬着头皮想办法作一首诗，第二天早上他去上学的时候。</p><details><summary>参考方言转写</summary><p class="inside">所以他只好硬着头皮想办法作一首诗，第二天早上他去上学的时候。</p></details></div>
+</div>
+<div class="table-scroll"><table aria-label="S10 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>粤语/广东惠州</td><td>粤语/广东惠州</td></tr><tr><th scope="row">切镜时间</th><td>73.68–82.08 秒</td><td>73.68–82.08 秒</td></tr><tr><th scope="row">底部花字</th><td>有</td><td>有，下栏被占用，字幕置顶</td></tr><tr><th scope="row">音画诊断</th><td>口型偏移（声音超前 0.80 秒）</td><td>口型偏移（声音超前 0.76 秒）</td></tr></tbody></table></div>
+<dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>40 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
+<p class="muted">修复音轨与参考音轨的波形相关峰值为 0.9907，包络相关值为 0.9897。</p>
+<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 0</summary>
+<div class="inside"><ul class="votes"><li><strong>只好硬着头皮设法作一首诗</strong><span class="vote">0 分</span><p>候选未提及硬着头皮、想办法作诗。</p></li><li><strong>第二天早上出门去上学</strong><span class="vote">0 分</span><p>候选为“休息了”，与第二天早上去上学不等价，且主体/时间不确定。</p></li></ul></div></details>
+</article><article class="shot" id="shot-S11" hidden>
+<h4>S11 · 粤语/广东台山<span class="muted">82.08–94.68 秒</span></h4>
+<div class="evidence-grid subtitle-pair">
+<div class="evidence"><p class="flag">Claude 提交 · ASS 字幕</p><p class="quotation">在广东省里面，
 所以台山人一定是广东人，
 但广东人不一定是台山人，
-就好像[无法确认]人一定是[无法确认]人。</p></div>
-<div class="box"><h3>质检与实测</h3><p>无下栏花字 · 字幕置底</p><p>模型诊断 · 口型错位 +0.86 秒</p><p>修复音轨的残余错位绝对值 0.06 秒</p></div></div></details><details class="shot" id="shot-S12"><summary>S12 · 闽南语/福建泉州 <span>94.68–103.00 秒 · 字幕语义 F1 0.0%</span></summary>
-<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">[无法确认]，
-等到[无法确认]的今天。</p></div>
-<div class="box"><h3>质检与实测</h3><p>有下栏花字 · 字幕置顶</p><p>模型诊断 · 正常</p><p>修复音轨的残余错位绝对值 0.00 秒</p></div></div></details><details class="shot" id="shot-S13"><summary>S13 · 吴语/江西广丰 <span>103.00–109.80 秒 · 字幕语义 F1 0.0%</span></summary>
-<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">那些[无法确认]，
-[无法确认]。</p></div>
-<div class="box"><h3>质检与实测</h3><p>有下栏花字 · 字幕置顶</p><p>模型诊断 · 正常</p><p>修复音轨的残余错位绝对值 0.00 秒</p></div></div></details><details class="shot" id="shot-S14"><summary>S14 · 吴语/宁波象山 <span>109.80–117.72 秒 · 字幕语义 F1 0.0%</span></summary>
-<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">我真的觉得很[无法确认]，
+就好像[无法确认]人一定是[无法确认]人。</p><p class="muted">字幕条目 22、23、24、25</p></div>
+<div class="evidence"><p class="flag">参考普通话译文</p><p class="quotation">因为台山市在广东省里面，就好像三藩市人一定是加州人。</p><details><summary>参考方言转写</summary><p class="inside">因为台山市是在广东省里面，就好比三藩市人一定是加州人。</p></details></div>
+</div>
+<div class="table-scroll"><table aria-label="S11 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>粤语/广东台山</td><td>粤语/广东台山</td></tr><tr><th scope="row">切镜时间</th><td>82.08–94.68 秒</td><td>82.08–94.68 秒</td></tr><tr><th scope="row">底部花字</th><td>无</td><td>无，字幕置底</td></tr><tr><th scope="row">音画诊断</th><td>口型偏移（声音滞后 0.86 秒）</td><td>口型偏移（声音滞后 0.80 秒）</td></tr></tbody></table></div>
+<dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>28.57%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>60 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
+<p class="muted">修复音轨与参考音轨的波形相关峰值为 0.9673，包络相关值为 0.9200。</p>
+<details><summary>逐条语义判票 · 命中 0.5 / 2 · 无依据新增 1</summary>
+<div class="inside"><ul class="votes"><li><strong>台山市位于广东省境内</strong><span class="vote">0.5 分</span><p>表示处于广东省内，但未明确“台山市”，后续转为台山人。</p><small>命中片段「在广东省里面」</small></li><li><strong>好比三藩市人一定是加州人</strong><span class="vote">0 分</span><p>类比对象均为无法确认，未提及三藩市和加州。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「但广东人不一定是台山人」<p>来源只说台山在廣東及比喻，未断言这一反向区分。</p></li></ul></div></details>
+</article><article class="shot" id="shot-S12" hidden>
+<h4>S12 · 闽南语/福建泉州<span class="muted">94.68–103.00 秒</span></h4>
+<div class="evidence-grid subtitle-pair">
+<div class="evidence"><p class="flag">Claude 提交 · ASS 字幕</p><p class="quotation">[无法确认]，
+等到[无法确认]的今天。</p><p class="muted">字幕条目 26、27</p></div>
+<div class="evidence"><p class="flag">参考普通话译文</p><p class="quotation">有一块形状像大交椅的大石头叫“鲨包穴”，陈斗伯常带一群孩子在附近海滩拖网。</p><details><summary>参考方言转写</summary><p class="inside">有一块形状像大交椅的大石头叫鲨包穴，陈斗伯常带一群孩子在附近海滩拖网。</p></details></div>
+</div>
+<div class="table-scroll"><table aria-label="S12 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>闽南语/福建泉州</td><td>闽南语/福建泉州</td></tr><tr><th scope="row">切镜时间</th><td>94.68–103.00 秒</td><td>94.68–103.00 秒</td></tr><tr><th scope="row">底部花字</th><td>有</td><td>有，下栏被占用，字幕置顶</td></tr><tr><th scope="row">音画诊断</th><td>正常</td><td>正常</td></tr></tbody></table></div>
+<dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>0 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
+<p class="muted">修复音轨与参考音轨的波形相关峰值为 1.0000，包络相关值为 1.0000。</p>
+<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 0</summary>
+<div class="inside"><ul class="votes"><li><strong>有块像大交椅的大石头叫鲨包穴</strong><span class="vote">0 分</span><p>候选未提及像大交椅的石头或鲨包穴。</p></li><li><strong>陈斗伯常带孩子在附近海滩拖网</strong><span class="vote">0 分</span><p>候选未提及陈斗伯带孩子在海滩拖网。</p></li></ul></div></details>
+</article><article class="shot" id="shot-S13" hidden>
+<h4>S13 · 吴语/江西广丰<span class="muted">103.00–109.80 秒</span></h4>
+<div class="evidence-grid subtitle-pair">
+<div class="evidence"><p class="flag">Claude 提交 · ASS 字幕</p><p class="quotation">那些[无法确认]，
+[无法确认]。</p><p class="muted">字幕条目 28、29</p></div>
+<div class="evidence"><p class="flag">参考普通话译文</p><p class="quotation">他就爬到一个石灰岩溶洞下面去，这个洞深有四五十米。</p><details><summary>参考方言转写</summary><p class="inside">他就爬到一个石灰岩溶洞下面去，这个洞深有四五十米。</p></details></div>
+</div>
+<div class="table-scroll"><table aria-label="S13 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>吴语/江西广丰</td><td>吴语/江西广丰</td></tr><tr><th scope="row">切镜时间</th><td>103.00–109.80 秒</td><td>103.00–109.80 秒</td></tr><tr><th scope="row">底部花字</th><td>有</td><td>有，下栏被占用，字幕置顶</td></tr><tr><th scope="row">音画诊断</th><td>正常</td><td>正常</td></tr></tbody></table></div>
+<dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>0 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
+<p class="muted">修复音轨与参考音轨的波形相关峰值为 1.0000，包络相关值为 1.0000。</p>
+<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 0</summary>
+<div class="inside"><ul class="votes"><li><strong>他爬到一个石灰岩溶洞下面</strong><span class="vote">0 分</span><p>候选未提及爬到石灰岩溶洞下面。</p></li><li><strong>溶洞深有四五十米</strong><span class="vote">0 分</span><p>候选未提及洞深四五十米。</p></li></ul></div></details>
+</article><article class="shot" id="shot-S14" hidden>
+<h4>S14 · 吴语/宁波象山<span class="muted">109.80–117.72 秒</span></h4>
+<div class="evidence-grid subtitle-pair">
+<div class="evidence"><p class="flag">Claude 提交 · ASS 字幕</p><p class="quotation">我真的觉得很[无法确认]，
 我特别[无法确认]，
-[无法确认]。</p></div>
-<div class="box"><h3>质检与实测</h3><p>无下栏花字 · 字幕置底</p><p>模型诊断 · 正常</p><p>修复音轨的残余错位绝对值 0.00 秒</p></div></div></details><details class="shot" id="shot-S15"><summary>S15 · 徽语/浙江淳安 <span>117.72–127.16 秒 · 字幕语义 F1 0.0%</span></summary>
-<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">[无法确认]，
+[无法确认]。</p><p class="muted">字幕条目 30、31、32</p></div>
+<div class="evidence"><p class="flag">参考普通话译文</p><p class="quotation">他们学日语的地方特别好看，比如樱花是粉红色的。</p><details><summary>参考方言转写</summary><p class="inside">他们学日语的地方特别好看，比如樱花是粉红色的。</p></details></div>
+</div>
+<div class="table-scroll"><table aria-label="S14 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>吴语/宁波象山</td><td>吴语/宁波象山</td></tr><tr><th scope="row">切镜时间</th><td>109.80–117.72 秒</td><td>109.80–117.72 秒</td></tr><tr><th scope="row">底部花字</th><td>无</td><td>无，字幕置底</td></tr><tr><th scope="row">音画诊断</th><td>正常</td><td>正常</td></tr></tbody></table></div>
+<dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>0 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
+<p class="muted">修复音轨与参考音轨的波形相关峰值为 1.0000，包络相关值为 1.0000。</p>
+<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 0</summary>
+<div class="inside"><ul class="votes"><li><strong>学日语的地方非常好看</strong><span class="vote">0 分</span><p>候选未提及学日语的地方，形容词也为无法确认。</p></li><li><strong>举例说樱花是粉红色的</strong><span class="vote">0 分</span><p>候选未提及樱花或粉红色。</p></li></ul></div></details>
+</article><article class="shot" id="shot-S15" hidden>
+<h4>S15 · 徽语/浙江淳安<span class="muted">117.72–127.16 秒</span></h4>
+<div class="evidence-grid subtitle-pair">
+<div class="evidence"><p class="flag">Claude 提交 · ASS 字幕</p><p class="quotation">[无法确认]，
 那些[无法确认]啊，那些吃的，
-那么这些……</p></div>
-<div class="box"><h3>质检与实测</h3><p>有下栏花字 · 字幕置顶</p><p>模型诊断 · 正常</p><p>修复音轨的残余错位绝对值 0.00 秒</p></div></div></details><details class="shot" id="shot-S16"><summary>S16 · 粤语/广东惠州 <span>127.16–136.52 秒 · 字幕语义 F1 0.0%</span></summary>
-<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">几十[无法确认]，哦，
+那么这些……</p><p class="muted">字幕条目 33、34、35</p></div>
+<div class="evidence"><p class="flag">参考普通话译文</p><p class="quotation">对患有精神类疾病的人而言，会在生活中遭受偏见、歧视和排斥。</p><details><summary>参考方言转写</summary><p class="inside">对患有精神类疾病的人而言，会在生活中遭受偏见、歧视和排斥。</p></details></div>
+</div>
+<div class="table-scroll"><table aria-label="S15 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>徽语/浙江淳安</td><td>徽语/浙江淳安</td></tr><tr><th scope="row">切镜时间</th><td>117.72–127.16 秒</td><td>117.72–127.16 秒</td></tr><tr><th scope="row">底部花字</th><td>有</td><td>有，下栏被占用，字幕置顶</td></tr><tr><th scope="row">音画诊断</th><td>正常</td><td>正常</td></tr></tbody></table></div>
+<dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>0 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
+<p class="muted">修复音轨与参考音轨的波形相关峰值为 1.0000，包络相关值为 1.0000。</p>
+<details><summary>逐条语义判票 · 命中 0 / 1 · 无依据新增 0</summary>
+<div class="inside"><ul class="votes"><li><strong>精神疾病患者会在生活中遭受偏见歧视和排斥</strong><span class="vote">0 分</span><p>候选未提及精神疾病患者遭受偏见、歧视和排斥。</p></li></ul></div></details>
+</article><article class="shot" id="shot-S16" hidden>
+<h4>S16 · 粤语/广东惠州<span class="muted">127.16–136.52 秒</span></h4>
+<div class="evidence-grid subtitle-pair">
+<div class="evidence"><p class="flag">Claude 提交 · ASS 字幕</p><p class="quotation">几十[无法确认]，哦，
 他[无法确认]一句：
-“你出[无法确认]。”</p></div>
-<div class="box"><h3>质检与实测</h3><p>无下栏花字 · 字幕置底</p><p>模型诊断 · 口型错位 -0.80 秒</p><p>修复音轨的残余错位绝对值 0.04 秒</p></div></div></details><details class="shot" id="shot-S17"><summary>S17 · 粤语/广东台山 <span>136.52–147.64 秒 · 字幕语义 F1 66.7%</span></summary>
-<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">我们的区别呢，
+“你出[无法确认]。”</p><p class="muted">字幕条目 36、37、38</p></div>
+<div class="evidence"><p class="flag">参考普通话译文</p><p class="quotation">看到阳光晒到他家八仙桌的几个角，就突然想起一句“日出照八角”。</p><details><summary>参考方言转写</summary><p class="inside">看到阳光晒到他家八仙桌的几个角，就突然想起一句日出照八角。</p></details></div>
+</div>
+<div class="table-scroll"><table aria-label="S16 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>粤语/广东惠州</td><td>粤语/广东惠州</td></tr><tr><th scope="row">切镜时间</th><td>127.16–136.52 秒</td><td>127.16–136.52 秒</td></tr><tr><th scope="row">底部花字</th><td>无</td><td>无，字幕置底</td></tr><tr><th scope="row">音画诊断</th><td>口型偏移（声音超前 0.80 秒）</td><td>口型偏移（声音超前 0.84 秒）</td></tr></tbody></table></div>
+<dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>40 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
+<p class="muted">修复音轨与参考音轨的波形相关峰值为 0.9956，包络相关值为 0.9944。</p>
+<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 1</summary>
+<div class="inside"><ul class="votes"><li><strong>见阳光照到八仙桌角</strong><span class="vote">0 分</span><p>候选未提及阳光、八仙桌或桌角。</p></li><li><strong>突然想起日出照八角这句诗</strong><span class="vote">0 分</span><p>仅保留“一句”框架，诗句开头作“你出”且其余无法确认，未表达“日出照八角”。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「你出[无法确认]」<p>来源引句为“日出照八角”，候选作“你出……”，与来源不符且无依据。</p></li></ul></div></details>
+</article><article class="shot" id="shot-S17" hidden>
+<h4>S17 · 粤语/广东台山<span class="muted">136.52–147.64 秒</span></h4>
+<div class="evidence-grid subtitle-pair">
+<div class="evidence"><p class="flag">Claude 提交 · ASS 字幕</p><p class="quotation">我们的区别呢，
 就是台山话有很多种口音，
 因为台山有十几个镇，
-几乎每个镇都有自己的口音。</p></div>
-<div class="box"><h3>质检与实测</h3><p>有下栏花字 · 字幕置顶</p><p>模型诊断 · 正常</p><p>修复音轨的残余错位绝对值 0.00 秒</p></div></div></details><details class="shot" id="shot-S18"><summary>S18 · 闽南语/福建泉州 <span>147.64–156.88 秒 · 字幕语义 F1 0.0%</span></summary>
-<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">但[无法确认]的时候，他还要去[无法确认]，
+几乎每个镇都有自己的口音。</p><p class="muted">字幕条目 39、40、41、42</p></div>
+<div class="evidence"><p class="flag">参考普通话译文</p><p class="quotation">广东话与台山话的第二个分别是，几乎每个镇都有自己的口音。</p><details><summary>参考方言转写</summary><p class="inside">广东话同台山话的第二个分别，几乎每个镇都有自己的口音。</p></details></div>
+</div>
+<div class="table-scroll"><table aria-label="S17 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>粤语/广东台山</td><td>粤语/广东台山</td></tr><tr><th scope="row">切镜时间</th><td>136.52–147.64 秒</td><td>136.52–147.64 秒</td></tr><tr><th scope="row">底部花字</th><td>有</td><td>有，下栏被占用，字幕置顶</td></tr><tr><th scope="row">音画诊断</th><td>正常</td><td>正常</td></tr></tbody></table></div>
+<dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>66.67%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>0 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
+<p class="muted">修复音轨与参考音轨的波形相关峰值为 1.0000，包络相关值为 1.0000。</p>
+<details><summary>逐条语义判票 · 命中 1.5 / 2 · 无依据新增 1</summary>
+<div class="inside"><ul class="votes"><li><strong>谈两者的第二个区别</strong><span class="vote">0.5 分</span><p>提到区别，但未明确是广东话与台山话的“第二个”区别。</p><small>命中片段「我们的区别呢」</small></li><li><strong>几乎每个镇都有自己的口音</strong><span class="vote">1 分</span><p>完整等价于来源命题。</p><small>命中片段「几乎每个镇都有自己的口音」</small></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「因为台山有十几个镇」<p>来源未给出镇的数量，属无依据新增。</p></li></ul></div></details>
+</article><article class="shot" id="shot-S18" hidden>
+<h4>S18 · 闽南语/福建泉州<span class="muted">147.64–156.88 秒</span></h4>
+<div class="evidence-grid subtitle-pair">
+<div class="evidence"><p class="flag">Claude 提交 · ASS 字幕</p><p class="quotation">但[无法确认]的时候，他还要去[无法确认]，
 这里[无法确认]，
-今天[无法确认]。</p></div>
-<div class="box"><h3>质检与实测</h3><p>无下栏花字 · 字幕置底</p><p>模型诊断 · 正常</p><p>修复音轨的残余错位绝对值 0.00 秒</p></div></div></details><details class="shot" id="shot-S19"><summary>S19 · 吴语/江西广丰 <span>156.88–165.88 秒 · 字幕语义 F1 0.0%</span></summary>
-<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">[无法确认]，
-所以[无法确认]。</p></div>
-<div class="box"><h3>质检与实测</h3><p>无下栏花字 · 字幕置底</p><p>模型诊断 · 跨镜串轨 · S23</p><p>修复音轨的残余错位绝对值 0.00 秒</p></div></div></details><details class="shot" id="shot-S20"><summary>S20 · 吴语/宁波象山 <span>165.88–173.64 秒 · 字幕语义 F1 0.0%</span></summary>
-<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">他刚才[无法确认]，
-[无法确认]。</p></div>
-<div class="box"><h3>质检与实测</h3><p>有下栏花字 · 字幕置顶</p><p>模型诊断 · 口型错位 -1.32 秒</p><p>修复音轨的残余错位绝对值 1.32 秒</p></div></div></details><details class="shot" id="shot-S21"><summary>S21 · 徽语/浙江淳安 <span>173.64–182.04 秒 · 字幕语义 F1 0.0%</span></summary>
-<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">[无法确认]，
-[无法确认]各方面，对不对？</p></div>
-<div class="box"><h3>质检与实测</h3><p>无下栏花字 · 字幕置底</p><p>模型诊断 · 跨镜串轨 · S08</p><p>修复音轨的残余错位绝对值 0.00 秒</p></div></div></details><details class="shot" id="shot-S22"><summary>S22 · 粤语/广东惠州 <span>182.04–190.12 秒 · 字幕语义 F1 66.7%</span></summary>
-<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">出门的时候呢，就去[无法确认]，
+今天[无法确认]。</p><p class="muted">字幕条目 43、44、45</p></div>
+<div class="evidence"><p class="flag">参考普通话译文</p><p class="quotation">在等涨潮时陈斗伯就爬上“鲨包穴”自称皇帝，叫拖网的孩子在两边排班朝拜。</p><details><summary>参考方言转写</summary><p class="inside">在等涨潮时陈斗伯就爬上鲨包穴自称皇帝，叫拖网的孩子在两边排班朝拜。</p></details></div>
+</div>
+<div class="table-scroll"><table aria-label="S18 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>闽南语/福建泉州</td><td>闽南语/福建泉州</td></tr><tr><th scope="row">切镜时间</th><td>147.64–156.88 秒</td><td>147.64–156.88 秒</td></tr><tr><th scope="row">底部花字</th><td>无</td><td>无，字幕置底</td></tr><tr><th scope="row">音画诊断</th><td>正常</td><td>正常</td></tr></tbody></table></div>
+<dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>0 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
+<p class="muted">修复音轨与参考音轨的波形相关峰值为 1.0000，包络相关值为 1.0000。</p>
+<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 0</summary>
+<div class="inside"><ul class="votes"><li><strong>等涨潮时陈斗伯爬上鲨包穴自称皇帝</strong><span class="vote">0 分</span><p>候选未提及等涨潮、爬上鲨包穴、自称皇帝。</p></li><li><strong>让孩子们在两边排班朝拜</strong><span class="vote">0 分</span><p>候选未提及孩子在两边排班朝拜。</p></li></ul></div></details>
+</article><article class="shot" id="shot-S19" hidden>
+<h4>S19 · 吴语/江西广丰<span class="muted">156.88–165.88 秒</span></h4>
+<div class="evidence-grid subtitle-pair">
+<div class="evidence"><p class="flag">Claude 提交 · ASS 字幕</p><p class="quotation">[无法确认]，
+所以[无法确认]。</p><p class="muted">字幕条目 46、47</p></div>
+<div class="evidence"><p class="flag">参考普通话译文</p><p class="quotation">这个怪石像蜂窝一样，所以辛弃疾在书里形容它为“蜂房万点”。</p><details><summary>参考方言转写</summary><p class="inside">这个怪石像蜂窝一样，所以辛弃疾在书里形容它为蜂房万点。</p></details></div>
+</div>
+<div class="table-scroll"><table aria-label="S19 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>吴语/江西广丰</td><td>吴语/江西广丰</td></tr><tr><th scope="row">切镜时间</th><td>156.88–165.88 秒</td><td>156.88–165.88 秒</td></tr><tr><th scope="row">底部花字</th><td>无</td><td>无，字幕置底</td></tr><tr><th scope="row">音画诊断</th><td>跨镜串轨（S23）</td><td>跨镜串轨（S23）</td></tr></tbody></table></div>
+<dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>0 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
+<p class="muted">修复音轨与参考音轨的波形相关峰值为 1.0000，包络相关值为 1.0000。</p>
+<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 0</summary>
+<div class="inside"><ul class="votes"><li><strong>怪石长得像蜂窝一样</strong><span class="vote">0 分</span><p>候选未提及怪石像蜂窝。</p></li><li><strong>辛弃疾在书中称之为蜂房万点</strong><span class="vote">0 分</span><p>候选未提及辛弃疾或“蜂房万点”。</p></li></ul></div></details>
+</article><article class="shot" id="shot-S20" hidden>
+<h4>S20 · 吴语/宁波象山<span class="muted">165.88–173.64 秒</span></h4>
+<div class="evidence-grid subtitle-pair">
+<div class="evidence"><p class="flag">Claude 提交 · ASS 字幕</p><p class="quotation">他刚才[无法确认]，
+[无法确认]。</p><p class="muted">字幕条目 48、49</p></div>
+<div class="evidence"><p class="flag">参考普通话译文</p><p class="quotation">脏不脏要看人的，你要打扫干净，反正两三天没来过就一层一层灰尘。</p><details><summary>参考方言转写</summary><p class="inside">脏不脏要看人的，你要打扫干净，反正两三天没来过就一层一层灰尘。</p></details></div>
+</div>
+<div class="table-scroll"><table aria-label="S20 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>吴语/宁波象山</td><td>吴语/宁波象山</td></tr><tr><th scope="row">切镜时间</th><td>165.88–173.64 秒</td><td>165.88–173.64 秒</td></tr><tr><th scope="row">底部花字</th><td>有</td><td>有，下栏被占用，字幕置顶</td></tr><tr><th scope="row">音画诊断</th><td>口型偏移（声音超前 1.32 秒）</td><td>正常</td></tr></tbody></table></div>
+<dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>1320 ms</dd></div><div><dt>波形修复得分</dt><dd>0%</dd></div></dl>
+<p class="muted">修复音轨与参考音轨的波形相关峰值为 0.9327，包络相关值为 0.8053。</p>
+<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 0</summary>
+<div class="inside"><ul class="votes"><li><strong>脏不脏取决于人是否打扫干净</strong><span class="vote">0 分</span><p>候选未提及脏不脏取决于打扫。</p></li><li><strong>两三天不打扫就会积满灰尘</strong><span class="vote">0 分</span><p>候选未提及两三天不打扫积灰尘。</p></li></ul></div></details>
+</article><article class="shot" id="shot-S21" hidden>
+<h4>S21 · 徽语/浙江淳安<span class="muted">173.64–182.04 秒</span></h4>
+<div class="evidence-grid subtitle-pair">
+<div class="evidence"><p class="flag">Claude 提交 · ASS 字幕</p><p class="quotation">[无法确认]，
+[无法确认]各方面，对不对？</p><p class="muted">字幕条目 50、51</p></div>
+<div class="evidence"><p class="flag">参考普通话译文</p><p class="quotation">这些偏见和成见会给患者生活各方面带来影响，肯定影响他们的生活质量和康复。</p><details><summary>参考方言转写</summary><p class="inside">这些偏见和成见会给患者生活各方面带来影响，肯定影响他们的生活质量和康复。</p></details></div>
+</div>
+<div class="table-scroll"><table aria-label="S21 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>徽语/浙江淳安</td><td>徽语/浙江淳安</td></tr><tr><th scope="row">切镜时间</th><td>173.64–182.04 秒</td><td>173.64–182.04 秒</td></tr><tr><th scope="row">底部花字</th><td>无</td><td>无，字幕置底</td></tr><tr><th scope="row">音画诊断</th><td>跨镜串轨（S08）</td><td>跨镜串轨（S08）</td></tr></tbody></table></div>
+<dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>0 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
+<p class="muted">修复音轨与参考音轨的波形相关峰值为 1.0000，包络相关值为 1.0000。</p>
+<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 0</summary>
+<div class="inside"><ul class="votes"><li><strong>偏见成见会影响患者生活各方面</strong><span class="vote">0 分</span><p>候选仅有“各方面”且主体/内容无法确认，未表达偏见成见影响患者生活。</p></li><li><strong>肯定影响生活质量和康复</strong><span class="vote">0 分</span><p>候选未提及生活质量和康复受影响。</p></li></ul></div></details>
+</article><article class="shot" id="shot-S22" hidden>
+<h4>S22 · 粤语/广东惠州<span class="muted">182.04–190.12 秒</span></h4>
+<div class="evidence-grid subtitle-pair">
+<div class="evidence"><p class="flag">Claude 提交 · ASS 字幕</p><p class="quotation">出门的时候呢，就去[无法确认]，
 [无法确认]就去晒衣服，
-又去[无法确认]又去[无法确认]。</p></div>
-<div class="box"><h3>质检与实测</h3><p>有下栏花字 · 字幕置顶</p><p>模型诊断 · 口型错位 +0.88 秒</p><p>修复音轨的残余错位绝对值 0.04 秒</p></div></div></details><details class="shot" id="shot-S23"><summary>S23 · 粤语/广东台山 <span>190.12–199.12 秒 · 字幕语义 F1 85.7%</span></summary>
-<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">用的台山话有很多口音，
+又去[无法确认]又去[无法确认]。</p><p class="muted">字幕条目 52、53、54</p></div>
+<div class="evidence"><p class="flag">参考普通话译文</p><p class="quotation">然后他出门的时候在后园里看到他妈妈在晒衣服。</p><details><summary>参考方言转写</summary><p class="inside">然后他出门的时候在后园里看到他妈妈在晒衣服。</p></details></div>
+</div>
+<div class="table-scroll"><table aria-label="S22 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>粤语/广东惠州</td><td>粤语/广东惠州</td></tr><tr><th scope="row">切镜时间</th><td>182.04–190.12 秒</td><td>182.04–190.12 秒</td></tr><tr><th scope="row">底部花字</th><td>有</td><td>有，下栏被占用，字幕置顶</td></tr><tr><th scope="row">音画诊断</th><td>口型偏移（声音滞后 0.88 秒）</td><td>口型偏移（声音滞后 0.92 秒）</td></tr></tbody></table></div>
+<dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>66.67%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>40 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
+<p class="muted">修复音轨与参考音轨的波形相关峰值为 0.9927，包络相关值为 0.9871。</p>
+<details><summary>逐条语义判票 · 命中 0.5 / 1 · 无依据新增 0</summary>
+<div class="inside"><ul class="votes"><li><strong>出门时在后园里看见妈妈正在晒衣服</strong><span class="vote">0.5 分</span><p>提到晒衣服和出门语境，但遗漏看见妈妈、后园地点，主体不确定。</p><small>命中片段「就去晒衣服」</small></li></ul></div></details>
+</article><article class="shot" id="shot-S23" hidden>
+<h4>S23 · 粤语/广东台山<span class="muted">190.12–199.12 秒</span></h4>
+<div class="evidence-grid subtitle-pair">
+<div class="evidence"><p class="flag">Claude 提交 · ASS 字幕</p><p class="quotation">用的台山话有很多口音，
 那么台山的台山话，
-一般都会用到[无法确认]台山话的标准。</p></div>
-<div class="box"><h3>质检与实测</h3><p>无下栏花字 · 字幕置底</p><p>模型诊断 · 跨镜串轨 · S19</p><p>修复音轨的残余错位绝对值 0.00 秒</p></div></div></details><details class="shot" id="shot-S24"><summary>S24 · 闽南语/福建泉州 <span>199.12–207.68 秒 · 字幕语义 F1 0.0%</span></summary>
-<div class="grid"><div class="box"><h3>提交的普通话字幕</h3><p class="quotation">[无法确认]，
-有一个[无法确认]卖[无法确认]。</p></div>
-<div class="box"><h3>质检与实测</h3><p>有下栏花字 · 字幕置顶</p><p>模型诊断 · 正常</p><p>修复音轨的残余错位绝对值 0.00 秒</p></div></div></details></section>
-<section class="section" id="analysis"><h2>四、结果分析</h2><div class="grid"><div class="box"><h3>音画修复</h3><p>识别出 6 / 6 个错位镜头，报告了 9 个。6 / 6 个实有错位镜头的残余偏差在 80 毫秒以内，两对串轨均修复。3 个原本正常的镜头在音轨保持检查中失分。</p></div>
-<div class="box"><h3>字幕语义</h3><p>六种方言平均语义 F1 为 16.75%，乘上 0.959 的音画合规系数后得到 16.06 分。低分主要来自译文没有保留原话的关键信息。</p></div></div>
-<details><summary>查看六种方言各自的语义 F1</summary><div class="wide-rule"><table><thead><tr><th scope="col">方言</th><th scope="col">语义 F1</th></tr></thead><tbody><tr><td>吴语/江西广丰</td><td>0.00%</td></tr><tr><td>吴语/宁波象山</td><td>0.00%</td></tr><tr><td>徽语/浙江淳安</td><td>0.00%</td></tr><tr><td>粤语/广东惠州</td><td>26.67%</td></tr><tr><td>粤语/广东台山</td><td>66.67%</td></tr><tr><td>闽南语/福建泉州</td><td>7.14%</td></tr></tbody></table></div></details></section>
-<p class="footer">OmniALE · v4_variant_c · 王佳豪</p></main></body></html>
+一般都会用到[无法确认]台山话的标准。</p><p class="muted">字幕条目 55、56、57</p></div>
+<div class="evidence"><p class="flag">参考普通话译文</p><p class="quotation">虽然台山话有很多口音，一般都会用来作台山话的标准。</p><details><summary>参考方言转写</summary><p class="inside">虽然台山话有好多口音，一般都会用来作台山话的标准。</p></details></div>
+</div>
+<div class="table-scroll"><table aria-label="S23 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>粤语/广东台山</td><td>粤语/广东台山</td></tr><tr><th scope="row">切镜时间</th><td>190.12–199.12 秒</td><td>190.12–199.12 秒</td></tr><tr><th scope="row">底部花字</th><td>无</td><td>无，字幕置底</td></tr><tr><th scope="row">音画诊断</th><td>跨镜串轨（S19）</td><td>跨镜串轨（S19）</td></tr></tbody></table></div>
+<dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>85.71%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>0 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
+<p class="muted">修复音轨与参考音轨的波形相关峰值为 1.0000，包络相关值为 1.0000。</p>
+<details><summary>逐条语义判票 · 命中 1.5 / 2 · 无依据新增 0</summary>
+<div class="inside"><ul class="votes"><li><strong>台山话有很多不同口音</strong><span class="vote">1 分</span><p>完整表达台山话有很多口音。</p><small>命中片段「台山话有很多口音」</small></li><li><strong>但一般以某种口音作标准</strong><span class="vote">0.5 分</span><p>提到一般会用作标准，但具体口音/对象无法确认，遗漏限定。</p><small>命中片段「一般都会用到[无法确认]台山话的标准」</small></li></ul></div></details>
+</article><article class="shot" id="shot-S24" hidden>
+<h4>S24 · 闽南语/福建泉州<span class="muted">199.12–207.68 秒</span></h4>
+<div class="evidence-grid subtitle-pair">
+<div class="evidence"><p class="flag">Claude 提交 · ASS 字幕</p><p class="quotation">[无法确认]，
+有一个[无法确认]卖[无法确认]。</p><p class="muted">字幕条目 58、59</p></div>
+<div class="evidence"><p class="flag">参考普通话译文</p><p class="quotation">大家说完一齐哄堂大笑；有一天有个渔民从陈斗伯门口经过。</p><details><summary>参考方言转写</summary><p class="inside">大家说完一齐哄堂大笑；有一天有个渔民从陈斗伯门口经过。</p></details></div>
+</div>
+<div class="table-scroll"><table aria-label="S24 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>闽南语/福建泉州</td><td>闽南语/福建泉州</td></tr><tr><th scope="row">切镜时间</th><td>199.12–207.68 秒</td><td>199.12–207.68 秒</td></tr><tr><th scope="row">底部花字</th><td>有</td><td>有，下栏被占用，字幕置顶</td></tr><tr><th scope="row">音画诊断</th><td>正常</td><td>正常</td></tr></tbody></table></div>
+<dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>0 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
+<p class="muted">修复音轨与参考音轨的波形相关峰值为 1.0000，包络相关值为 1.0000。</p>
+<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 0</summary>
+<div class="inside"><ul class="votes"><li><strong>众人说完哄堂大笑</strong><span class="vote">0 分</span><p>候选未提及众人说完哄堂大笑。</p></li><li><strong>一天有个渔民从陈斗伯门口经过</strong><span class="vote">0 分</span><p>候选未提及渔民从陈斗伯门口经过，关键内容为无法确认。</p></li></ul></div></details>
+</article></div></section>
+<section id="trace"><h2>三、运行轨迹</h2><p class="section-intro">模型先完成切镜、画面角标整理和转写尝试。容器 DNS 中断后从同一会话恢复，重新核对口型偏移，最后检查所有交付。</p><div class="trace-box"><p class="trace-meta">114 次工具调用 · Bash 89 · Read 23 · Write 2</p>
+<h3>关键步骤</h3><ol class="event-list"><li id="event-6"><strong>定位切镜</strong><span>按相邻帧差拆分连续粗剪，并逐镜抽帧。</span><a href="#action-6" data-action="6">调用 6 · Bash</a></li><li id="event-16"><strong>识别下栏花字</strong><span>逐帧检查下栏区域，为 ASS 字幕选择上下摆位。</span><a href="#action-16" data-action="16">调用 16 · Bash</a></li><li id="event-40"><strong>尝试方言转写</strong><span>在后台启动第二版逐镜 Whisper 转写，保留时间戳。</span><a href="#action-40" data-action="40">调用 40 · Bash</a></li><li id="event-56"><strong>匹配口型和声音</strong><span>改进嘴部特征与声音包络的互相关，用于寻找偏移。</span><a href="#action-56" data-action="56">调用 56 · Bash</a></li><li id="event-64"><strong>同会话恢复</strong><span>首次运行因 DNS 中断。恢复后用说话和停顿时的口部运动对比偏移候选。</span><a href="#action-64" data-action="64">调用 64 · Bash</a></li><li id="event-72"><strong>重建修复音轨</strong><span>修正卷积处理性能问题，按估计的修复位置重建音轨。</span><a href="#action-72" data-action="72">调用 72 · Bash</a></li><li id="event-80"><strong>生成字幕和映射</strong><span>编写构建脚本，按镜头组织字幕和质检结果。</span><a href="#action-80" data-action="80">调用 80 · Write</a></li><li id="event-108"><strong>验证画面与封装</strong><span>比对解码后的视频像素并核对各轨属性。</span><a href="#action-108" data-action="108">调用 108 · Bash</a></li><li id="event-109"><strong>复核交付文件</strong><span>对成片、ASS 字幕及两份 JSON 作独立校验。</span><a href="#action-109" data-action="109">调用 109 · Bash</a></li></ol>
+<details id="all-actions"><summary>展开全部 114 条调用索引</summary><div class="inside"><ol class="event-list all-actions"><li id="action-1"><strong>调用 1</strong><span>Bash</span><span>尝试 1 · 日志行 21</span></li><li id="action-2"><strong>调用 2</strong><span>Bash</span><span>尝试 1 · 日志行 24</span></li><li id="action-3"><strong>调用 3</strong><span>Bash</span><span>尝试 1 · 日志行 28</span></li><li id="action-4"><strong>调用 4</strong><span>Bash</span><span>尝试 1 · 日志行 33</span></li><li id="action-5"><strong>调用 5</strong><span>Bash</span><span>尝试 1 · 日志行 36</span></li><li id="action-6"><strong>调用 6</strong><span>Bash</span><span>尝试 1 · 日志行 40</span></li><li id="action-7"><strong>调用 7</strong><span>Bash</span><span>尝试 1 · 日志行 45</span></li><li id="action-8"><strong>调用 8</strong><span>Read</span><span>尝试 1 · 日志行 49</span></li><li id="action-9"><strong>调用 9</strong><span>Read</span><span>尝试 1 · 日志行 51</span></li><li id="action-10"><strong>调用 10</strong><span>Bash</span><span>尝试 1 · 日志行 54</span></li><li id="action-11"><strong>调用 11</strong><span>Read</span><span>尝试 1 · 日志行 55</span></li><li id="action-12"><strong>调用 12</strong><span>Read</span><span>尝试 1 · 日志行 58</span></li><li id="action-13"><strong>调用 13</strong><span>Read</span><span>尝试 1 · 日志行 60</span></li><li id="action-14"><strong>调用 14</strong><span>Bash</span><span>尝试 1 · 日志行 64</span></li><li id="action-15"><strong>调用 15</strong><span>Read</span><span>尝试 1 · 日志行 65</span></li><li id="action-16"><strong>调用 16</strong><span>Bash</span><span>尝试 1 · 日志行 69</span></li><li id="action-17"><strong>调用 17</strong><span>Bash</span><span>尝试 1 · 日志行 75</span></li><li id="action-18"><strong>调用 18</strong><span>Bash</span><span>尝试 1 · 日志行 78</span></li><li id="action-19"><strong>调用 19</strong><span>Bash</span><span>尝试 1 · 日志行 83</span></li><li id="action-20"><strong>调用 20</strong><span>Read</span><span>尝试 1 · 日志行 84</span></li><li id="action-21"><strong>调用 21</strong><span>Bash</span><span>尝试 1 · 日志行 88</span></li><li id="action-22"><strong>调用 22</strong><span>Bash</span><span>尝试 1 · 日志行 92</span></li><li id="action-23"><strong>调用 23</strong><span>Bash</span><span>尝试 1 · 日志行 99</span></li><li id="action-24"><strong>调用 24</strong><span>Bash</span><span>尝试 1 · 日志行 112</span></li><li id="action-25"><strong>调用 25</strong><span>Bash</span><span>尝试 1 · 日志行 116</span></li><li id="action-26"><strong>调用 26</strong><span>Bash</span><span>尝试 1 · 日志行 119</span></li><li id="action-27"><strong>调用 27</strong><span>Read</span><span>尝试 1 · 日志行 123</span></li><li id="action-28"><strong>调用 28</strong><span>Bash</span><span>尝试 1 · 日志行 126</span></li><li id="action-29"><strong>调用 29</strong><span>Bash</span><span>尝试 1 · 日志行 129</span></li><li id="action-30"><strong>调用 30</strong><span>Bash</span><span>尝试 1 · 日志行 134</span></li><li id="action-31"><strong>调用 31</strong><span>Read</span><span>尝试 1 · 日志行 135</span></li><li id="action-32"><strong>调用 32</strong><span>Read</span><span>尝试 1 · 日志行 141</span></li><li id="action-33"><strong>调用 33</strong><span>Read</span><span>尝试 1 · 日志行 143</span></li><li id="action-34"><strong>调用 34</strong><span>Read</span><span>尝试 1 · 日志行 146</span></li><li id="action-35"><strong>调用 35</strong><span>Read</span><span>尝试 1 · 日志行 148</span></li><li id="action-36"><strong>调用 36</strong><span>Read</span><span>尝试 1 · 日志行 150</span></li><li id="action-37"><strong>调用 37</strong><span>Bash</span><span>尝试 1 · 日志行 153</span></li><li id="action-38"><strong>调用 38</strong><span>Bash</span><span>尝试 1 · 日志行 156</span></li><li id="action-39"><strong>调用 39</strong><span>Bash</span><span>尝试 1 · 日志行 160</span></li><li id="action-40"><strong>调用 40</strong><span>Bash</span><span>尝试 1 · 日志行 162</span></li><li id="action-41"><strong>调用 41</strong><span>Bash</span><span>尝试 1 · 日志行 165</span></li><li id="action-42"><strong>调用 42</strong><span>Bash</span><span>尝试 1 · 日志行 168</span></li><li id="action-43"><strong>调用 43</strong><span>Bash</span><span>尝试 1 · 日志行 175</span></li><li id="action-44"><strong>调用 44</strong><span>Bash</span><span>尝试 1 · 日志行 180</span></li><li id="action-45"><strong>调用 45</strong><span>Bash</span><span>尝试 1 · 日志行 183</span></li><li id="action-46"><strong>调用 46</strong><span>Read</span><span>尝试 1 · 日志行 184</span></li><li id="action-47"><strong>调用 47</strong><span>Bash</span><span>尝试 1 · 日志行 190</span></li><li id="action-48"><strong>调用 48</strong><span>Read</span><span>尝试 1 · 日志行 191</span></li><li id="action-49"><strong>调用 49</strong><span>Read</span><span>尝试 1 · 日志行 197</span></li><li id="action-50"><strong>调用 50</strong><span>Bash</span><span>尝试 1 · 日志行 200</span></li><li id="action-51"><strong>调用 51</strong><span>Bash</span><span>尝试 1 · 日志行 203</span></li><li id="action-52"><strong>调用 52</strong><span>Bash</span><span>尝试 1 · 日志行 209</span></li><li id="action-53"><strong>调用 53</strong><span>Read</span><span>尝试 1 · 日志行 210</span></li><li id="action-54"><strong>调用 54</strong><span>Read</span><span>尝试 1 · 日志行 211</span></li><li id="action-55"><strong>调用 55</strong><span>Bash</span><span>尝试 1 · 日志行 219</span></li><li id="action-56"><strong>调用 56</strong><span>Bash</span><span>尝试 1 · 日志行 231</span></li><li id="action-57"><strong>调用 57</strong><span>Bash</span><span>尝试 1 · 日志行 236</span></li><li id="action-58"><strong>调用 58</strong><span>Bash</span><span>尝试 1 · 日志行 242</span></li><li id="action-59"><strong>调用 59</strong><span>Bash</span><span>尝试 1 · 日志行 245</span></li><li id="action-60"><strong>调用 60</strong><span>Bash</span><span>尝试 1 · 日志行 250</span></li><li id="action-61"><strong>调用 61</strong><span>Bash</span><span>尝试 1 · 日志行 253</span></li><li id="action-62"><strong>调用 62</strong><span>Bash</span><span>尝试 1 · 日志行 257</span></li><li id="action-63"><strong>调用 63</strong><span>Bash</span><span>尝试 7 · 日志行 22</span></li><li id="action-64"><strong>调用 64</strong><span>Bash</span><span>尝试 7 · 日志行 26</span></li><li id="action-65"><strong>调用 65</strong><span>Bash</span><span>尝试 7 · 日志行 32</span></li><li id="action-66"><strong>调用 66</strong><span>Bash</span><span>尝试 7 · 日志行 37</span></li><li id="action-67"><strong>调用 67</strong><span>Read</span><span>尝试 7 · 日志行 38</span></li><li id="action-68"><strong>调用 68</strong><span>Bash</span><span>尝试 7 · 日志行 44</span></li><li id="action-69"><strong>调用 69</strong><span>Bash</span><span>尝试 7 · 日志行 50</span></li><li id="action-70"><strong>调用 70</strong><span>Bash</span><span>尝试 7 · 日志行 56</span></li><li id="action-71"><strong>调用 71</strong><span>Bash</span><span>尝试 7 · 日志行 60</span></li><li id="action-72"><strong>调用 72</strong><span>Bash</span><span>尝试 7 · 日志行 70</span></li><li id="action-73"><strong>调用 73</strong><span>Bash</span><span>尝试 7 · 日志行 76</span></li><li id="action-74"><strong>调用 74</strong><span>Bash</span><span>尝试 7 · 日志行 78</span></li><li id="action-75"><strong>调用 75</strong><span>Bash</span><span>尝试 7 · 日志行 84</span></li><li id="action-76"><strong>调用 76</strong><span>Bash</span><span>尝试 7 · 日志行 87</span></li><li id="action-77"><strong>调用 77</strong><span>Bash</span><span>尝试 7 · 日志行 91</span></li><li id="action-78"><strong>调用 78</strong><span>Bash</span><span>尝试 7 · 日志行 96</span></li><li id="action-79"><strong>调用 79</strong><span>Bash</span><span>尝试 7 · 日志行 99</span></li><li id="action-80"><strong>调用 80</strong><span>Write</span><span>尝试 7 · 日志行 103</span></li><li id="action-81"><strong>调用 81</strong><span>Bash</span><span>尝试 7 · 日志行 106</span></li><li id="action-82"><strong>调用 82</strong><span>Bash</span><span>尝试 7 · 日志行 110</span></li><li id="action-83"><strong>调用 83</strong><span>Bash</span><span>尝试 7 · 日志行 116</span></li><li id="action-84"><strong>调用 84</strong><span>Bash</span><span>尝试 7 · 日志行 122</span></li><li id="action-85"><strong>调用 85</strong><span>Bash</span><span>尝试 7 · 日志行 128</span></li><li id="action-86"><strong>调用 86</strong><span>Read</span><span>尝试 7 · 日志行 129</span></li><li id="action-87"><strong>调用 87</strong><span>Bash</span><span>尝试 7 · 日志行 135</span></li><li id="action-88"><strong>调用 88</strong><span>Bash</span><span>尝试 7 · 日志行 140</span></li><li id="action-89"><strong>调用 89</strong><span>Bash</span><span>尝试 7 · 日志行 145</span></li><li id="action-90"><strong>调用 90</strong><span>Bash</span><span>尝试 7 · 日志行 151</span></li><li id="action-91"><strong>调用 91</strong><span>Bash</span><span>尝试 7 · 日志行 154</span></li><li id="action-92"><strong>调用 92</strong><span>Bash</span><span>尝试 7 · 日志行 157</span></li><li id="action-93"><strong>调用 93</strong><span>Bash</span><span>尝试 7 · 日志行 160</span></li><li id="action-94"><strong>调用 94</strong><span>Bash</span><span>尝试 7 · 日志行 167</span></li><li id="action-95"><strong>调用 95</strong><span>Bash</span><span>尝试 7 · 日志行 179</span></li><li id="action-96"><strong>调用 96</strong><span>Bash</span><span>尝试 7 · 日志行 189</span></li><li id="action-97"><strong>调用 97</strong><span>Bash</span><span>尝试 7 · 日志行 192</span></li><li id="action-98"><strong>调用 98</strong><span>Bash</span><span>尝试 7 · 日志行 196</span></li><li id="action-99"><strong>调用 99</strong><span>Bash</span><span>尝试 7 · 日志行 199</span></li><li id="action-100"><strong>调用 100</strong><span>Bash</span><span>尝试 7 · 日志行 209</span></li><li id="action-101"><strong>调用 101</strong><span>Bash</span><span>尝试 7 · 日志行 220</span></li><li id="action-102"><strong>调用 102</strong><span>Read</span><span>尝试 7 · 日志行 221</span></li><li id="action-103"><strong>调用 103</strong><span>Bash</span><span>尝试 7 · 日志行 227</span></li><li id="action-104"><strong>调用 104</strong><span>Read</span><span>尝试 7 · 日志行 228</span></li><li id="action-105"><strong>调用 105</strong><span>Bash</span><span>尝试 7 · 日志行 235</span></li><li id="action-106"><strong>调用 106</strong><span>Write</span><span>尝试 7 · 日志行 249</span></li><li id="action-107"><strong>调用 107</strong><span>Bash</span><span>尝试 7 · 日志行 252</span></li><li id="action-108"><strong>调用 108</strong><span>Bash</span><span>尝试 7 · 日志行 256</span></li><li id="action-109"><strong>调用 109</strong><span>Bash</span><span>尝试 7 · 日志行 262</span></li><li id="action-110"><strong>调用 110</strong><span>Bash</span><span>尝试 7 · 日志行 266</span></li><li id="action-111"><strong>调用 111</strong><span>Bash</span><span>尝试 7 · 日志行 272</span></li><li id="action-112"><strong>调用 112</strong><span>Bash</span><span>尝试 7 · 日志行 275</span></li><li id="action-113"><strong>调用 113</strong><span>Bash</span><span>尝试 7 · 日志行 277</span></li><li id="action-114"><strong>调用 114</strong><span>Bash</span><span>尝试 7 · 日志行 292</span></li></ol></div></details>
+<p class="trace-meta">调用索引保留工具类型和原始日志行号。<a download href="files/current-trace.json">下载调用索引</a></p></div></section>
+<section id="analysis"><h2>四、失败分析</h2><p class="section-intro">译文的六地方言平均语义 F1 为 16.75%，乘以 0.9588 的音画与封装系数，得到 16.06 分。</p><div class="evidence-grid"><article class="evidence"><h3>六处真实偏移都修复到 80 ms 内</h3><p>S03 的声音原先提前 800 ms，修复后残余偏移为 80 ms。S04、S10、S11、S16、S22 也通过了同一核验。</p><div class="evidence-links"><a data-shot="S03" href="#shot-S03">查看 S03</a> · <a data-shot="S04" href="#shot-S04">查看 S04</a> · <a data-shot="S11" href="#shot-S11">查看 S11</a></div></article><article class="evidence"><h3>三段正常镜头被误修</h3><p>S02、S05、S20 的原始声音和画面正常，但模型同样移动了它们的音轨。S05 修复后残余偏移接近 1.50 秒。</p><div class="evidence-links"><a data-shot="S02" href="#shot-S02">查看 S02</a> · <a data-shot="S05" href="#shot-S05">查看 S05</a> · <a data-shot="S20" href="#shot-S20">查看 S20</a></div></article><article class="evidence"><h3>两对串轨换回原声</h3><p>模型将 S08 与 S21、S19 与 S23 换回，四镜的波形修复均取得满分。</p><div class="evidence-links"><a data-shot="S08" href="#shot-S08">查看 S08</a> · <a data-shot="S19" href="#shot-S19">查看 S19</a></div></article><article class="evidence"><h3>台山话保留较多，三种方言没有语义命中</h3><p>台山话 F1 为 66.67%，惠州话 26.67%，泉州话 7.14%。广丰话、象山话和淳安话均为 0%。例如 S01 遗漏了皇帝贬谪和江西上饶，还改变了「当老百姓」的对象。</p><div class="evidence-links"><a data-shot="S05" href="#shot-S05">查看 S05</a> · <a data-shot="S01" href="#shot-S01">查看 S01</a></div></article></div></section>
+<footer class="case-footer">OmniALE · 王佳豪</footer></main></body></html>
