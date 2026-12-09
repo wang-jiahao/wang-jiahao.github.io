@@ -87,7 +87,7 @@ Dialogue: 0,0:00:07.82,0:00:09.54,Top,S01,0,0,0,,{\an8}然后我会帮你[无法
 <p class="source-note"><strong>总分 0.95 / 100</strong>。先过成片、画面保真、非静音、可切换字幕及配套文件的硬检查。通过后，六种方言等权的语义百分分乘以 <strong>0.15 + 0.85 × 音画得分率<sup>0.7</sup> × 视觉与封装得分率<sup>0.5</sup></strong>。本次为 1.19 × 0.7995。</p>
 <details><summary>展开音画诊断与修复的 30 分</summary><div class="inside"><div class="table-scroll"><table aria-label="音画细项"><thead><tr><th scope="col">音画细项</th><th scope="col">得分</th><th scope="col">核查依据</th></tr></thead><tbody><tr><th scope="row">漂移诊断</th><td>2.57 / 6</td><td>命中 3 / 6 镜，提交 8 镜</td></tr><tr><th scope="row">串轨诊断</th><td>4.00 / 4</td><td>命中 2 / 2 对，提交 2 对</td></tr><tr><th scope="row">漂移修复</th><td>5.00 / 10</td><td>波形相关峰值至少 0.55。残余偏移不超过 120 ms 得满分，120–300 ms 之间线性递减，300 ms 起不得分。</td></tr><tr><th scope="row">串轨修复</th><td>6.00 / 6</td><td>逐镜与正确的参考音轨比较波形和时序。</td></tr><tr><th scope="row">正常镜头保持</th><td>2.86 / 4</td><td>逐镜用原声核对修复后的波形和时序。</td></tr></tbody></table></div></div></details>
 <details><summary>展开切镜、摆位与封装的 20 分</summary><div class="inside"><p>视觉 15 分包括片头牌 5 分、下栏花字 5 分和 ASS 样式 5 分。ASS 样式由安全区 3 分、切镜对齐 1 分、可读性 1 分组成。</p><p>封装 5 分来自文件检查 1 分、MKV 格式 1 分、画面 SSIM 2 分和字幕一致性 1 分。字幕条数须一致，至少 98% 的条目须满足文字匹配且起止误差不超过 50 ms。</p></div></details>
-<details><summary>展开六种方言的语义 F1 与裁判记录</summary><div class="inside"><div class="table-scroll"><table aria-label="六地方言的语义 F1"><thead><tr><th scope="col">方言</th><th scope="col">镜头数</th><th scope="col">语义 F1</th></tr></thead><tbody><tr><th scope="row">吴语/上海</th><td>4</td><td>0.00%</td></tr><tr><th scope="row">吴语/浙江温州</th><td>4</td><td>0.00%</td></tr><tr><th scope="row">赣语/江西奉新</th><td>4</td><td>7.14%</td></tr><tr><th scope="row">客家话/广东梅州</th><td>4</td><td>0.00%</td></tr><tr><th scope="row">闽南语/广东潮汕</th><td>4</td><td>0.00%</td></tr><tr><th scope="row">闽语/海南文昌</th><td>4</td><td>0.00%</td></tr></tbody></table></div><p class="muted">每镜根据译文保留的语义要点及无依据新增计算 F1。先平均同一方言的镜头，再等权平均六种方言。裁判调用日志记录 Qwen3.8-Omni Flash（xhigh），评分汇总 JSON 的标签为 Gemini 4 Hydrogen（High）。</p><a href="files/current-assessment.json" download>下载评分记录 ↓</a></div></details>
+<details><summary>展开六种方言的语义 F1 与裁判记录</summary><div class="inside"><div class="table-scroll"><table aria-label="六地方言的语义 F1"><thead><tr><th scope="col">方言</th><th scope="col">镜头数</th><th scope="col">语义 F1</th></tr></thead><tbody><tr><th scope="row">吴语/上海</th><td>4</td><td>0.00%</td></tr><tr><th scope="row">吴语/浙江温州</th><td>4</td><td>0.00%</td></tr><tr><th scope="row">赣语/江西奉新</th><td>4</td><td>7.14%</td></tr><tr><th scope="row">客家话/广东梅州</th><td>4</td><td>0.00%</td></tr><tr><th scope="row">闽南语/广东潮汕</th><td>4</td><td>0.00%</td></tr><tr><th scope="row">闽语/海南文昌</th><td>4</td><td>0.00%</td></tr></tbody></table></div><p class="muted">每镜根据译文保留的语义要点及无依据新增计算 F1。先平均同一方言的镜头，再等权平均六种方言。裁判为 Gemini 4 Hydrogen（High），每份交付评一轮。</p><a href="files/current-assessment.json" download>下载评分记录 ↓</a></div></details>
 <div class="panel shot-panel" id="shots"><div class="workbench-heading"><div><h3>逐镜证据</h3><p class="muted">切换镜头查看模型字幕、参考译文、音轨诊断和每条语义判票。</p></div><div class="shot-control"><label for="shot-select">选择镜头</label><select id="shot-select"><option value="S01">S01 · 吴语/上海</option><option value="S02">S02 · 吴语/浙江温州</option><option value="S03">S03 · 赣语/江西奉新</option><option value="S04">S04 · 客家话/广东梅州</option><option value="S05">S05 · 闽南语/广东潮汕</option><option value="S06">S06 · 闽语/海南文昌</option><option value="S07">S07 · 吴语/上海</option><option value="S08">S08 · 吴语/浙江温州</option><option value="S09">S09 · 赣语/江西奉新</option><option value="S10">S10 · 客家话/广东梅州</option><option value="S11">S11 · 闽南语/广东潮汕</option><option value="S12">S12 · 闽语/海南文昌</option><option value="S13">S13 · 吴语/上海</option><option value="S14">S14 · 吴语/浙江温州</option><option value="S15">S15 · 赣语/江西奉新</option><option value="S16">S16 · 客家话/广东梅州</option><option value="S17">S17 · 闽南语/广东潮汕</option><option value="S18">S18 · 闽语/海南文昌</option><option value="S19">S19 · 吴语/上海</option><option value="S20">S20 · 吴语/浙江温州</option><option value="S21">S21 · 赣语/江西奉新</option><option value="S22">S22 · 客家话/广东梅州</option><option value="S23">S23 · 闽南语/广东潮汕</option><option value="S24">S24 · 闽语/海南文昌</option></select></div></div><article class="shot" id="shot-S01">
 <h4>S01 · 吴语/上海<span class="muted">0.00–10.44 秒</span></h4>
 <div class="evidence-grid subtitle-pair">
@@ -99,8 +99,9 @@ Dialogue: 0,0:00:07.82,0:00:09.54,Top,S01,0,0,0,,{\an8}然后我会帮你[无法
 <div class="table-scroll"><table aria-label="S01 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>吴语/上海</td><td>吴语/上海</td></tr><tr><th scope="row">切镜时间</th><td>0.00–10.44 秒</td><td>0.00–10.44 秒</td></tr><tr><th scope="row">底部花字</th><td>有</td><td>有，下栏被占用，字幕置顶</td></tr><tr><th scope="row">音画诊断</th><td>正常</td><td>正常</td></tr></tbody></table></div>
 <dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>0 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
 <p class="muted">修复音轨与参考音轨的波形相关峰值为 1.0000，包络相关值为 1.0000。</p>
-<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 1</summary>
-<div class="inside"><ul class="votes"><li><strong>小时候在家里和父母讲上海话</strong><span class="vote">0 分</span><p>候选未提及小时候、家里、父母或上海话。</p></li><li><strong>工作和学校里讲普通话</strong><span class="vote">0 分</span><p>候选未表达在工作或学校里讲普通话。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「我会帮你做事」<p>来源未提及帮忙做事，属无依据新增。</p></li></ul></div></details>
+<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 2</summary>
+<div class="inside"><ul class="votes"><li><strong>小时候在家里和父母讲上海话</strong><span class="vote">0 分</span><p>候选字幕未提及小时候、在家里、与父母及讲上海话等内容。</p></li><li><strong>工作和学校里讲普通话</strong><span class="vote">0 分</span><p>虽出现“普通话”，但遗漏工作和学校语境，且语义变为“帮你……普通话”，未译出原命题。</p><small>命中片段「然后我会帮你[无法确认]普通话」</small></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「如果你想让我帮忙的话
+我会帮你做事」<p>无依据新增提供帮助与帮忙做事的内容。</p></li><li>「然后我会帮你[无法确认]普通话」<p>无依据新增“帮你……普通话”的陈述。</p></li></ul></div></details>
 </article><article class="shot" id="shot-S02" hidden>
 <h4>S02 · 吴语/浙江温州<span class="muted">10.44–17.84 秒</span></h4>
 <div class="evidence-grid subtitle-pair">
@@ -112,8 +113,8 @@ Dialogue: 0,0:00:07.82,0:00:09.54,Top,S01,0,0,0,,{\an8}然后我会帮你[无法
 <div class="table-scroll"><table aria-label="S02 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>吴语/浙江温州</td><td>吴语/浙江温州</td></tr><tr><th scope="row">切镜时间</th><td>10.44–17.84 秒</td><td>10.44–17.84 秒</td></tr><tr><th scope="row">底部花字</th><td>无</td><td>无，字幕置底</td></tr><tr><th scope="row">音画诊断</th><td>正常</td><td>正常</td></tr></tbody></table></div>
 <dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>0 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
 <p class="muted">修复音轨与参考音轨的波形相关峰值为 1.0000，包络相关值为 1.0000。</p>
-<details><summary>逐条语义判票 · 命中 0 / 3 · 无依据新增 0</summary>
-<div class="inside"><ul class="votes"><li><strong>带着几个亲兵骑马走出白鹿城</strong><span class="vote">0 分</span><p>候选未提及带亲兵骑马走出白鹿城。</p></li><li><strong>城北有瓯江天险</strong><span class="vote">0 分</span><p>候选未提及城北有瓯江天险。</p></li><li><strong>东南西三面有山</strong><span class="vote">0 分</span><p>候选未提及东南西三面有山。</p></li></ul></div></details>
+<details><summary>逐条语义判票 · 命中 0 / 3 · 无依据新增 2</summary>
+<div class="inside"><ul class="votes"><li><strong>带着几个亲兵骑马走出白鹿城</strong><span class="vote">0 分</span><p>候选字幕未提及带着亲兵骑马走出白鹿城。</p></li><li><strong>城北有瓯江天险</strong><span class="vote">0 分</span><p>候选字幕未提及城北有瓯江天险。</p></li><li><strong>东南西三面有山</strong><span class="vote">0 分</span><p>候选字幕未提及东南西三面有山。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「学校里的人」<p>无依据新增“学校里的人”。</p></li><li>「要熬过」<p>无依据新增“要熬过”。</p></li></ul></div></details>
 </article><article class="shot" id="shot-S03" hidden>
 <h4>S03 · 赣语/江西奉新<span class="muted">17.84–27.88 秒</span></h4>
 <div class="evidence-grid subtitle-pair">
@@ -126,7 +127,7 @@ Dialogue: 0,0:00:07.82,0:00:09.54,Top,S01,0,0,0,,{\an8}然后我会帮你[无法
 <dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>800 ms</dd></div><div><dt>波形修复得分</dt><dd>0%</dd></div></dl>
 <p class="muted">修复音轨与参考音轨的波形相关峰值为 0.9792，包络相关值为 0.9454。</p>
 <details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 2</summary>
-<div class="inside"><ul class="votes"><li><strong>父亲常从大城市买糖或巧克力回来吃</strong><span class="vote">0 分</span><p>候选说买小鱼仔，未表达从大城市买糖或巧克力。</p></li><li><strong>所以从小吃糖太多伤了牙齿</strong><span class="vote">0 分</span><p>候选未提及从小吃糖太多伤牙齿。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「他买了些[无法确认]的小鱼仔」<p>来源为买糖或巧克力，小鱼仔无依据且与来源对象不符。</p></li><li>「所以我家里的小鸭子就在那里」<p>来源未提及小鸭子，属无依据新增。</p></li></ul></div></details>
+<div class="inside"><ul class="votes"><li><strong>父亲常从大城市买糖或巧克力回来吃</strong><span class="vote">0 分</span><p>将从大城市买糖或巧克力错译为买小鱼仔，核心宾语和地点均不符。</p><small>命中片段「他买了些[无法确认]的小鱼仔」</small></li><li><strong>所以从小吃糖太多伤了牙齿</strong><span class="vote">0 分</span><p>候选字幕未提及从小吃糖多伤牙齿。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「他买了些[无法确认]的小鱼仔」<p>与原文买糖或巧克力矛盾，无依据新增“小鱼仔”。</p></li><li>「所以我家里的小鸭子就在那里」<p>无依据新增“家里的小鸭子就在那里”。</p></li></ul></div></details>
 </article><article class="shot" id="shot-S04" hidden>
 <h4>S04 · 客家话/广东梅州<span class="muted">27.88–36.08 秒</span></h4>
 <div class="evidence-grid subtitle-pair">
@@ -138,8 +139,8 @@ Dialogue: 0,0:00:07.82,0:00:09.54,Top,S01,0,0,0,,{\an8}然后我会帮你[无法
 <div class="table-scroll"><table aria-label="S04 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>客家话/广东梅州</td><td>客家话/广东梅州</td></tr><tr><th scope="row">切镜时间</th><td>27.88–36.08 秒</td><td>27.88–36.08 秒</td></tr><tr><th scope="row">底部花字</th><td>无</td><td>无，字幕置底</td></tr><tr><th scope="row">音画诊断</th><td>跨镜串轨（S19）</td><td>跨镜串轨（S19）</td></tr></tbody></table></div>
 <dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>0 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
 <p class="muted">修复音轨与参考音轨的波形相关峰值为 1.0000，包络相关值为 1.0000。</p>
-<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 1</summary>
-<div class="inside"><ul class="votes"><li><strong>从国外回来的被称为番客</strong><span class="vote">0 分</span><p>候选未提及从国外回来的人被称为番客。</p></li><li><strong>带番字的食物中番薯最出名</strong><span class="vote">0 分</span><p>候选未提及番薯最出名。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「我还在这儿呢」<p>来源未提及说话人在此处，属无依据新增。</p></li></ul></div></details>
+<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 2</summary>
+<div class="inside"><ul class="votes"><li><strong>从国外回来的被称为番客</strong><span class="vote">0 分</span><p>仅出现“甚至”，遗漏“从国外回来的”及“被称为番客”的核心内容。</p><small>命中片段「他们甚至[无法确认]了」</small></li><li><strong>带番字的食物中番薯最出名</strong><span class="vote">0 分</span><p>未提及带“番”字食物及“番薯”，且将“最出名”错译为“最全面”。</p><small>命中片段「其中一个[无法确认]是最全面的」</small></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「我跟你说 我还在这儿呢」<p>无依据新增“我还在这儿呢”。</p></li><li>「其中一个[无法确认]是最全面的」<p>无依据新增“最全面的”，与原文“最出名”不符。</p></li></ul></div></details>
 </article><article class="shot" id="shot-S05" hidden>
 <h4>S05 · 闽南语/广东潮汕<span class="muted">36.08–43.52 秒</span></h4>
 <div class="evidence-grid subtitle-pair">
@@ -151,8 +152,9 @@ Dialogue: 0,0:00:07.82,0:00:09.54,Top,S01,0,0,0,,{\an8}然后我会帮你[无法
 <div class="table-scroll"><table aria-label="S05 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>闽南语/广东潮汕</td><td>闽南语/广东潮汕</td></tr><tr><th scope="row">切镜时间</th><td>36.08–43.52 秒</td><td>36.08–43.52 秒</td></tr><tr><th scope="row">底部花字</th><td>有</td><td>有，下栏被占用，字幕置顶</td></tr><tr><th scope="row">音画诊断</th><td>正常</td><td>正常</td></tr></tbody></table></div>
 <dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>0 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
 <p class="muted">修复音轨与参考音轨的波形相关峰值为 1.0000，包络相关值为 1.0000。</p>
-<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 1</summary>
-<div class="inside"><ul class="votes"><li><strong>明正德六年考中进士并名扬潮州府</strong><span class="vote">0 分</span><p>候选未提及明正德六年考中进士或名扬潮州府。</p></li><li><strong>起初被授予户科给事中</strong><span class="vote">0 分</span><p>候选未提及起初被授予户科给事中。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「而且又不太好」<p>来源未评价此事不好，属无依据新增。</p></li></ul></div></details>
+<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 2</summary>
+<div class="inside"><ul class="votes"><li><strong>明正德六年考中进士并名扬潮州府</strong><span class="vote">0 分</span><p>候选字幕未提及明正德六年考中进士及名扬潮州府。</p></li><li><strong>起初被授予户科给事中</strong><span class="vote">0 分</span><p>候选字幕未提及起初被授予户科给事中。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「在那些年代 当时是什么人来打招呼的？」<p>无依据新增“当时是什么人来打招呼的”。</p></li><li>「这件事比较[无法确认]
+而且又不太好」<p>无依据新增对“这件事”的负面评价“而且又不太好”。</p></li></ul></div></details>
 </article><article class="shot" id="shot-S06" hidden>
 <h4>S06 · 闽语/海南文昌<span class="muted">43.52–52.20 秒</span></h4>
 <div class="evidence-grid subtitle-pair">
@@ -164,8 +166,8 @@ Dialogue: 0,0:00:07.82,0:00:09.54,Top,S01,0,0,0,,{\an8}然后我会帮你[无法
 <div class="table-scroll"><table aria-label="S06 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>闽语/海南文昌</td><td>闽语/海南文昌</td></tr><tr><th scope="row">切镜时间</th><td>43.52–52.20 秒</td><td>43.52–52.20 秒</td></tr><tr><th scope="row">底部花字</th><td>无</td><td>无，字幕置底</td></tr><tr><th scope="row">音画诊断</th><td>口型偏移（声音超前 1.36 秒）</td><td>口型偏移（声音超前 0.92 秒）</td></tr></tbody></table></div>
 <dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>440 ms</dd></div><div><dt>波形修复得分</dt><dd>0%</dd></div></dl>
 <p class="muted">修复音轨与参考音轨的波形相关峰值为 0.8870，包络相关值为 0.7449。</p>
-<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 1</summary>
-<div class="inside"><ul class="votes"><li><strong>玉皇大帝来到南海做客</strong><span class="vote">0 分</span><p>候选未提及玉皇大帝来到南海做客。</p></li><li><strong>从未吃过这么美味的饭菜</strong><span class="vote">0 分</span><p>候选未提及从未吃过这么好吃的饭菜。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「不知道该回哪里」<p>来源未提及不知回哪里，属无依据新增。</p></li></ul></div></details>
+<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 3</summary>
+<div class="inside"><ul class="votes"><li><strong>玉皇大帝来到南海做客</strong><span class="vote">0 分</span><p>候选字幕未提及玉皇大帝来到南海做客。</p></li><li><strong>从未吃过这么美味的饭菜</strong><span class="vote">0 分</span><p>候选字幕未提及从未吃过这么美味的饭菜。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「说的是[无法确认]的道理」<p>无依据新增“说的是……的道理”。</p></li><li>「不知道该回哪里」<p>无依据新增“不知道该回哪里”。</p></li><li>「我家的门」<p>无依据新增“我家的门”。</p></li></ul></div></details>
 </article><article class="shot" id="shot-S07" hidden>
 <h4>S07 · 吴语/上海<span class="muted">52.20–59.08 秒</span></h4>
 <div class="evidence-grid subtitle-pair">
@@ -177,8 +179,9 @@ Dialogue: 0,0:00:07.82,0:00:09.54,Top,S01,0,0,0,,{\an8}然后我会帮你[无法
 <dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>0 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
 <p class="muted">修复音轨与参考音轨的波形相关峰值为 1.0000，包络相关值为 1.0000。</p>
 <details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 1</summary>
-<div class="inside"><ul class="votes"><li><strong>现在上海讲上海话的人越来越少</strong><span class="vote">0 分</span><p>候选主语为男女之间的无法确认对象，非讲上海话的人越来越少。</p></li><li><strong>甚至很多上海人也不会讲上海话</strong><span class="vote">0 分</span><p>候选未提及很多上海人不会讲上海话。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「现在男人和女人之间的[无法确认]
-越来越少了」<p>来源讨论讲上海话的人数，未涉及男女之间的对象减少。</p></li></ul></div></details>
+<div class="inside"><ul class="votes"><li><strong>现在上海讲上海话的人越来越少</strong><span class="vote">0 分</span><p>将“上海讲上海话的人越来越少”错译为“男人和女人之间的……越来越少了”，主体错误。</p><small>命中片段「现在男人和女人之间的[无法确认]
+越来越少了」</small></li><li><strong>甚至很多上海人也不会讲上海话</strong><span class="vote">0 分</span><p>候选字幕未提及很多上海人也不会讲上海话。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「现在男人和女人之间的[无法确认]
+越来越少了」<p>无依据新增“现在男人和女人之间的……越来越少了”。</p></li></ul></div></details>
 </article><article class="shot" id="shot-S08" hidden>
 <h4>S08 · 吴语/浙江温州<span class="muted">59.08–66.08 秒</span></h4>
 <div class="evidence-grid subtitle-pair">
@@ -191,8 +194,8 @@ Dialogue: 0,0:00:07.82,0:00:09.54,Top,S01,0,0,0,,{\an8}然后我会帮你[无法
 <div class="table-scroll"><table aria-label="S08 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>吴语/浙江温州</td><td>吴语/浙江温州</td></tr><tr><th scope="row">切镜时间</th><td>59.08–66.08 秒</td><td>59.08–66.08 秒</td></tr><tr><th scope="row">底部花字</th><td>有</td><td>有，下栏被占用，字幕置顶</td></tr><tr><th scope="row">音画诊断</th><td>跨镜串轨（S17）</td><td>跨镜串轨（S17）</td></tr></tbody></table></div>
 <dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>0 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
 <p class="muted">修复音轨与参考音轨的波形相关峰值为 1.0000，包络相关值为 1.0000。</p>
-<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 0</summary>
-<div class="inside"><ul class="votes"><li><strong>骑马走到华盖山脚下往东门外走</strong><span class="vote">0 分</span><p>候选未提及骑马到华盖山脚下往东门外走。</p></li><li><strong>突然冲出一百多个元朝兵追赶朱元璋</strong><span class="vote">0 分</span><p>候选未提及元朝兵冲出追赶朱元璋。</p></li></ul></div></details>
+<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 3</summary>
+<div class="inside"><ul class="votes"><li><strong>骑马走到华盖山脚下往东门外走</strong><span class="vote">0 分</span><p>候选字幕未提及骑马走到华盖山脚下往东门外走。</p></li><li><strong>突然冲出一百多个元朝兵追赶朱元璋</strong><span class="vote">0 分</span><p>候选字幕未提及冲出一百多个元朝兵追赶朱元璋。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「不要动我的手」<p>无依据新增“不要动我的手”。</p></li><li>「去把鸡给姐姐」<p>无依据新增“去把鸡给姐姐”。</p></li><li>「红尾鱼」<p>无依据新增“红尾鱼”。</p></li></ul></div></details>
 </article><article class="shot" id="shot-S09" hidden>
 <h4>S09 · 赣语/江西奉新<span class="muted">66.08–73.60 秒</span></h4>
 <div class="evidence-grid subtitle-pair">
@@ -204,7 +207,7 @@ Dialogue: 0,0:00:07.82,0:00:09.54,Top,S01,0,0,0,,{\an8}然后我会帮你[无法
 <dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>28.57%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>80 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
 <p class="muted">修复音轨与参考音轨的波形相关峰值为 0.9684，包络相关值为 0.9307。</p>
 <details><summary>逐条语义判票 · 命中 0.5 / 2 · 无依据新增 1</summary>
-<div class="inside"><ul class="votes"><li><strong>因经营不善国营石墨厂倒闭</strong><span class="vote">0.5 分</span><p>表达了因经营不善导致倒闭，但遗漏国营石墨厂这一具体对象。</p><small>命中片段「因为经营不善 [无法确认] 就倒闭了一家」</small></li><li><strong>倒闭后父亲失去了工作</strong><span class="vote">0 分</span><p>候选未提及父亲倒闭后失去工作。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「刚才我爷爷没有说出来」<p>来源未提及爷爷没有说出来，属无依据新增。</p></li></ul></div></details>
+<div class="inside"><ul class="votes"><li><strong>因经营不善国营石墨厂倒闭</strong><span class="vote">0.5 分</span><p>正确译出因经营不善而倒闭的核心事件，但遗漏主语“国营石墨厂”。</p><small>命中片段「因为经营不善 [无法确认] 就倒闭了一家」</small></li><li><strong>倒闭后父亲失去了工作</strong><span class="vote">0 分</span><p>候选字幕未提及倒闭后父亲失去工作。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「刚才我爷爷没有说出来」<p>无依据新增“刚才我爷爷没有说出来”。</p></li></ul></div></details>
 </article><article class="shot" id="shot-S10" hidden>
 <h4>S10 · 客家话/广东梅州<span class="muted">73.60–80.28 秒</span></h4>
 <div class="evidence-grid subtitle-pair">
@@ -215,8 +218,8 @@ Dialogue: 0,0:00:07.82,0:00:09.54,Top,S01,0,0,0,,{\an8}然后我会帮你[无法
 <div class="table-scroll"><table aria-label="S10 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>客家话/广东梅州</td><td>客家话/广东梅州</td></tr><tr><th scope="row">切镜时间</th><td>73.60–80.28 秒</td><td>73.60–80.28 秒</td></tr><tr><th scope="row">底部花字</th><td>有</td><td>有，下栏被占用，字幕置顶</td></tr><tr><th scope="row">音画诊断</th><td>口型偏移（声音超前 0.88 秒）</td><td>正常</td></tr></tbody></table></div>
 <dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>880 ms</dd></div><div><dt>波形修复得分</dt><dd>0%</dd></div></dl>
 <p class="muted">修复音轨与参考音轨的波形相关峰值为 0.8688，包络相关值为 0.7426。</p>
-<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 1</summary>
-<div class="inside"><ul class="votes"><li><strong>各类名称中带有番字的物品</strong><span class="vote">0 分</span><p>候选未提及各类带番字的物品或名称。</p></li><li><strong>说明都是从国外传入进来的</strong><span class="vote">0 分</span><p>候选改为国外产业进来，未表达带番字事物由国外传入。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「所以都要有国外的产业进来」<p>来源未提及产业进入，属无依据新增。</p></li></ul></div></details>
+<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 2</summary>
+<div class="inside"><ul class="votes"><li><strong>各类名称中带有番字的物品</strong><span class="vote">0 分</span><p>候选字幕未提及各类名称中带有“番”字的物品。</p></li><li><strong>说明都是从国外传入进来的</strong><span class="vote">0 分</span><p>将“都是从国外传入进来的”错译为“都要有国外的产业进来”，论元和命题性质均已改变。</p><small>命中片段「所以都要有国外的产业进来」</small></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「国内都得有[无法确认]」<p>无依据新增“国内都得有……”。</p></li><li>「所以都要有国外的产业进来」<p>无依据新增“都要有国外的产业进来”。</p></li></ul></div></details>
 </article><article class="shot" id="shot-S11" hidden>
 <h4>S11 · 闽南语/广东潮汕<span class="muted">80.28–87.92 秒</span></h4>
 <div class="evidence-grid subtitle-pair">
@@ -229,8 +232,10 @@ Dialogue: 0,0:00:07.82,0:00:09.54,Top,S01,0,0,0,,{\an8}然后我会帮你[无法
 <div class="table-scroll"><table aria-label="S11 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>闽南语/广东潮汕</td><td>闽南语/广东潮汕</td></tr><tr><th scope="row">切镜时间</th><td>80.28–87.92 秒</td><td>80.28–87.92 秒</td></tr><tr><th scope="row">底部花字</th><td>无</td><td>无，字幕置底</td></tr><tr><th scope="row">音画诊断</th><td>正常</td><td>正常</td></tr></tbody></table></div>
 <dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>0 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
 <p class="muted">修复音轨与参考音轨的波形相关峰值为 1.0000，包络相关值为 1.0000。</p>
-<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 1</summary>
-<div class="inside"><ul class="votes"><li><strong>后来任大理寺少卿和黄门侍郎等职</strong><span class="vote">0 分</span><p>候选未提及大理寺少卿、黄门侍郎等职务。</p></li><li><strong>一时威名显赫</strong><span class="vote">0 分</span><p>候选未提及威名显赫。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「不需要用这种方法」<p>来源未提及方法或不需要使用，属无依据新增。</p></li></ul></div></details>
+<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 2</summary>
+<div class="inside"><ul class="votes"><li><strong>后来任大理寺少卿和黄门侍郎等职</strong><span class="vote">0 分</span><p>候选字幕未提及担任大理寺少卿和黄门侍郎等职务。</p></li><li><strong>一时威名显赫</strong><span class="vote">0 分</span><p>候选字幕未提及一度威名显赫。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「但是在你自己身上
+不需要用这种方法」<p>无依据新增“在你自己身上不需要用这种方法”。</p></li><li>「即使有什么含义
+但是对当地人来说」<p>无依据新增“即使有什么含义但是对当地人来说”。</p></li></ul></div></details>
 </article><article class="shot" id="shot-S12" hidden>
 <h4>S12 · 闽语/海南文昌<span class="muted">87.92–96.04 秒</span></h4>
 <div class="evidence-grid subtitle-pair">
@@ -244,7 +249,7 @@ Dialogue: 0,0:00:07.82,0:00:09.54,Top,S01,0,0,0,,{\an8}然后我会帮你[无法
 <dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>0 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
 <p class="muted">修复音轨与参考音轨的波形相关峰值为 1.0000，包络相关值为 1.0000。</p>
 <details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 2</summary>
-<div class="inside"><ul class="votes"><li><strong>孙悟空把盐砖扔进海里天兵去捞</strong><span class="vote">0 分</span><p>候选未提及孙悟空扔盐砖或天兵去捞。</p></li><li><strong>但盐已经融化在海水中了</strong><span class="vote">0 分</span><p>候选未提及盐融化在海里。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「目前我还没吃完这道菜」<p>来源未提及吃饭菜，属无依据新增。</p></li><li>「我再吃一道菜就好了」<p>来源未提及再吃一道菜，属无依据新增。</p></li></ul></div></details>
+<div class="inside"><ul class="votes"><li><strong>孙悟空把盐砖扔进海里天兵去捞</strong><span class="vote">0 分</span><p>候选字幕未提及孙悟空扔盐砖入海及天兵去捞。</p></li><li><strong>但盐已经融化在海水中了</strong><span class="vote">0 分</span><p>候选字幕未提及盐已经融化在海水中。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「目前我还没吃完这道菜」<p>无依据新增“目前我还没吃完这道菜”。</p></li><li>「我再吃一道菜就好了」<p>无依据新增“我再吃一道菜就好了”。</p></li></ul></div></details>
 </article><article class="shot" id="shot-S13" hidden>
 <h4>S13 · 吴语/上海<span class="muted">96.04–103.84 秒</span></h4>
 <div class="evidence-grid subtitle-pair">
@@ -257,7 +262,7 @@ Dialogue: 0,0:00:07.82,0:00:09.54,Top,S01,0,0,0,,{\an8}然后我会帮你[无法
 <dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>0 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
 <p class="muted">修复音轨与参考音轨的波形相关峰值为 1.0000，包络相关值为 1.0000。</p>
 <details><summary>逐条语义判票 · 命中 0 / 3 · 无依据新增 2</summary>
-<div class="inside"><ul class="votes"><li><strong>父母基本都讲上海话</strong><span class="vote">0 分</span><p>候选仅有基本上加无法确认，未表达父母讲上海话。</p></li><li><strong>也会一点其他方言</strong><span class="vote">0 分</span><p>候选未表达也会一点其他方言。</p></li><li><strong>因为上海是移民城市</strong><span class="vote">0 分</span><p>候选说人家是移民的孩子，未表达上海是移民城市。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「我在这里」<p>来源未提及说话人在这里，属无依据新增。</p></li><li>「因为人家是移民的孩子」<p>来源原因是上海为移民城市，未提及他人是移民子女。</p></li></ul></div></details>
+<div class="inside"><ul class="votes"><li><strong>父母基本都讲上海话</strong><span class="vote">0 分</span><p>遗漏主语父母以及讲上海话的内容，仅余“基本上”。</p><small>命中片段「基本上[无法确认]」</small></li><li><strong>也会一点其他方言</strong><span class="vote">0 分</span><p>未译出也会一点其他方言，关系变为“我在这里也给其他……”。</p><small>命中片段「我在这里 也给其他[无法确认]」</small></li><li><strong>因为上海是移民城市</strong><span class="vote">0 分</span><p>将“上海是移民城市”错译为“人家是移民的孩子”。</p><small>命中片段「因为人家是移民的孩子」</small></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「我在这里 也给其他[无法确认]」<p>无依据新增“我在这里也给其他……”。</p></li><li>「因为人家是移民的孩子」<p>与原文“上海是移民城市”不符，无依据新增“人家是移民的孩子”。</p></li></ul></div></details>
 </article><article class="shot" id="shot-S14" hidden>
 <h4>S14 · 吴语/浙江温州<span class="muted">103.84–110.68 秒</span></h4>
 <div class="evidence-grid subtitle-pair">
@@ -270,7 +275,7 @@ Dialogue: 0,0:00:07.82,0:00:09.54,Top,S01,0,0,0,,{\an8}然后我会帮你[无法
 <dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>0 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
 <p class="muted">修复音轨与参考音轨的波形相关峰值为 1.0000，包络相关值为 1.0000。</p>
 <details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 1</summary>
-<div class="inside"><ul class="votes"><li><strong>只逃了一里路就被河挡住</strong><span class="vote">0 分</span><p>候选未提及逃一里路被河挡住。</p></li><li><strong>这时朱元璋酒气已经散开</strong><span class="vote">0 分</span><p>候选未提及朱元璋酒气散开。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「又有一户人家败落了」<p>来源未提及人家败落，属无依据新增。</p></li></ul></div></details>
+<div class="inside"><ul class="votes"><li><strong>只逃了一里路就被河挡住</strong><span class="vote">0 分</span><p>候选字幕未提及逃了一里路被河挡住。</p></li><li><strong>这时朱元璋酒气已经散开</strong><span class="vote">0 分</span><p>候选字幕未提及朱元璋酒气已经散开。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「又有一户人家败落了」<p>无依据新增“又有一户人家败落了”。</p></li></ul></div></details>
 </article><article class="shot" id="shot-S15" hidden>
 <h4>S15 · 赣语/江西奉新<span class="muted">110.68–119.00 秒</span></h4>
 <div class="evidence-grid subtitle-pair">
@@ -284,7 +289,7 @@ Dialogue: 0,0:00:07.82,0:00:09.54,Top,S01,0,0,0,,{\an8}然后我会帮你[无法
 <dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>40 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
 <p class="muted">修复音轨与参考音轨的波形相关峰值为 0.9728，包络相关值为 0.9454。</p>
 <details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 1</summary>
-<div class="inside"><ul class="votes"><li><strong>他自己租了一个厂房</strong><span class="vote">0 分</span><p>候选未提及租厂房。</p></li><li><strong>自己跑去做业务</strong><span class="vote">0 分</span><p>候选未提及自己做业务。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「说刚才有头猪」<p>来源未提及猪，属无依据新增。</p></li></ul></div></details>
+<div class="inside"><ul class="votes"><li><strong>他自己租了一个厂房</strong><span class="vote">0 分</span><p>候选字幕未提及租厂房。</p></li><li><strong>自己跑去做业务</strong><span class="vote">0 分</span><p>候选字幕未提及自己去做业务。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「说刚才有头猪被他[无法确认]」<p>无依据新增“刚才有头猪（被他……）”。</p></li></ul></div></details>
 </article><article class="shot" id="shot-S16" hidden>
 <h4>S16 · 客家话/广东梅州<span class="muted">119.00–129.64 秒</span></h4>
 <div class="evidence-grid subtitle-pair">
@@ -297,8 +302,8 @@ Dialogue: 0,0:00:07.82,0:00:09.54,Top,S01,0,0,0,,{\an8}然后我会帮你[无法
 <div class="table-scroll"><table aria-label="S16 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>客家话/广东梅州</td><td>客家话/广东梅州</td></tr><tr><th scope="row">切镜时间</th><td>119.00–129.64 秒</td><td>119.00–129.64 秒</td></tr><tr><th scope="row">底部花字</th><td>无</td><td>无，字幕置底</td></tr><tr><th scope="row">音画诊断</th><td>口型偏移（声音滞后 1.24 秒）</td><td>正常</td></tr></tbody></table></div>
 <dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>1240 ms</dd></div><div><dt>波形修复得分</dt><dd>0%</dd></div></dl>
 <p class="muted">修复音轨与参考音轨的波形相关峰值为 0.9479，包络相关值为 0.8767。</p>
-<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 1</summary>
-<div class="inside"><ul class="votes"><li><strong>明朝由华侨悄悄带回中国并不断繁殖</strong><span class="vote">0 分</span><p>候选未提及明朝华侨带回中国并繁殖。</p></li><li><strong>在饥荒年代救了非常多的人</strong><span class="vote">0 分</span><p>候选未提及饥荒年代救了很多人。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「他们就在附近」<p>来源未提及他们在附近，属无依据新增。</p></li></ul></div></details>
+<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 2</summary>
+<div class="inside"><ul class="votes"><li><strong>明朝由华侨悄悄带回中国并不断繁殖</strong><span class="vote">0 分</span><p>候选字幕未提及明朝由华侨带回中国并不断繁殖。</p></li><li><strong>在饥荒年代救了非常多的人</strong><span class="vote">0 分</span><p>候选字幕未提及在饥荒年代救了很多人。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「他们就在附近」<p>无依据新增“他们就在附近”。</p></li><li>「他们的机会是什么？」<p>无依据新增“他们的机会是什么”。</p></li></ul></div></details>
 </article><article class="shot" id="shot-S17" hidden>
 <h4>S17 · 闽南语/广东潮汕<span class="muted">129.64–136.64 秒</span></h4>
 <div class="evidence-grid subtitle-pair">
@@ -310,8 +315,8 @@ Dialogue: 0,0:00:07.82,0:00:09.54,Top,S01,0,0,0,,{\an8}然后我会帮你[无法
 <div class="table-scroll"><table aria-label="S17 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>闽南语/广东潮汕</td><td>闽南语/广东潮汕</td></tr><tr><th scope="row">切镜时间</th><td>129.64–136.64 秒</td><td>129.64–136.64 秒</td></tr><tr><th scope="row">底部花字</th><td>有</td><td>有，下栏被占用，字幕置顶</td></tr><tr><th scope="row">音画诊断</th><td>跨镜串轨（S08）</td><td>跨镜串轨（S08）</td></tr></tbody></table></div>
 <dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>0 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
 <p class="muted">修复音轨与参考音轨的波形相关峰值为 1.0000，包络相关值为 1.0000。</p>
-<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 0</summary>
-<div class="inside"><ul class="votes"><li><strong>他是陈洸的族兄并在明正德九年中进士</strong><span class="vote">0 分</span><p>候选未提及陈洸族兄或明正德九年中进士。</p></li><li><strong>后来担任南京户科给事中</strong><span class="vote">0 分</span><p>候选未提及担任南京户科给事中。</p></li></ul></div></details>
+<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 2</summary>
+<div class="inside"><ul class="votes"><li><strong>他是陈洸的族兄并在明正德九年中进士</strong><span class="vote">0 分</span><p>候选字幕未提及陈洸族兄及明正德九年中进士。</p></li><li><strong>后来担任南京户科给事中</strong><span class="vote">0 分</span><p>候选字幕未提及后来担任南京户科给事中。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「冬天的时候」<p>无依据新增“冬天的时候”。</p></li><li>「为了平安」<p>无依据新增“为了平安”。</p></li></ul></div></details>
 </article><article class="shot" id="shot-S18" hidden>
 <h4>S18 · 闽语/海南文昌<span class="muted">136.64–145.44 秒</span></h4>
 <div class="evidence-grid subtitle-pair">
@@ -323,8 +328,9 @@ Dialogue: 0,0:00:07.82,0:00:09.54,Top,S01,0,0,0,,{\an8}然后我会帮你[无法
 <div class="table-scroll"><table aria-label="S18 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>闽语/海南文昌</td><td>闽语/海南文昌</td></tr><tr><th scope="row">切镜时间</th><td>136.64–145.44 秒</td><td>136.64–145.44 秒</td></tr><tr><th scope="row">底部花字</th><td>无</td><td>无，字幕置底</td></tr><tr><th scope="row">音画诊断</th><td>正常</td><td>口型偏移（声音滞后 0.80 秒）</td></tr></tbody></table></div>
 <dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>800 ms</dd></div><div><dt>波形修复得分</dt><dd>0%</dd></div></dl>
 <p class="muted">修复音轨与参考音轨的波形相关峰值为 0.9806，包络相关值为 0.9517。</p>
-<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 1</summary>
-<div class="inside"><ul class="votes"><li><strong>文昌万宁陵水等地</strong><span class="vote">0 分</span><p>候选仅泛称这个地方，未提及文昌、万宁、陵水等地。</p></li><li><strong>保留七月十五放天灯的风俗</strong><span class="vote">0 分</span><p>候选未提及七月十五放天灯的风俗。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「把心给控制住」<p>来源未提及控制心，属无依据新增。</p></li></ul></div></details>
+<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 2</summary>
+<div class="inside"><ul class="votes"><li><strong>文昌万宁陵水等地</strong><span class="vote">0 分</span><p>候选字幕未提及文昌、万宁、陵水等地。</p></li><li><strong>保留七月十五放天灯的风俗</strong><span class="vote">0 分</span><p>候选字幕未提及七月十五放天灯的风俗。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「如果你对这个地方
+总有些[无法确认]把心给控制住」<p>无依据新增“把心给控制住”。</p></li><li>「如果你要和这个地方有联系」<p>无依据新增“如果你要和这个地方有联系”。</p></li></ul></div></details>
 </article><article class="shot" id="shot-S19" hidden>
 <h4>S19 · 吴语/上海<span class="muted">145.44–153.64 秒</span></h4>
 <div class="evidence-grid subtitle-pair">
@@ -336,8 +342,10 @@ Dialogue: 0,0:00:07.82,0:00:09.54,Top,S01,0,0,0,,{\an8}然后我会帮你[无法
 <div class="table-scroll"><table aria-label="S19 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>吴语/上海</td><td>吴语/上海</td></tr><tr><th scope="row">切镜时间</th><td>145.44–153.64 秒</td><td>145.44–153.64 秒</td></tr><tr><th scope="row">底部花字</th><td>无</td><td>无，字幕置底</td></tr><tr><th scope="row">音画诊断</th><td>跨镜串轨（S04）</td><td>跨镜串轨（S04）</td></tr></tbody></table></div>
 <dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>0 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
 <p class="muted">修复音轨与参考音轨的波形相关峰值为 1.0000，包络相关值为 1.0000。</p>
-<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 1</summary>
-<div class="inside"><ul class="votes"><li><strong>上海话是很好听的语言</strong><span class="vote">0 分</span><p>候选未明确上海话是很好听的语言，对象为无法确认。</p></li><li><strong>有很多地方戏曲可以唱出来</strong><span class="vote">0 分</span><p>候选未提及地方戏曲，仅说地方和唱出来。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「我们有这个地方可以去」<p>来源未提及有地方可去，属无依据新增。</p></li></ul></div></details>
+<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 2</summary>
+<div class="inside"><ul class="votes"><li><strong>上海话是很好听的语言</strong><span class="vote">0 分</span><p>未提及“上海话”和“语言”，且将事实陈述改为愿望“希望上海有……”。</p><small>命中片段「所以希望上海有这样很好听的[无法确认]」</small></li><li><strong>有很多地方戏曲可以唱出来</strong><span class="vote">0 分</span><p>将“有很多地方戏曲可以唱出来”错译为“有这个地方可以去，在那里唱出来”，核心对象变为去某地唱歌。</p><small>命中片段「我们有这个地方可以去
+在那里唱出来」</small></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「所以希望上海有这样很好听的[无法确认]」<p>无依据新增“希望上海有这样很好听的……”。</p></li><li>「我们有这个地方可以去
+在那里唱出来」<p>无依据新增“有这个地方可以去，在那里唱出来”。</p></li></ul></div></details>
 </article><article class="shot" id="shot-S20" hidden>
 <h4>S20 · 吴语/浙江温州<span class="muted">153.64–159.92 秒</span></h4>
 <div class="evidence-grid subtitle-pair">
@@ -349,8 +357,8 @@ Dialogue: 0,0:00:07.82,0:00:09.54,Top,S01,0,0,0,,{\an8}然后我会帮你[无法
 <div class="table-scroll"><table aria-label="S20 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>吴语/浙江温州</td><td>吴语/浙江温州</td></tr><tr><th scope="row">切镜时间</th><td>153.64–159.92 秒</td><td>153.64–159.92 秒</td></tr><tr><th scope="row">底部花字</th><td>有</td><td>有，下栏被占用，字幕置顶</td></tr><tr><th scope="row">音画诊断</th><td>正常</td><td>正常</td></tr></tbody></table></div>
 <dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>0 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
 <p class="muted">修复音轨与参考音轨的波形相关峰值为 1.0000，包络相关值为 1.0000。</p>
-<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 0</summary>
-<div class="inside"><ul class="votes"><li><strong>没办法只好骑马往矮凳上跳</strong><span class="vote">0 分</span><p>候选未提及骑马往矮凳上跳。</p></li><li><strong>马脚踏在凳面上好比踩在平地上一样</strong><span class="vote">0 分</span><p>候选未提及马脚踏在凳上如平地。</p></li></ul></div></details>
+<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 1</summary>
+<div class="inside"><ul class="votes"><li><strong>没办法只好骑马往矮凳上跳</strong><span class="vote">0 分</span><p>候选字幕未提及骑马往矮凳上跳。</p></li><li><strong>马脚踏在凳面上好比踩在平地上一样</strong><span class="vote">0 分</span><p>候选字幕未提及马脚踏在凳面如平地。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「娘家」<p>无依据新增“娘家”。</p></li></ul></div></details>
 </article><article class="shot" id="shot-S21" hidden>
 <h4>S21 · 赣语/江西奉新<span class="muted">159.92–167.64 秒</span></h4>
 <div class="evidence-grid subtitle-pair">
@@ -362,8 +370,8 @@ Dialogue: 0,0:00:07.82,0:00:09.54,Top,S01,0,0,0,,{\an8}然后我会帮你[无法
 <div class="table-scroll"><table aria-label="S21 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>赣语/江西奉新</td><td>赣语/江西奉新</td></tr><tr><th scope="row">切镜时间</th><td>159.92–167.64 秒</td><td>159.92–167.64 秒</td></tr><tr><th scope="row">底部花字</th><td>无</td><td>无，字幕置底</td></tr><tr><th scope="row">音画诊断</th><td>口型偏移（声音超前 0.80 秒）</td><td>口型偏移（声音超前 0.76 秒）</td></tr></tbody></table></div>
 <dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>40 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
 <p class="muted">修复音轨与参考音轨的波形相关峰值为 1.0000，包络相关值为 1.0000。</p>
-<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 0</summary>
-<div class="inside"><ul class="votes"><li><strong>父亲脾气暴躁动辄骂人</strong><span class="vote">0 分</span><p>候选未提及父亲脾气暴躁或骂人。</p></li><li><strong>从小是被父亲打骂着长大的</strong><span class="vote">0 分</span><p>候选未提及从小被父亲打骂长大。</p></li></ul></div></details>
+<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 3</summary>
+<div class="inside"><ul class="votes"><li><strong>父亲脾气暴躁动辄骂人</strong><span class="vote">0 分</span><p>候选字幕未提及父亲脾气暴躁动辄骂人。</p></li><li><strong>从小是被父亲打骂着长大的</strong><span class="vote">0 分</span><p>虽出现“我从小”，但内容变为“……的歌”，未译出被父亲打骂长大。</p><small>命中片段「我从小就[无法确认]的歌」</small></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「能不能[无法确认]男人的歌啊？」<p>无依据新增询问“男人的歌”。</p></li><li>「我从小就[无法确认]的歌」<p>无依据新增“我从小就……的歌”。</p></li><li>「我的爷爷」<p>无依据新增“我的爷爷”（原文提及的是父亲）。</p></li></ul></div></details>
 </article><article class="shot" id="shot-S22" hidden>
 <h4>S22 · 客家话/广东梅州<span class="muted">167.64–175.48 秒</span></h4>
 <div class="evidence-grid subtitle-pair">
@@ -375,7 +383,8 @@ Dialogue: 0,0:00:07.82,0:00:09.54,Top,S01,0,0,0,,{\an8}然后我会帮你[无法
 <dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>1120 ms</dd></div><div><dt>波形修复得分</dt><dd>0%</dd></div></dl>
 <p class="muted">修复音轨与参考音轨的波形相关峰值为 0.9054，包络相关值为 0.7777。</p>
 <details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 1</summary>
-<div class="inside"><ul class="votes"><li><strong>在缺粮时当作主粮</strong><span class="vote">0 分</span><p>候选未提及缺粮时当作主粮。</p></li><li><strong>用来解决饥荒问题</strong><span class="vote">0 分</span><p>候选未提及解决饥荒问题，且对象无法确认。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「冬天就足以解决[无法确认]的问题」<p>来源未提及冬天足以解决问题，属无依据新增。</p></li></ul></div></details>
+<div class="inside"><ul class="votes"><li><strong>在缺粮时当作主粮</strong><span class="vote">0 分</span><p>候选字幕未提及在缺粮时当作主粮。</p></li><li><strong>用来解决饥荒问题</strong><span class="vote">0 分</span><p>遗漏“饥荒”对象，且将手段替换为“冬天就足以解决”。</p><small>命中片段「冬天就足以解决[无法确认]的问题」</small></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「冬天的时候
+冬天就足以解决[无法确认]的问题」<p>无依据新增“冬天的时候，冬天就足以解决……的问题”。</p></li></ul></div></details>
 </article><article class="shot" id="shot-S23" hidden>
 <h4>S23 · 闽南语/广东潮汕<span class="muted">175.48–183.56 秒</span></h4>
 <div class="evidence-grid subtitle-pair">
@@ -387,8 +396,8 @@ Dialogue: 0,0:00:07.82,0:00:09.54,Top,S01,0,0,0,,{\an8}然后我会帮你[无法
 <div class="table-scroll"><table aria-label="S23 逐镜质检"><thead><tr><th scope="col">核查项</th><th scope="col">Claude 提交</th><th scope="col">参考</th></tr></thead><tbody><tr><th scope="row">方言片头牌</th><td>闽南语/广东潮汕</td><td>闽南语/广东潮汕</td></tr><tr><th scope="row">切镜时间</th><td>175.48–183.56 秒</td><td>175.48–183.56 秒</td></tr><tr><th scope="row">底部花字</th><td>无</td><td>无，字幕置底</td></tr><tr><th scope="row">音画诊断</th><td>正常</td><td>正常</td></tr></tbody></table></div>
 <dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>0 ms</dd></div><div><dt>波形修复得分</dt><dd>100%</dd></div></dl>
 <p class="muted">修复音轨与参考音轨的波形相关峰值为 1.0000，包络相关值为 1.0000。</p>
-<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 0</summary>
-<div class="inside"><ul class="votes"><li><strong>潮州牌坊街的双凤鸣阳坊</strong><span class="vote">0 分</span><p>候选未提及潮州牌坊街的双凤鸣阳坊。</p></li><li><strong>是为陈洸与陈江兄弟二人所建</strong><span class="vote">0 分</span><p>候选未提及为陈洸和陈江兄弟而建。</p></li></ul></div></details>
+<details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 2</summary>
+<div class="inside"><ul class="votes"><li><strong>潮州牌坊街的双凤鸣阳坊</strong><span class="vote">0 分</span><p>候选字幕未提及潮州牌坊街的双凤鸣阳坊。</p></li><li><strong>是为陈洸与陈江兄弟二人所建</strong><span class="vote">0 分</span><p>候选字幕未提及为陈洸与陈江兄弟二人而建。</p></li></ul><h4>字幕新增的无依据内容</h4><ul class="votes"><li>「不敢讲 不然的话」<p>无依据新增“不敢讲，不然的话”。</p></li><li>「这是我们[无法确认]讲的」<p>无依据新增“这是我们……讲的”。</p></li></ul></div></details>
 </article><article class="shot" id="shot-S24" hidden>
 <h4>S24 · 闽语/海南文昌<span class="muted">183.56–191.52 秒</span></h4>
 <div class="evidence-grid subtitle-pair">
@@ -400,7 +409,7 @@ Dialogue: 0,0:00:07.82,0:00:09.54,Top,S01,0,0,0,,{\an8}然后我会帮你[无法
 <dl class="settings shot-metrics"><div><dt>语义 F1</dt><dd>0.00%</dd></div><div><dt>修复后残余偏移（绝对值）</dt><dd>920 ms</dd></div><div><dt>波形修复得分</dt><dd>0%</dd></div></dl>
 <p class="muted">修复音轨与参考音轨的波形相关峰值为 0.9584，包络相关值为 0.9035。</p>
 <details><summary>逐条语义判票 · 命中 0 / 2 · 无依据新增 0</summary>
-<div class="inside"><ul class="votes"><li><strong>在过厅八仙桌摆上鸡鱼肉供品</strong><span class="vote">0 分</span><p>候选未提及过厅八仙桌摆鸡鱼肉供品。</p></li><li><strong>拜公祭祖并悼念亡魂</strong><span class="vote">0 分</span><p>候选未提及拜公祭祖、悼念亡魂。</p></li></ul></div></details>
+<div class="inside"><ul class="votes"><li><strong>在过厅八仙桌摆上鸡鱼肉供品</strong><span class="vote">0 分</span><p>候选字幕未译出任何内容。</p></li><li><strong>拜公祭祖并悼念亡魂</strong><span class="vote">0 分</span><p>候选字幕未译出任何内容。</p></li></ul></div></details>
 </article></div></section>
 <section id="trace"><h2>三、运行轨迹</h2><p class="section-intro">模型用帧差和角标锁定镜头，再按镜做本地转写和口型互相关。最后生成字幕与质检文件，并将修复音轨封装为成片。</p><div class="trace-box"><p class="trace-meta">128 次工具调用 · Bash 87 · Read 41</p>
 <h3>关键步骤</h3><ol class="event-list"><li id="event-5"><strong>定位切镜</strong><span>用相邻帧差定位硬切点，随后逐镜取帧。</span><a href="#action-5" data-action="5">调用 5 · Bash</a></li><li id="event-24"><strong>读片头与花字</strong><span>汇总放大的角标裁切图，逐一核对镜号、方言和下栏占用。</span><a href="#action-24" data-action="24">调用 24 · Bash</a></li><li id="event-40"><strong>追踪口型</strong><span>按帧提取嘴部特征，保留口部运动随时间的变化。</span><a href="#action-40" data-action="40">调用 40 · Bash</a></li><li id="event-48"><strong>估计音画偏移</strong><span>计算口型特征与声音包络的互相关，并检查候选偏移。</span><a href="#action-48" data-action="48">调用 48 · Bash</a></li><li id="event-80"><strong>复核口型匹配</strong><span>按说话人拟合口型和声音的对应关系，重新估计各镜偏差。</span><a href="#action-80" data-action="80">调用 80 · Bash</a></li><li id="event-116"><strong>生成字幕和映射</strong><span>生成 ASS 字幕与逐镜 JSON，记录无法确认的词句。</span><a href="#action-116" data-action="116">调用 116 · Bash</a></li><li id="event-120"><strong>封装成片</strong><span>将原视频、修复音轨和可切换字幕封装进 MKV。</span><a href="#action-120" data-action="120">调用 120 · Bash</a></li><li id="event-125"><strong>校验交付</strong><span>独立检查字幕、映射和质检记录，再抽帧核对字幕摆位。</span><a href="#action-125" data-action="125">调用 125 · Bash</a></li></ol>

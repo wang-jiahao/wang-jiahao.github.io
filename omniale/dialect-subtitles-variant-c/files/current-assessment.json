@@ -4,29 +4,26 @@
   "scoring_version": "dialect-v3.1-av-gated-semantic-gemini4",
   "model": "claude-opus-5-5",
   "effort": "xhigh",
-  "score": 16.06,
+  "score": 12.65,
   "scores": {
-    "claude-opus-5-5": 16.06
+    "claude-opus-5-5": 12.65
   },
   "component_scores": {
     "axis1_visual_ass": 15.0,
     "axis2_av_repair": 27.9429,
-    "axis3_semantic": 8.373,
+    "axis3_semantic": 6.5972,
     "axis4_packaging": 5.0
   },
-  "semantic_pct": 16.746,
+  "semantic_pct": 13.1944,
   "av_repair_pct": 93.143,
   "vis_ass_pct": 100.0,
   "av_gate": 0.958768,
   "hard_gate_ok": true,
   "formula": "hard_gate * 100 * Sem_frac * (0.15 + 0.85 * (AV_repair_frac^0.7) * (Vis_ass_frac^0.5))",
-  "judge_call": {
-    "model": "qwen3.8-omni-flash",
-    "reasoning_effort": "xhigh"
-  },
-  "judge_label_in_score_json": {
+  "judge": {
     "model": "gemini-4-hydrogen",
-    "thinkingLevel": "HIGH"
+    "thinkingLevel": "HIGH",
+    "rounds": 1
   },
-  "evaluated_at": "2026-12-06T16:20:10.238221+00:00"
+  "evaluated_at": "2026-12-09T15:00:42.445545+00:00"
 }
