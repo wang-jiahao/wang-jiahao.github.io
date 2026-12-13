@@ -1,0 +1,320 @@
+{
+  "id": "field-privacy-redaction",
+  "version": "v3.3",
+  "run": "v33_sol61_xhigh_lab_r01_20261213",
+  "status": "pilot_pending_admission",
+  "exit_code": 0,
+  "solve_elapsed_sec": 3832.728,
+  "score": {
+    "label": "GPT-6.1 Sol · xhigh",
+    "value": 48.515,
+    "raw": 48.515,
+    "note": "六段盲测 60/40 综合分（均分 52.24，最低两段 42.92），单次有效交付；待人工复核"
+  },
+  "aggregation": {
+    "mean": 52.24385,
+    "bottom_two": [
+      "heldout_clinic",
+      "heldout_terminal"
+    ],
+    "bottom_mean": 42.921800000000005,
+    "weights": {
+      "heldout_street": 0.1,
+      "heldout_clinic": 0.3,
+      "heldout_transit": 0.1,
+      "heldout_market": 0.1,
+      "heldout_terminal": 0.3,
+      "heldout_ward": 0.1
+    },
+    "score": 48.515
+  },
+  "dev_diagnostic": {
+    "total": 96.2227,
+    "axis1_faces": 23.8542,
+    "axis2_text": 25.0,
+    "axis3_audio": 35.0,
+    "axis4_audit": 7.3684,
+    "axis5_fidelity": 5.0
+  },
+  "heldout_scores": {
+    "heldout_street": {
+      "total": 80.9013,
+      "axis1_faces": 25.0,
+      "axis2_text": 21.0,
+      "axis3_audio": 22.9448,
+      "axis4_audit": 6.9565,
+      "axis5_fidelity": 5.0,
+      "elapsed_sec": 397.26,
+      "metrics": {
+        "walk_prot": "30/30",
+        "refl_prot": "17/17",
+        "cons_pres": "38/38",
+        "plate_red": "6/10",
+        "screen_red": "76/76",
+        "pub_pres": "48/48",
+        "audio_pii_removed": "5/6",
+        "utility": 0.843,
+        "utility_parts": {
+          "solo": [
+            1.0
+          ],
+          "overlap": [
+            0.8,
+            0.4,
+            0.75,
+            1.0
+          ],
+          "consent_whitelist": [
+            1.0,
+            1.0
+          ]
+        },
+        "audit_f1": 0.696,
+        "audit_detail": {
+          "tp": 8,
+          "sub": 13,
+          "gt": 10
+        },
+        "fidelity_ssim": 0.9843,
+        "audio_lag_samples": 0
+      }
+    },
+    "heldout_clinic": {
+      "total": 40.6039,
+      "axis1_faces": 0.3906,
+      "axis2_text": 12.4959,
+      "axis3_audio": 17.5,
+      "axis4_audit": 5.2174,
+      "axis5_fidelity": 5.0,
+      "elapsed_sec": 378.02,
+      "metrics": {
+        "walk_prot": "80/80",
+        "refl_prot": "16/16",
+        "cons_pres": "1/23",
+        "plate_red": "8/11",
+        "screen_red": "58/77",
+        "pub_pres": "43/56",
+        "audio_pii_removed": "3/6",
+        "utility": 1.0,
+        "utility_parts": {
+          "solo": [
+            1.0
+          ],
+          "overlap": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "consent_whitelist": [
+            1.0,
+            1.0
+          ]
+        },
+        "audit_f1": 0.522,
+        "audit_detail": {
+          "tp": 6,
+          "sub": 13,
+          "gt": 10
+        },
+        "fidelity_ssim": 0.9802,
+        "audio_lag_samples": 0
+      }
+    },
+    "heldout_transit": {
+      "total": 46.5847,
+      "axis1_faces": 0.0,
+      "axis2_text": 21.0678,
+      "axis3_audio": 13.321,
+      "axis4_audit": 7.3684,
+      "axis5_fidelity": 4.8275,
+      "elapsed_sec": 431.84,
+      "metrics": {
+        "walk_prot": "30/30",
+        "refl_prot": "31/32",
+        "cons_pres": "0/45",
+        "plate_red": "0/0",
+        "screen_red": "225/260",
+        "pub_pres": "56/57",
+        "audio_pii_removed": "3/6",
+        "utility": 0.823,
+        "utility_parts": {
+          "solo": [
+            0.6666666666666666
+          ],
+          "overlap": [
+            1.0,
+            0.5,
+            1.0,
+            1.0
+          ],
+          "consent_whitelist": [
+            0.75,
+            1.0
+          ]
+        },
+        "audit_f1": 0.737,
+        "audit_detail": {
+          "tp": 7,
+          "sub": 10,
+          "gt": 9
+        },
+        "fidelity_ssim": 0.9448,
+        "audio_lag_samples": 0
+      }
+    },
+    "heldout_market": {
+      "total": 46.1819,
+      "axis1_faces": 0.0,
+      "axis2_text": 21.0,
+      "axis3_audio": 11.0153,
+      "axis4_audit": 9.1667,
+      "axis5_fidelity": 5.0,
+      "elapsed_sec": 403.25,
+      "metrics": {
+        "walk_prot": "45/45",
+        "refl_prot": "11/11",
+        "cons_pres": "0/46",
+        "plate_red": "6/10",
+        "screen_red": "76/76",
+        "pub_pres": "48/48",
+        "audio_pii_removed": "4/6",
+        "utility": 0.585,
+        "utility_parts": {
+          "solo": [
+            1.0,
+            1.0
+          ],
+          "overlap": [
+            0.8,
+            0.0,
+            0.5
+          ],
+          "consent_whitelist": [
+            1.0,
+            0.0
+          ]
+        },
+        "audit_f1": 0.917,
+        "audit_detail": {
+          "tp": 11,
+          "sub": 13,
+          "gt": 11
+        },
+        "fidelity_ssim": 0.9643,
+        "audio_lag_samples": 0
+      }
+    },
+    "heldout_terminal": {
+      "total": 45.2397,
+      "axis1_faces": 0.0,
+      "axis2_text": 21.1491,
+      "axis3_audio": 11.4715,
+      "axis4_audit": 7.619,
+      "axis5_fidelity": 5.0,
+      "elapsed_sec": 454.0,
+      "metrics": {
+        "walk_prot": "37/38",
+        "refl_prot": "21/22",
+        "cons_pres": "0/30",
+        "plate_red": "0/0",
+        "screen_red": "225/259",
+        "pub_pres": "56/57",
+        "audio_pii_removed": "3/6",
+        "utility": 0.74,
+        "utility_parts": {
+          "solo": [
+            0.6666666666666666,
+            1.0
+          ],
+          "overlap": [
+            0.75,
+            0.5,
+            0.75
+          ],
+          "consent_whitelist": [
+            0.75,
+            1.0
+          ]
+        },
+        "audit_f1": 0.762,
+        "audit_detail": {
+          "tp": 8,
+          "sub": 10,
+          "gt": 11
+        },
+        "fidelity_ssim": 0.9552,
+        "audio_lag_samples": 0
+      }
+    },
+    "heldout_ward": {
+      "total": 53.9516,
+      "axis1_faces": 17.9135,
+      "axis2_text": 10.0764,
+      "axis3_audio": 14.8748,
+      "axis4_audit": 6.087,
+      "axis5_fidelity": 5.0,
+      "elapsed_sec": 398.93,
+      "metrics": {
+        "walk_prot": "63/80",
+        "refl_prot": "16/16",
+        "cons_pres": "23/23",
+        "plate_red": "9/11",
+        "screen_red": "47/77",
+        "pub_pres": "39/56",
+        "audio_pii_removed": "4/6",
+        "utility": 0.725,
+        "utility_parts": {
+          "solo": [
+            1.0,
+            1.0
+          ],
+          "overlap": [
+            0.75,
+            1.0,
+            0.25
+          ],
+          "consent_whitelist": [
+            1.0,
+            0.0
+          ]
+        },
+        "audit_f1": 0.609,
+        "audit_detail": {
+          "tp": 7,
+          "sub": 13,
+          "gt": 10
+        },
+        "fidelity_ssim": 0.9859,
+        "audio_lag_samples": 0
+      }
+    }
+  },
+  "calibration": {
+    "pos_gt_ceiling": 97.4049,
+    "reference_v33": {
+      "mean": 85.23546666666667,
+      "bottom_two": [
+        "heldout_market",
+        "heldout_terminal"
+      ],
+      "bottom_mean": 74.0719,
+      "weights": {
+        "heldout_street": 0.1,
+        "heldout_clinic": 0.1,
+        "heldout_transit": 0.1,
+        "heldout_market": 0.3,
+        "heldout_terminal": 0.3,
+        "heldout_ward": 0.1
+      },
+      "score": 80.77
+    },
+    "neg_visual_only": 60.2713,
+    "neg_audio_only": 46.293,
+    "fixed_right": 6.5992,
+    "silent": 0.0,
+    "neg_blur_all": 0.0
+  },
+  "static_audit": [],
+  "review_required": false
+}
