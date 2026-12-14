@@ -4,7 +4,12 @@
     "sdh-accessibility-subtitles",
     "offscreen-multicam-forensics",
     "avstudio",
-    "field-privacy-redaction"
+    "field-privacy-redaction",
+    "sightline-sfx",
+    "avcodeedit-wheel",
+    "urmp-spring-trio",
+    "kvvas-lead-vocal",
+    "occluded-handwriting-zh"
   ],
   "cases": [
     {
@@ -95,6 +100,118 @@
         "scenario": "外拍发布前隐私脱敏",
         "show_in_summary": true,
         "admission_status": "pending_review_and_annotation"
+      }
+    },
+    {
+      "id": "sightline-sfx",
+      "title": "三维联动动画与同步拟音",
+      "cover": "sightline-sfx.jpg",
+      "cover_source": "https://nanxiang-git.github.io/OmniALE_v2/case_dashboard/dist/four-case-workbench/#all",
+      "url": "https://nanxiang-git.github.io/OmniALE_v2/case_dashboard/dist/four-case-workbench/#q22",
+      "desc": "从无声参考片重建弹珠、水车和轨道的联动动画，用候选音效制作与接触和运动同步的可编辑拟音。",
+      "scores": {
+        "Sol": 18.578503022310592
+      },
+      "score": "Sol 18.578503022310592",
+      "max_model_score": 18.578503022310592,
+      "score_version": "3.1.1-cue-foley-required-priority",
+      "score_source": "https://nanxiang-git.github.io/OmniALE_v2/case_dashboard/dist/four-case-workbench/#q22/results",
+      "score_note": "来源页 v3.1.1 历史交付修正拟音匹配顺序后的成绩。v3.1.4 暂无重测成绩。",
+      "classification": {
+        "week": "7",
+        "domain": 2,
+        "scenario": "三维动画重建与同步拟音",
+        "show_in_summary": true
+      }
+    },
+    {
+      "id": "avcodeedit-wheel",
+      "title": "轮胎躲避",
+      "cover": "avcodeedit-wheel.jpg",
+      "cover_source": "https://nanxiang-git.github.io/OmniALE_v2/case_dashboard/dist/four-case-workbench/#all",
+      "url": "https://nanxiang-git.github.io/OmniALE_v2/case_dashboard/dist/four-case-workbench/#q23",
+      "desc": "重建比赛片段，修改两句对白和两处圈数，将轮胎避让镜头恢复常速，重做同步音效并保持其余镜头连贯。",
+      "scores": {
+        "Sol": 60.76,
+        "Astra": 40.49
+      },
+      "score": "Sol 60.76 · Astra 40.49",
+      "max_model_score": 60.76,
+      "score_version": "av-wheel-equal-within-group-v4-replay-output",
+      "score_source": "https://nanxiang-git.github.io/OmniALE_v2/case_dashboard/dist/four-case-workbench/#q23/results",
+      "score_note": "按来源页 v4 对 v1.0.0 两份交付的重算总分。",
+      "classification": {
+        "week": "7",
+        "domain": 1,
+        "scenario": "成片重建与定向修改",
+        "show_in_summary": true
+      }
+    },
+    {
+      "id": "urmp-spring-trio",
+      "title": "《春》三重奏声部编辑",
+      "cover": "urmp-spring-trio.jpg",
+      "cover_source": "https://nanxiang-git.github.io/OmniALE_v2/case_dashboard/dist/four-case-workbench/#all",
+      "url": "https://nanxiang-git.github.io/OmniALE_v2/case_dashboard/dist/four-case-workbench/#q25",
+      "desc": "按演奏者座次定位两把小提琴和大提琴，从同一条单声道混音制作三份全长视频，分别调节或移除指定声部。",
+      "scores": {
+        "Sol": 10.78
+      },
+      "score": "Sol 10.78",
+      "max_model_score": 10.78,
+      "score_version": "urmp-objective-v1",
+      "score_source": "https://nanxiang-git.github.io/OmniALE_v2/case_dashboard/dist/four-case-workbench/#q25/results",
+      "score_note": "采用来源页三份声部编辑交付的平均分。",
+      "classification": {
+        "week": "7",
+        "domain": 4,
+        "scenario": "合奏声部分离与增益控制",
+        "show_in_summary": true
+      }
+    },
+    {
+      "id": "kvvas-lead-vocal",
+      "title": "KVVAS 演唱会主唱提取",
+      "cover": "kvvas-lead-vocal.jpg",
+      "cover_source": "https://nanxiang-git.github.io/OmniALE_v2/case_dashboard/dist/four-case-workbench/#all",
+      "url": "https://nanxiang-git.github.io/OmniALE_v2/case_dashboard/dist/four-case-workbench/#q26",
+      "desc": "从现场混音中提取主唱，保留画外延续的演唱和喊唱，去除乐器与观众声，保持原画面和音画同步。",
+      "scores": {
+        "Astra": 23.88
+      },
+      "score": "Astra 23.88",
+      "max_model_score": 23.88,
+      "score_version": "lead-reference-min-v2",
+      "score_source": "https://nanxiang-git.github.io/OmniALE_v2/case_dashboard/dist/four-case-workbench/#q26/results",
+      "score_note": "采用来源页 Astra 模型答卷总分，纯音频对照不计入模型成绩。",
+      "classification": {
+        "week": "7",
+        "domain": 3,
+        "scenario": "现场混音与主唱分离",
+        "show_in_summary": true
+      }
+    },
+    {
+      "id": "occluded-handwriting-zh",
+      "title": "侧面遮挡视角下的中文手写内容还原",
+      "cover": "occluded-handwriting-zh.jpg",
+      "cover_source": "https://vibrant700.github.io/omniale/occluded-handwriting-zh/media/poster.jpg",
+      "url": "https://vibrant700.github.io/omniale/occluded-handwriting-zh/",
+      "desc": "结合侧面录像中的笔杆运动与纸面摩擦声，还原五行汉字，逐行定位空笔和被划掉的字。",
+      "scores": {
+        "Astra 6.3": 52.99,
+        "Astra 6.2": 18.67,
+        "Gemini 4 Neon": 16.97
+      },
+      "score": "Astra 6.3 52.99 · Astra 6.2 18.67 · Gemini 4 Neon 16.97",
+      "max_model_score": 52.99,
+      "score_source": "https://vibrant700.github.io/omniale/occluded-handwriting-zh/#score-overview",
+      "score_note": "采用来源页 2026-12-14 三模型总分，按有效文本、空笔、划字三项合计。",
+      "classification": {
+        "week": "7",
+        "domain": 7,
+        "scenario": "遮挡书写过程还原",
+        "show_in_summary": true
       }
     }
   ]
