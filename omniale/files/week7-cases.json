@@ -8,7 +8,9 @@
     "sightline-sfx",
     "avcodeedit-wheel",
     "urmp-spring-trio",
-    "kvvas-lead-vocal"
+    "kvvas-lead-vocal",
+    "roomsound-tau-r15",
+    "code2av-vocal-mv-bolero"
   ],
   "cases": [
     {
@@ -187,6 +189,48 @@
         "week": "7",
         "domain": 3,
         "scenario": "现场混音与主唱分离",
+        "show_in_summary": true
+      }
+    },
+    {
+      "id": "roomsound-tau-r15",
+      "title": "全景声场中的多人追踪与事件复核",
+      "url": "roomsound-tau-r15/",
+      "cover": "roomsound-tau-r15.jpg",
+      "desc": "三个人在房间里交谈、走动、演奏，背景音乐从未停下。模型要判断每个声音来自谁、在什么方向，并做出可以回放和修订标注的网页工作台。",
+      "score": "Sol 6.2 35.74",
+      "scores": {
+        "Sol 6.2": 35.74
+      },
+      "max_model_score": 35.74,
+      "score_version": "roomsound-v5-seld-primary-gemini4",
+      "score_source": "../roomsound-tau-r15/files/result.json",
+      "classification": {
+        "week": "7",
+        "domain": 3,
+        "scenario": "全景声源追踪与事件复核",
+        "variant": true,
+        "show_in_summary": true
+      }
+    },
+    {
+      "id": "code2av-vocal-mv-bolero",
+      "title": "《Goodbye Bolero》干声编曲与叙事 MV",
+      "url": "code2av-vocal-mv-bolero/",
+      "cover": "code2av-vocal-mv-bolero.jpg",
+      "desc": "从一段没有伴奏的男声出发，推断调性、速度和乐段，用代码写出配器、完成混音，再用画面和歌词表现音乐的转折。",
+      "score": "Sol 6.2 52.5214",
+      "scores": {
+        "Sol 6.2": 52.5214
+      },
+      "max_model_score": 52.5214,
+      "score_version": "code2av-bolero-v3-natural80-gemini4-bin16",
+      "score_source": "../code2av-vocal-mv-bolero/files/result.json",
+      "classification": {
+        "week": "7",
+        "domain": 4,
+        "scenario": "干声编曲与叙事 MV",
+        "variant": true,
         "show_in_summary": true
       }
     }

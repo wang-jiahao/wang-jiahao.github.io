@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《Goodbye Bolero》干声编曲与叙事 MV · OmniALE</title><meta name="description" content="从一段没有伴奏的男声出发，推断调性、速度和乐段，用代码写出配器、完成混音，再用画面和歌词表现音乐的转折。">
+<link rel="stylesheet" href="../assets/candidates-1212/case.css?v=20261212"><script defer src="../assets/candidates-1212/case.js?v=20261212"></script></head><body><main>
+<header><a class="back" href="../#week-7">← 返回 OmniALE 案例汇总</a><div class="eyebrow">音乐制作与演出服务 / 干声编曲与叙事 MV</div><h1>《Goodbye Bolero》干声编曲与叙事 MV</h1>
+<p class="lead">从一段没有伴奏的男声出发，推断调性、速度和乐段，用代码写出配器、完成混音，再用画面和歌词表现音乐的转折。</p><span class="tag gray">Week 7</span><span class="tag gray">变体题</span><p class="assessment-facts"><span>主分 <strong>52.52</strong> · GPT-6.2 Sol · xhigh</span><span>原始自动分 52.52</span><span>客观项 33.7714/80，视听判票 15/16，合计 52.5214。</span></p>
+<nav class="navline"><a href="#task">一、任务定义</a><a href="#results">二、运行结果</a><a href="#traces">三、运行轨迹</a><a href="#analysis">四、失败分析</a><a href="#files">文件与来源</a></nav></header>
+<h2 id="task">一、任务定义</h2>
+<p>模型只拿到干声、没有时间戳的歌词和两套音色库。既要保留原唱的音高与时序，又要让新写的伴奏和镜头在同一拍上推进。</p><div class="card hero-card"><figure style=margin:0><video id="v-1" controls playsinline preload="metadata" src="media/preview.mp4" poster="media/poster.jpg"></video><figcaption>Sol 实际交付 · 90 秒完整 MV 网页预览，原件为 1920 × 1080、30 fps。</figcaption></figure></div><h3>实验设置</h3><div class="table-wrap"><table><thead><tr><th scope="col">项目</th><th scope="col">设置</th></tr></thead><tbody><tr><td>输入</td><td>90 秒、48 kHz 立体声干声，无时间戳歌词，FluidR3 GM 和 Upright Piano 音色库。</td></tr><tr><td>交付</td><td>独立伴奏、立体声混音、带歌词的 1080p MV、编曲记录和可复现的代码工程。</td></tr><tr><td>评分</td><td>先检查时长、规格、干声保留及素材来源。通过后按客观指标 80 分和视听裁判 16 项共 20 分计分。</td></tr></tbody></table></div>
+<h2 id="results">二、运行结果</h2>
+<div class="table-wrap"><table id="scores"><thead><tr><th>运行</th><th>主分 / 100</th><th>原始自动分</th><th>说明</th></tr></thead><tbody><tr><td>GPT-6.2 Sol · xhigh</td><td><span class="score">52.52</span></td><td class="num">52.5214</td><td>客观项 33.7714/80，视听判票 15/16，合计 52.5214。</td></tr></tbody></table></div><div class="table-wrap"><table><thead><tr><th scope="col">分项</th><th scope="col">得分</th><th scope="col">观察</th></tr></thead><tbody><tr><td>和声与节拍</td><td>5.73 / 30</td><td>调性判断正确，但和声走向偏离，节拍项 0/16。</td></tr><tr><td>编曲与结构</td><td>8.09 / 15</td><td>配器有层次，乐段变化项得 3.60/9。</td></tr><tr><td>广播混音</td><td>4.65 / 6</td><td>响度达标，人声与伴奏的相对电平还有偏差。</td></tr><tr><td>多场景画面与同步</td><td>15.30 / 29</td><td>人声响应 4/4，视觉节拍同步 0/12。</td></tr><tr><td>视听判票</td><td>18.75 / 20</td><td>16 项中通过 15 项，副歌前的画面推进未通过。</td></tr></tbody></table></div>
+<h3>对照原始干声</h3>
+<div class="samples cols-1"><figure><audio controls preload="none" src="media/vocal.m4a"></audio><figcaption>输入的第 46 至 66 秒 · 从第二段主歌过渡到副歌，原始输入没有伴奏。</figcaption></figure></div>
+<h2 id="traces">三、运行轨迹</h2>
+<p>2026 年 12 月 15 日 · GPT-6.2 Sol · xhigh，codex-cli 0.174.0，NJU Link 直连联网，omniale:v1.0 容器。单次求解 2,359.913 秒，执行 25 条命令，退出码 0。</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">日志行号</th><th scope="col">步骤</th><th scope="col">操作</th></tr></thead><tbody><tr><td>30</td><td>分析人声</td><td>本地转写并比对歌词，结合音高轮廓估计调性。</td></tr><tr><td>43</td><td>编写乐谱</td><td>用钢琴分解和弦开场，逐步引入吉他、低音、弦乐和鼓组。</td></tr><tr><td>47</td><td>设计画面</td><td>用代码绘制唱机、枕边、雪夜、窗边与舞池等场景。</td></tr><tr><td>61</td><td>核对成片</td><td>编写交付检查脚本，核对混音、视频与工程文件。</td></tr></tbody></table></div>
+<p>人工编写的评分规则由程序和多模态裁判执行。本次实际裁判为 Qwen3.8-Omni Flash（xhigh），以服务回执为准。</p>
+<h2 id="analysis">四、失败分析</h2>
+<h3>速度只差 0.75 BPM，为什么节拍项是零分？</h3>
+<p>模型找对了 A 大调，但选用固定的 93 BPM，参考节拍约为 93.75 BPM。两套节拍网格随着时间逐渐错开。第 10 至 80 秒的平均绝对偏差约为 211 毫秒，超过匹配容差 70 毫秒。节拍与视觉同步两项共丢了 28 分。</p>
+<h3>跟着人声换景，不等于跟着节拍剪辑</h3>
+<p>雪夜街景切入窗边剪影，再回到暖色唱机。人声响应拿满 4 分，多场景表现拿到 7.44/8，但副歌前窗边的人物几乎没有动作，未能表现音乐即将推向高潮的变化。</p>
+<h2 id="files">文件与来源</h2>
+<p><a href="files/instruction.md">完整题面</a> · <a href="files/result.json">本轮分项成绩</a> · <a href="files/SOURCES.md">素材署名与来源</a></p>
+<p>Alexander Ross 作曲并演唱《Goodbye Bolero》，制作 Mike Tierney。MedleyDB / MUSDB18-HQ 人声经变速升高两个半音、裁切和归一化；歌词来自 MUSDB18 lyrics extension。Sol 新编伴奏、混音并绘制画面。音乐改编和展示按 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> 用于非商业教学研究。</p>
+<p class="case-foot"><a href="../#week-7">返回 Week 7</a></p>
+</main></body></html>

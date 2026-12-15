@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全景声场中的多人追踪与事件复核 · OmniALE</title><meta name="description" content="三个人在房间里交谈、走动、演奏，背景音乐从未停下。模型要判断每个声音来自谁、在什么方向，并做出可以回放和修订标注的网页工作台。">
+<link rel="stylesheet" href="../assets/candidates-1212/case.css?v=20261212"><script defer src="../assets/candidates-1212/case.js?v=20261212"></script></head><body><main>
+<header><a class="back" href="../#week-7">← 返回 OmniALE 案例汇总</a><div class="eyebrow">音频后期与声音工程 / 全景声源追踪与事件复核</div><h1>全景声场中的多人追踪与事件复核</h1>
+<p class="lead">三个人在房间里交谈、走动、演奏，背景音乐从未停下。模型要判断每个声音来自谁、在什么方向，并做出可以回放和修订标注的网页工作台。</p><span class="tag gray">Week 7</span><span class="tag gray">变体题</span><p class="assessment-facts"><span>主分 <strong>35.74</strong> · GPT-6.2 Sol · xhigh</span><span>原始自动分 35.74</span><span>工程检查 26/48，六项小计 65.9899，乘以 26/48 后得 35.74。</span></p>
+<nav class="navline"><a href="#task">一、任务定义</a><a href="#results">二、运行结果</a><a href="#traces">三、运行轨迹</a><a href="#analysis">四、失败分析</a><a href="#files">文件与来源</a></nav></header>
+<h2 id="task">一、任务定义</h2>
+<p>录音来自坦佩雷大学的另一间实验室。连续一分钟里，每个采样时刻至少有两个声源同时活动。两段脚步还穿过全景画面的左右接缝，人物编号必须保持一致。</p><div class="card hero-card"><figure style=margin:0><video id="v-1" controls playsinline preload="metadata" src="media/preview.mp4" poster="media/poster.jpg"></video><figcaption>输入预览 · 60 秒原场景，合并正向立体声预听。此处不模拟转头解码。</figcaption></figure></div><h3>实验设置</h3><div class="table-wrap"><table><thead><tr><th scope="col">项目</th><th scope="col">设置</th></tr></thead><tbody><tr><td>输入</td><td>60 秒无声全景视频、四通道一阶 Ambisonics（FOA）录音、单声道与立体声预听、三张定位帧。</td></tr><tr><td>交付</td><td>网页工作台、声音事件表、十个复核书签和证据说明。转动视角时听感应随朝向改变，事件可以编辑、导出和重新载入。</td></tr><tr><td>评分</td><td>浏览器实测不足 24/48 分则不计分。通过后，六项得分之和乘以实测通过比例。</td></tr></tbody></table></div>
+<h2 id="results">二、运行结果</h2>
+<div class="table-wrap"><table id="scores"><thead><tr><th>运行</th><th>主分 / 100</th><th>原始自动分</th><th>说明</th></tr></thead><tbody><tr><td>GPT-6.2 Sol · xhigh</td><td><span class="score">35.74</span></td><td class="num">35.7400</td><td>工程检查 26/48，六项小计 65.9899，乘以 26/48 后得 35.74。</td></tr></tbody></table></div><div class="table-wrap"><table><thead><tr><th scope="col">分项</th><th scope="col">得分</th><th scope="col">观察</th></tr></thead><tbody><tr><td>瞬态事件时间</td><td>10.05 / 15</td><td>脚步和敲击较准，笑声与门声漏检较多。</td></tr><tr><td>声源联合定位</td><td>22.44 / 25</td><td>类别与方向同时正确，允许 25° 角度误差。</td></tr><tr><td>事件段覆盖</td><td>11.18 / 15</td><td>提交 39 段，部分真实事件未完整覆盖。</td></tr><tr><td>人物身份连续性</td><td>17.82 / 20</td><td>多数时候能跨时段对应同一人。</td></tr><tr><td>复核书签</td><td>2.00 / 20</td><td>10 个书签仅第 9 个通过时间和人物联合核验。</td></tr><tr><td>证据与可用性</td><td>2.50 / 5</td><td>证据可追溯、桌面可用；置信度表述和移动布局未通过。</td></tr></tbody></table></div>
+<h3>Sol 交付的工作台</h3>
+<div class="samples cols-1"><figure><a href="media/desktop.png"><img loading="lazy" src="media/desktop.png" alt="浏览器实测截图 · 左侧是全景视窗，右侧是模型提交的十个复核书签。"></a><figcaption>浏览器实测截图 · 左侧是全景视窗，右侧是模型提交的十个复核书签。</figcaption></figure></div>
+<p><a href="media/mobile.png">查看手机端实测截图</a> · <a href="files/events.json">事件标注</a> · <a href="files/reviews.json">复核书签</a></p>
+<h2 id="traces">三、运行轨迹</h2>
+<p>2026 年 12 月 15 日 · GPT-6.2 Sol · xhigh，codex-cli 0.174.0，NJU Link 直连联网，omniale:v1.0 容器。单次求解 1,082.257 秒，执行 28 条命令，退出码 0。</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">日志行号</th><th scope="col">步骤</th><th scope="col">操作</th></tr></thead><tbody><tr><td>39</td><td>测量方向</td><td>用四通道信号估计声源方向，对照全景帧和语音候选时段。</td></tr><tr><td>48</td><td>实现空间播放</td><td>编写方向解码和旋转视角的音频模块。</td></tr><tr><td>69</td><td>汇总标注</td><td>把人物轨迹、事件区间和复核书签写入结构化文件。</td></tr><tr><td>78</td><td>浏览器自测</td><td>编写浏览器检查脚本，检查播放、交互和显示。</td></tr></tbody></table></div>
+<p>人工编写的评分规则由程序和多模态裁判执行。本次实际裁判为 Qwen3.8-Omni Flash（xhigh），以服务回执为准。</p>
+<h2 id="analysis">四、失败分析</h2>
+<h3>听到了敲门声，却没能证明是谁敲的</h3>
+<p>第一个书签落在 3.03 至 3.72 秒，时间通过了检查，但人物归属没有通过。模型在证据里也写到，第一次敲门时人物还在镜头外。十道复核题里，只有“持续最久的脚步声”完整通过。</p>
+<h3>交互缺陷影响了整张成绩单</h3>
+<p>基础播放拿到 22/22，声源过滤和可移植性各拿 2 分。但跟随声源、复核导航和部分编辑流程没有通过。初始状态下重置按钮不可用，也阻断了后续检查。35.74 是含工程系数的最终分，不是声源定位准确率。</p>
+<h2 id="files">文件与来源</h2>
+<p><a href="files/instruction.md">完整题面</a> · <a href="files/result.json">本轮分项成绩</a> · <a href="files/SOURCES.md">素材署名与来源</a></p>
+<p>STARSS23 · © 2023 SONY and Tampere University。片段来自 TAU Room 15，原视频已进行面部模糊处理。<a href="files/STARSS23-LICENSE.txt">MIT 许可全文</a></p>
+<p class="case-foot"><a href="../#week-7">返回 Week 7</a></p>
+</main></body></html>
