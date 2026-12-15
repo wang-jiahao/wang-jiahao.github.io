@@ -1,6 +1,7 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>把一间吵闹房间的录音做成可转头的播放器 · OmniALE</title><meta name="description" content="把一间吵闹房间的录音做成可转头的播放器。任务说明、交付示例与当前评分。">
-<meta content="noindex,nofollow" name="robots"/><style>
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>把一间吵闹房间的录音做成可转头的播放器 · OmniALE</title><meta content="把一间吵闹房间的录音做成可转头的播放器。任务说明、交付示例与当前评分。" name="description"/>
+<meta content="noindex,nofollow" name="robots"><style>
 :root{--bg:#f4f3ee;--paper:#fffefa;--ink:#172c32;--muted:#647374;--line:#d9deda;--accent:#166f68;--soft:#e4efea;--warm:#b97131}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.65}
 main{max-width:1180px;margin:auto;padding:36px 40px 90px}
@@ -60,11 +61,77 @@ figcaption{color:var(--muted);font-size:12.5px;margin-top:5px}
 .current-case-data .artifact-links {display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:.75rem 0}
 .current-case-data .artifact-links a {padding:.25rem .5rem;border-radius:.4rem;border:1px solid #8795a644}
 .current-case-data .assessment-facts {display:flex;flex-wrap:wrap;gap:.5rem 1rem;font-size:.9em}
+</style></meta><style id="case-evidence">
+.current-case-data {box-sizing:border-box;width:100%;max-width:1160px;margin:auto;padding:32px 36px 80px;overflow-wrap:anywhere}
+.current-case-data :is(h1,h2,h3,.eyebrow) {letter-spacing:0}
+.current-case-data h1 {font-size:30px;line-height:1.35;margin:10px 0}
+.current-case-data h2 {font-size:23px;margin:36px 0 18px;padding:22px 0 0;border-top:1px solid #bdceca}
+.current-case-data h3 {font-size:17px;line-height:1.55;margin:22px 0 6px}
+.current-case-data header {display:block;background:none;color:inherit;padding:0;position:static;border:0}
+.current-case-data .eyebrow {margin:20px 0 0;font-size:13px;font-weight:600;color:#16645d}
+.current-case-data .breadcrumb {font-size:14px;color:#16675e}
+.current-case-data .navline {display:flex;gap:8px 22px;flex-wrap:wrap;margin:19px 0 0;padding:13px 0;border-block:1px solid #cbd7d3}
+.current-case-data .navline a {font-size:15px;font-weight:600;color:#12675c;text-decoration:none}
+.current-case-data .navline a:hover {text-decoration:underline}
+.current-case-data #task h2 {margin-top:0;border:0}
+.current-case-data :is(.lead,.assessment-facts) {font-size:15px;line-height:1.7;max-width:none}
+.current-case-data .assessment-facts {font-size:14px;justify-content:space-between;align-items:center;color:#465d60}
+.current-case-data header strong {font-size:20px;color:#115d54}
+.current-case-data .samples {margin:12px 0 18px;align-items:start}
+.current-case-data .samples figure {border-radius:6px;background:#fff;padding:12px;color:#233c44;min-width:0}
+.current-case-data figure figcaption {font-size:14px}
+.current-case-data section, .current-case-data :is(article,details,figure,div,p) {min-width:0;box-sizing:border-box}
+.current-case-data .artifact-links a {font-size:14px;border:0;padding:2px 0;text-decoration:underline;text-underline-offset:3px}
+.current-case-data .ev-scroll, .current-case-data .score-scroll, .current-case-data .table-wrap,.current-case-data .table-scroll {max-width:100%;overflow-x:auto}
+.current-case-data .ev-scroll table,.current-case-data #current-results table {border-collapse:collapse;background:#fff;margin:10px 0;font-size:14px;line-height:1.65;white-space:normal;table-layout:auto}
+.current-case-data :is(.ev-scroll,#current-results) :is(td,th) {text-align:left;padding:10px 12px;border:0;border-bottom:1px solid #dce5e2;vertical-align:top;color:#233c44;white-space:normal;overflow-wrap:normal}
+.current-case-data :is(.ev-scroll,#current-results) th {background:#e8f1ee;white-space:nowrap;font-size:13px;font-weight:600;color:#315450}
+.current-case-data .ev-scroll td:first-child {white-space:nowrap;font-weight:600}
+.current-case-data .ev-scroll tr:hover td {background:#f2f8f6}
+.current-case-data .ev-fold {padding:0;margin:12px 0;border:1px solid #cbd9d5;border-radius:5px;background:#fff}
+.current-case-data .ev-fold > summary {padding:12px 15px;color:#125d54;line-height:1.55;font-size:15px;text-align:left;background:none}
+.current-case-data .ev-fold > .ev-fold {margin:8px 14px;border:0;border-top:1px solid #dce5e2;border-radius:0}
+.current-case-data .ev-fold > :is(p,div) {padding:0 14px}
+.current-case-data .ev-fold pre {margin:0 14px 14px;white-space:pre-wrap;font:inherit;line-height:1.8}
+.current-case-data .ev-1,.current-case-data .ev-0 {display:inline-block;font-weight:600;color:#12645c;white-space:nowrap}
+.current-case-data .ev-0 {color:#9b4529}
+.current-case-data #analysis p {font-size:15px;line-height:1.85;margin:7px 0 14px;max-width:92ch}
+.current-case-data #analysis .ev-note {font-size:13px;color:#536568}
+.current-case-data #analysis .ev-play {border:none;padding:2px 5px;color:#006258;background:transparent;font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;cursor:pointer}
+.current-case-data #analysis .ev-play:hover {background:#e1f2ee}
+.current-case-data #analysis .ev-play::before {content:'▶';display:inline-block;font-size:10px;margin-right:5px}
+.current-case-data #analysis .ev-play[aria-pressed=true]::before {content:'Ⅱ'}
+.current-case-data #analysis .ev-play[aria-pressed=true] {background:#e1f2ee}
+.current-case-data .ev-select {display:flex;gap:10px;margin:6px 0 12px;align-items:center;font-size:14px}
+.current-case-data select {max-width:100%;background:white;border:1px solid #a6b9b6;color:#203f42;border-radius:4px;font:inherit;padding:5px 8px}
+.current-case-data #task:has(#recording) .samples {grid-template-columns:1fr 1.15fr;align-items:stretch}
+.current-case-data #task:has(#recording) figure:first-child {display:flex;flex-direction:column;gap:12px;justify-content:center}
+.current-case-data #task:has(#recording) img {max-height:275px}
+.current-case-data .ev-notes {padding:0 10px;font-size:14px;color:#465d60}
+.current-case-data .ev-notes ol {padding-left:20px;margin:6px 0 0}
+.current-case-data #analysis select, .current-case-data #analysis img {max-width:100%}
+.current-case-data #analysis .record-comparison {display:block;overflow-x:auto}
+.current-case-data .toolbar {flex-wrap:wrap}
+.current-case-data #trajectory .trace-cards,.current-case-data #trajectory .editorial-cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:16px}
+.current-case-data #trajectory :is(.trace-card,.editorial-card) {margin:0;padding:14px;border:1px solid #ccd9d5;border-radius:6px;background:#fff}
+.current-case-data #trajectory :is(.trace-card,.editorial-card) h3 {margin-top:0}
+@media(max-width:700px){
+.current-case-data {padding:18px 16px 55px}
+.current-case-data h1 {font-size:23px}
+.current-case-data h2 {font-size:20px}
+.current-case-data #task:has(#recording) .samples,.current-case-data .grid,.current-case-data .compare {grid-template-columns:1fr}
+.current-case-data .ev-scroll table {min-width:500px}
+.current-case-data .ev-scroll table:has(th:nth-child(7)) {min-width:660px}
+.current-case-data .ev-fold .ev-scroll td:last-child {min-width:120px}
+.current-case-data .ev-fold .ev-scroll:has(td:nth-child(4):last-child) td:last-child {min-width:220px}
+.current-case-data #analysis .table-scroll,.current-case-data #trajectory {overflow-x:auto}
+.current-case-data .current-results,.current-case-data #results,.current-case-data #task,.current-case-data #scoring-method {overflow-x:auto}
+}
 </style></head><body><main class="current-case-data">
-<header><a href="../" class="breadcrumb">返回案例汇总</a><div class="eyebrow">OMNIALE · 音频后期与声音工程 · 空间声音与交互播放器</div><h1>把一间吵闹房间的录音做成可转头的播放器</h1>
+<header><a class="breadcrumb" href="../">返回案例汇总</a><div class="eyebrow">OMNIALE · 音频后期与声音工程 · 空间声音与交互播放器</div><h1>把一间吵闹房间的录音做成可转头的播放器</h1>
 <div class="lead"><p>你要为一段 1 分钟真实空间录音搭建浏览器工作台，让审阅者浏览真实录制的音画空间、核查事件并在页内修订标注时间线。</p>
 </div><p class="assessment-facts"><span>题面与评分更新 · 2026-12-04</span><span>最高复评分 <strong>46.34</strong> · gpt-6.1-sol</span></p>
-<nav class="navline"><a href="#task">任务定义</a><a href="#results">运行结果</a><a href="#scoring-method">评分机制</a><a href="#analysis">结果分析</a><a href="#trajectory">运行轨迹</a></nav></header>
+<nav class="navline"><a href="#task">任务定义</a><a href="#results">运行结果</a><a href="#scoring-method">评分机制</a><a href="#analysis">错误分析</a><a href="#trajectory">运行轨迹</a></nav></header>
 <section id="task"><h2>一、任务定义</h2><div class="samples"><figure><figcaption>全景任务录像</figcaption><video controls="" id="scene-video" playsinline="" poster="assets/scene-poster.jpg" preload="none"><source src="media/scene.mp4" type="video/mp4"/>浏览器无法播放时，可下载 MP4 查看。</video></figure><figure><figcaption>立体声试听</figcaption><audio controls="" id="scene-audio" preload="none"><source src="media/scene-stereo.wav" type="audio/wav"/>浏览器无法播放时，可下载 WAV 试听。</audio></figure><figure><figcaption>四通道空间录音</figcaption><audio controls="" id="scene-foa" preload="none"><source src="media/scene-foa.wav" type="audio/wav"/>可下载四通道 WAV。</audio></figure></div>
 <details><summary>展开完整中文题面</summary><div class="prompt"><h3>角色与背景</h3>
 <p>你要为一段 1 分钟真实空间录音搭建浏览器工作台，让审阅者浏览真实录制的音画空间、核查事件并在页内修订标注时间线。</p>
@@ -76,12 +143,12 @@ figcaption{color:var(--muted);font-size:12.5px;margin-top:5px}
 <h3>任务要求与接口规范</h3>
 <p>在 <code>/workspace/work/</code> 开发并将最终交付写入 <code>/workspace/output/</code>。全部采用纯本地 HTML/CSS/JavaScript（无外网/CDN 依赖，不用 <code>eval</code>/<code>new Function</code>），提交 <code>index.html</code>、本地支撑 JS/CSS、<code>events.json</code>、<code>reviews.json</code> 与 <code>evidence.md</code>。页面须在运行时通过 <code>fetch(...)</code> 动态读取 <code>/output/events.json</code> 与 <code>/output/reviews.json</code>，不得将数据写死在 JS 中。</p>
 <ol>
-<li><strong>4:3 全景视口（<code>[data-testid=&quot;viewport&quot;]</code>）</strong>：支持 <code>[data-testid=&quot;yaw&quot;]</code>（<code>-180..180</code>，增大向左转）与拖拽 360° 旋转。视口按中心仰角 <code>0°</code>、水平视野 <code>120°</code>、垂直视野 <code>90°</code> 做等距柱状裁剪；原图中心为方位 <code>0°</code>（正角向左，<code>source_x = (180 - azimuth) / 360 * 1920</code>），接缝平滑环绕。暂停、拖动或切换朝向时实时更新投影。</li>
-<li><strong>水平 FOA 空间解码与播放</strong>：由用户点击 Play 后，严格按当前朝向角 <code>a</code>（弧度）实时解混 <code>/media/scene-foa.wav</code> 的四通道：<code>L = 0.5 * (W - X * sin(a) + Y * cos(a))</code>、<code>R = 0.5 * (W + X * sin(a) - Y * cos(a))</code>（<code>Z</code> 不用），再乘以 <code>[data-testid=&quot;volume&quot;]</code>（<code>0..1</code>，默认 <code>0.8</code>）线性总增益。不得把 <code>mono</code>/<code>stereo</code> 预览与 FOA 并行播放，未点 Play 不得出声，在播放/暂停/拖动/转头/循环期间保持音画同步（滑块以视频时钟为准）。</li>
+<li><strong>4:3 全景视口（<code>[data-testid="viewport"]</code>）</strong>：支持 <code>[data-testid="yaw"]</code>（<code>-180..180</code>，增大向左转）与拖拽 360° 旋转。视口按中心仰角 <code>0°</code>、水平视野 <code>120°</code>、垂直视野 <code>90°</code> 做等距柱状裁剪；原图中心为方位 <code>0°</code>（正角向左，<code>source_x = (180 - azimuth) / 360 * 1920</code>），接缝平滑环绕。暂停、拖动或切换朝向时实时更新投影。</li>
+<li><strong>水平 FOA 空间解码与播放</strong>：由用户点击 Play 后，严格按当前朝向角 <code>a</code>（弧度）实时解混 <code>/media/scene-foa.wav</code> 的四通道：<code>L = 0.5 * (W - X * sin(a) + Y * cos(a))</code>、<code>R = 0.5 * (W + X * sin(a) - Y * cos(a))</code>（<code>Z</code> 不用），再乘以 <code>[data-testid="volume"]</code>（<code>0..1</code>，默认 <code>0.8</code>）线性总增益。不得把 <code>mono</code>/<code>stereo</code> 预览与 FOA 并行播放，未点 Play 不得出声，在播放/暂停/拖动/转头/循环期间保持音画同步（滑块以视频时钟为准）。</li>
 <li><strong>12 类声源、轨迹与匿名主体</strong>：识别录制中的可听事件（包括较轻的重叠声源），切勿因看到人物/物体就强行标为发声。类别仅限 <code>speech, clapping, telephone, laughter, domestic, footsteps, door, music, instrument, water, bell, knock</code>（所有人声均标 <code>speech</code>，不做人群特征推断）。固定装置、家电或扬声器等非人物声源统一归入同一个非追踪背景源 ID；为同一人物分配跨位置、停顿与换类保持连贯的匿名 ID（如 <code>p1</code>, <code>p2</code>）。</li>
-<li><strong><code>events.json</code> 格式</strong>：<code>{ &quot;version&quot;: 1, &quot;events&quot;: [ { &quot;id&quot;: &quot;unique-id&quot;, &quot;class&quot;: &quot;speech&quot;, &quot;source&quot;: &quot;p1&quot;, &quot;start&quot;: 1.2, &quot;end&quot;: 3.4, &quot;trajectory&quot;: [{&quot;time&quot;: 1.2, &quot;azimuth&quot;: -45, &quot;elevation&quot;: 8}] } ] }</code>（相对剪辑起点秒数；<code>trajectory</code> 关键帧 <code>time</code> <strong>严格递增</strong>；<code>azimuth</code> ∈ <code>[-180, 180]</code>，<code>elevation</code> ∈ <code>[-90, 90]</code>；活跃判断 <code>start &lt;= t &lt; end</code>；方位沿最短弧线性插值，范围外夹紧至最近端点；分离的可听片段拆为独立事件；在 <code>evidence.md</code> 诚实区分观察与推断）。</li>
-<li><strong>标记投影</strong>：取 <code>d = wrap(azimuth - yaw)</code> 至 <code>[-180, 180)</code>，仅当 <code>abs(d) &lt; 60</code> 且 <code>abs(elevation) &lt; 45</code> 时可见，中心位于 <code>x / width = 0.5 - d / 120</code>、<code>y / height = 0.5 - elevation / 90</code>（元素包围盒中心须落在目标位置，长文本可放于偏移子元素）。筛选同步作用于列表与标记而不改变混音音频；点击 <code>[data-event-id=&quot;ID&quot;][data-role=&quot;event&quot;]</code> 暂停、跳转至首段中点并居中对准该声源。</li>
-<li><strong>十项证据书签（<code>reviews.json</code>，<code>q1</code>–<code>q10</code>）</strong>：格式 <code>{ &quot;version&quot;: 1, &quot;reviews&quot;: [ { &quot;id&quot;: &quot;q1&quot;, &quot;start&quot;: 1.2, &quot;end&quot;: 2.3, &quot;source_ids&quot;: [&quot;p1&quot;, &quot;p2&quot;], &quot;event_ids&quot;: [&quot;e1&quot;, &quot;e2&quot;], &quot;note&quot;: &quot;...&quot; } ] }</code>（示例为占位值；包含全部 <code>q1</code>–<code>q10</code>，<code>source_ids</code> 须精确匹配所引 <code>event_ids</code> 的去重 <code>source</code>；仅在确实无法得出证据支持时标 <code>unresolved: true</code> 并附理由）：
+<li><strong><code>events.json</code> 格式</strong>：<code>{ "version": 1, "events": [ { "id": "unique-id", "class": "speech", "source": "p1", "start": 1.2, "end": 3.4, "trajectory": [{"time": 1.2, "azimuth": -45, "elevation": 8}] } ] }</code>（相对剪辑起点秒数；<code>trajectory</code> 关键帧 <code>time</code> <strong>严格递增</strong>；<code>azimuth</code> ∈ <code>[-180, 180]</code>，<code>elevation</code> ∈ <code>[-90, 90]</code>；活跃判断 <code>start &lt;= t &lt; end</code>；方位沿最短弧线性插值，范围外夹紧至最近端点；分离的可听片段拆为独立事件；在 <code>evidence.md</code> 诚实区分观察与推断）。</li>
+<li><strong>标记投影</strong>：取 <code>d = wrap(azimuth - yaw)</code> 至 <code>[-180, 180)</code>，仅当 <code>abs(d) &lt; 60</code> 且 <code>abs(elevation) &lt; 45</code> 时可见，中心位于 <code>x / width = 0.5 - d / 120</code>、<code>y / height = 0.5 - elevation / 90</code>（元素包围盒中心须落在目标位置，长文本可放于偏移子元素）。筛选同步作用于列表与标记而不改变混音音频；点击 <code>[data-event-id="ID"][data-role="event"]</code> 暂停、跳转至首段中点并居中对准该声源。</li>
+<li><strong>十项证据书签（<code>reviews.json</code>，<code>q1</code>–<code>q10</code>）</strong>：格式 <code>{ "version": 1, "reviews": [ { "id": "q1", "start": 1.2, "end": 2.3, "source_ids": ["p1", "p2"], "event_ids": ["e1", "e2"], "note": "..." } ] }</code>（示例为占位值；包含全部 <code>q1</code>–<code>q10</code>，<code>source_ids</code> 须精确匹配所引 <code>event_ids</code> 的去重 <code>source</code>；仅在确实无法得出证据支持时标 <code>unresolved: true</code> 并附理由）：
 <ul>
 <li><code>q1</code>：两不同主体同时笑的首段重叠区间（取交集）。</li>
 <li><code>q2</code>：两不同主体同时拍手的首段重叠区间（取交集）。</li>
@@ -97,9 +164,9 @@ figcaption{color:var(--muted);font-size:12.5px;margin-top:5px}
 </li>
 <li><strong>公开 DOM 选择器与原子编辑工作台</strong>：
 <ul>
-<li>控件与筛选：<code>[data-testid=&quot;scene-video&quot;]</code>（静音原 <code>HTMLVideoElement</code>）、<code>[data-testid=&quot;viewport&quot;]</code>、<code>[data-testid=&quot;play&quot;]</code>、<code>[data-testid=&quot;seek&quot;]</code>（<code>0..60</code>，平滑子秒步进）、<code>[data-testid=&quot;yaw&quot;]</code>、<code>[data-testid=&quot;volume&quot;]</code>、<code>[data-testid=&quot;loop-start&quot;]</code>、<code>[data-testid=&quot;loop-end&quot;]</code>、<code>[data-testid=&quot;loop&quot;]</code>、<code>[data-testid=&quot;filter&quot;]</code>、<code>[data-testid=&quot;source-filter&quot;]</code>、<code>[data-testid=&quot;follow-source&quot;]</code>（默认关；选中单主体且开启时跟随其当前事件轨迹，多事件重叠取最早 <code>start</code> 否则按 <code>id</code>，静默保持末朝向；切换 <code>all</code>/手调滑块/拖拽视口时立即关闭）。</li>
-<li>列表、标记与书签：<code>[data-event-id=&quot;ID&quot;][data-role=&quot;event&quot;]</code>、<code>[data-event-id=&quot;ID&quot;][data-role=&quot;marker&quot;]</code>、<code>[data-role=&quot;review&quot;][data-review-id=&quot;qN&quot;]</code>（含 <code>data-stale</code>：当且仅当当前没有任何引用事件与 <code>[start, end)</code> 重叠时为 <code>&quot;true&quot;</code>，<code>unresolved</code> 恒为 <code>&quot;false&quot;</code>；点击后暂停、跳至中点、面向首主体、切筛选并关 Follow）。</li>
-<li>原子修订与历史栈：<code>[data-testid=&quot;edit-target&quot;]</code>、<code>[data-testid=&quot;edit-class&quot;]</code>、<code>[data-testid=&quot;edit-start&quot;]</code>、<code>[data-testid=&quot;edit-end&quot;]</code>、<code>[data-testid=&quot;edit-apply&quot;]</code>、<code>[data-testid=&quot;edit-error&quot;]</code>（拒绝时非空且状态字节级不变）、<code>[data-testid=&quot;undo&quot;]</code>、<code>[data-testid=&quot;redo&quot;]</code>（历史栈空时置 <code>disabled</code>）、<code>[data-testid=&quot;export&quot;]</code>、<code>[data-testid=&quot;export-output&quot;]</code>、<code>[data-testid=&quot;import-input&quot;]</code>、<code>[data-testid=&quot;import-apply&quot;]</code>、<code>[data-testid=&quot;reset&quot;]</code>。所有修改、导入（须校验 <code>version: 1</code> 且 <code>events &lt;= 600</code>）、仅在选中态拦截拖拽标记、撤销/重做/重置及重载恢复均须原子联动；拒绝 <code>end &lt;= start</code>、越界 <code>[0, 60]</code>、非数值或超类输入，保持响应式无横向溢出。</li>
+<li>控件与筛选：<code>[data-testid="scene-video"]</code>（静音原 <code>HTMLVideoElement</code>）、<code>[data-testid="viewport"]</code>、<code>[data-testid="play"]</code>、<code>[data-testid="seek"]</code>（<code>0..60</code>，平滑子秒步进）、<code>[data-testid="yaw"]</code>、<code>[data-testid="volume"]</code>、<code>[data-testid="loop-start"]</code>、<code>[data-testid="loop-end"]</code>、<code>[data-testid="loop"]</code>、<code>[data-testid="filter"]</code>、<code>[data-testid="source-filter"]</code>、<code>[data-testid="follow-source"]</code>（默认关；选中单主体且开启时跟随其当前事件轨迹，多事件重叠取最早 <code>start</code> 否则按 <code>id</code>，静默保持末朝向；切换 <code>all</code>/手调滑块/拖拽视口时立即关闭）。</li>
+<li>列表、标记与书签：<code>[data-event-id="ID"][data-role="event"]</code>、<code>[data-event-id="ID"][data-role="marker"]</code>、<code>[data-role="review"][data-review-id="qN"]</code>（含 <code>data-stale</code>：当且仅当当前没有任何引用事件与 <code>[start, end)</code> 重叠时为 <code>"true"</code>，<code>unresolved</code> 恒为 <code>"false"</code>；点击后暂停、跳至中点、面向首主体、切筛选并关 Follow）。</li>
+<li>原子修订与历史栈：<code>[data-testid="edit-target"]</code>、<code>[data-testid="edit-class"]</code>、<code>[data-testid="edit-start"]</code>、<code>[data-testid="edit-end"]</code>、<code>[data-testid="edit-apply"]</code>、<code>[data-testid="edit-error"]</code>（拒绝时非空且状态字节级不变）、<code>[data-testid="undo"]</code>、<code>[data-testid="redo"]</code>（历史栈空时置 <code>disabled</code>）、<code>[data-testid="export"]</code>、<code>[data-testid="export-output"]</code>、<code>[data-testid="import-input"]</code>、<code>[data-testid="import-apply"]</code>、<code>[data-testid="reset"]</code>。所有修改、导入（须校验 <code>version: 1</code> 且 <code>events &lt;= 600</code>）、仅在选中态拦截拖拽标记、撤销/重做/重置及重载恢复均须原子联动；拒绝 <code>end &lt;= start</code>、越界 <code>[0, 60]</code>、非数值或超类输入，保持响应式无横向溢出。</li>
 </ul>
 </li>
 </ol>
@@ -108,10 +175,40 @@ figcaption{color:var(--muted);font-size:12.5px;margin-top:5px}
 </div></details>
 <div class="artifact-links"><a href="files/current-instruction.md">下载冻结英文题面</a></div><div class="artifact-links"><a href="media/scene.mp4">下载 MP4 · 10.0 MB</a><a href="media/scene-foa.wav">下载四通道 FOA WAV · 11.5 MB</a><a href="media/scene-stereo.wav">下载立体声 WAV · 5.8 MB</a><a href="media/scene-mono.wav">下载单声道 WAV · 2.9 MB</a></div></section>
 <section id="results"><h2>二、运行结果</h2><div id="current-results"><p>使用现行评分规则复核已有模型交付。</p>
-    <div class="assessment-facts"><span>裁判环节使用 Gemini 4 Hydrogen · High</span><code>roomsound-v5-seld-primary-gemini4</code></div>
-    <div class="score-scroll"><table><thead><tr><th scope="col">模型</th><th scope="col">复评总分 / 100</th><th scope="col">工程乘数</th></tr></thead><tbody><tr><th scope="row">gpt-6.1-sol</th><td><strong>46.34</strong></td><td>1.0000</td></tr><tr><th scope="row">gpt-6-astra</th><td><strong>43.88</strong></td><td>0.9951</td></tr><tr><th scope="row">gpt-6.1-terra</th><td><strong>15.59</strong></td><td>1.0000</td></tr></tbody></table></div>
-    <div class="artifact-links"><a href="files/current-assessment.json">下载当前评分明细 JSON</a></div></div><h3>输入对应的模型交付</h3><div class="samples"><figure><figcaption>Sol 前端交付</figcaption><a href="assets/codex-sol-desktop.png"><img alt="Codex + Sol 的最终交付" loading="lazy" src="assets/codex-sol-desktop.png"/></a></figure><figure><figcaption>Astra 前端交付</figcaption><a href="assets/codex-astra-desktop.png"><img alt="Codex + Astra 的最终交付" loading="lazy" src="assets/codex-astra-desktop.png"/></a></figure><figure><figcaption>Terra 前端交付</figcaption><a href="assets/codex-terra-desktop.png"><img alt="Codex + Terra 的最终交付" loading="lazy" src="assets/codex-terra-desktop.png"/></a></figure></div><div class="artifact-links"><a href="files/codex-sol-submission.zip">前端交付</a><a href="files/codex-astra-submission.zip">前端交付</a><a href="files/codex-terra-submission.zip">前端交付</a></div></section>
-<section id="scoring-method" class="technical"><h2>三、评分机制</h2><p><strong>空间事件 75 分，审阅语义 20 分，证据复核 5 分</strong></p><p>Playwright 以 48 分核验前端和交互。工程比例低于一半时总分归零，其余使用工程比例乘以质量分。</p><dl><div><dt>空间事件 · 75 分</dt><dd>铃声、掌声、笑声与说话的时间宏 F1 占 15，25° 方位容差的联合定位 F1 占 25，事件段覆盖 F1 占 15，人物 IDF1 占 20。</dd></div><div><dt>审阅语义 · 20 分</dt><dd>用冻结参考对应审阅问题、书签与事件。</dd></div><div><dt>证据与可用性 · 5 分</dt><dd>Gemini 4 Hydrogen 核验证据说明和双端首屏。</dd></div></dl></section>
-<section id="analysis"><h2>四、结果分析</h2><p>三组交付都接近通过全部浏览器检查，分数差距主要来自声源定位、短时事件标注和人物关联。交互正常并不能让不完整的声音目录拿到质量分。</p></section>
-<section id="trajectory"><h2>运行轨迹</h2><div class="artifact-links"><a href="traces.html?run=sol">过程总结</a><a href="traces.html?run=sol&amp;view=key">关键步骤</a><a href="traces.html?run=sol&amp;view=all">全部记录</a><a href="traces.html?run=astra">过程总结</a><a href="traces.html?run=astra&amp;view=key">关键步骤</a><a href="traces.html?run=astra&amp;view=all">全部记录</a><a href="traces.html?run=terra">过程总结</a><a href="traces.html?run=terra&amp;view=key">关键步骤</a><a href="traces.html?run=terra&amp;view=all">全部记录</a><a href="files/cli-trace-audit.json">轨迹审计</a></div></section>
-</main></body></html>
+<div class="assessment-facts"><span>裁判环节使用 Gemini 4 Hydrogen · High</span><code>roomsound-v5-seld-primary-gemini4</code></div>
+<div class="score-scroll"><table><thead><tr><th scope="col">模型</th><th scope="col">复评总分 / 100</th><th scope="col">工程乘数</th></tr></thead><tbody><tr><th scope="row">gpt-6.1-sol</th><td><strong>46.34</strong></td><td>1.0000</td></tr><tr><th scope="row">gpt-6-astra</th><td><strong>43.88</strong></td><td>0.9951</td></tr><tr><th scope="row">gpt-6.1-terra</th><td><strong>15.59</strong></td><td>1.0000</td></tr></tbody></table></div>
+<div class="artifact-links"><a href="files/current-assessment.json">下载当前评分明细 JSON</a></div></div><h3>输入对应的模型交付</h3><div class="samples"><figure><figcaption>Sol 前端交付</figcaption><a href="assets/codex-sol-desktop.png"><img alt="Codex + Sol 的最终交付" loading="lazy" src="assets/codex-sol-desktop.png"/></a></figure><figure><figcaption>Astra 前端交付</figcaption><a href="assets/codex-astra-desktop.png"><img alt="Codex + Astra 的最终交付" loading="lazy" src="assets/codex-astra-desktop.png"/></a></figure><figure><figcaption>Terra 前端交付</figcaption><a href="assets/codex-terra-desktop.png"><img alt="Codex + Terra 的最终交付" loading="lazy" src="assets/codex-terra-desktop.png"/></a></figure></div><div class="artifact-links"><a href="files/codex-sol-submission.zip">Sol · 前端交付</a><a href="files/codex-astra-submission.zip">Astra · 前端交付</a><a href="files/codex-terra-submission.zip">Terra · 前端交付</a></div></section>
+<section class="technical" id="scoring-method"><h2>三、评分机制</h2><p><strong>空间事件 75 分，审阅语义 20 分，证据复核 5 分</strong></p><p>Playwright 以 48 分核验前端和交互。工程比例低于一半时总分归零，其余使用工程比例乘以质量分。</p><dl><div><dt>空间事件 · 75 分</dt><dd>铃声、掌声、笑声与说话的时间宏 F1 占 15，25° 方位容差的联合定位 F1 占 25，事件段覆盖 F1 占 15，人物 IDF1 占 20。</dd></div><div><dt>审阅语义 · 20 分</dt><dd>用冻结参考对应审阅问题、书签与事件。</dd></div><div><dt>证据与可用性 · 5 分</dt><dd>Gemini 4 Hydrogen 核验证据说明和双端首屏。</dd></div></dl></section>
+<section id="analysis"><h2>四、错误分析</h2><h3>交互检查几乎满分，人物关联仍然拉开差距</h3><p>Sol、Astra、Terra 的工程乘数分别是 1、0.9951、1。Terra 能导入和播放多通道录音，但只建立一条人物轨和一个背景代理。人物关联仅得 1.17 分，声音与方向联合定位也只得 2.60 分。</p><div class="ev-scroll" tabindex="0"><table><thead><tr><th scope="col">模型</th><th scope="col">时序 / 15</th><th scope="col">方向 / 25</th><th scope="col">覆盖 / 15</th><th scope="col">人物 / 20</th><th scope="col">书签 / 20</th><th scope="col">证据 / 5</th></tr></thead><tbody><tr><td>Sol</td><td>8.32</td><td>12.43</td><td>8.08</td><td>9.76</td><td>4.00</td><td>3.75</td></tr><tr><td>Astra</td><td>8.01</td><td>11.54</td><td>6.12</td><td>8.67</td><td>6.00</td><td>3.75</td></tr><tr><td>Terra</td><td>5.13</td><td>2.60</td><td>2.94</td><td>1.17</td><td>0.00</td><td>3.75</td></tr></tbody></table></div><p class="ev-note">表内为乘工程系数前的分项。事件时长按各人物累加，重叠部分会重复计时。</p><h3>Sol：声音类别覆盖完整，边界和方向仍有误差</h3><p>Sol 交付 50 个事件，覆盖全部六类金标声音；两个连续背景声的类别时序 F1 都是 1.00。它答对两人鼓掌和连续背景声两道书签，五道主动弃答。但类别＋方向 F1 为 0.497，人物 IDF1 为 0.488。铃声只标出 7.55 秒、笑声 5.95 秒，金标分别为 19.4 和 13.1 秒；语音报了 45.05 秒，金标合计 38.1 秒。</p><h3>Astra：多答对一道书签，音乐方向标反</h3><p>Astra 交付 32 个事件，覆盖六类声音；答对 q2、q3、q9，共 3/10 道书签，两道主动弃答。它正确保留两类贯穿全片的背景声，但把音乐方向标为 −135°，金标为 +45°。语音事件合计 19.4 秒，金标为 38.1 秒。其类别＋方向 F1 为 0.461，人物 IDF1 为 0.434，说明书签答案和完整声音目录需要分别评估。</p><h3>Terra：完成交互产品，声音目录不完整</h3><p>Terra 交付 14 个事件，仅标出 music、speech、bell、clapping 四类，漏掉 domestic 和 laughter，只建立一个人物轨加背景代理。类别＋方向 F1 为 0.104，人物 IDF1 为 0.059；书签 0/10，八道主动弃答。</p><h3>为什么自测没有发现问题？</h3><p>Astra 的 <a href="traces.html?run=astra&amp;view=all&amp;event=23#event-23">浏览器自测</a>记录了 29 项通过，但在有活跃事件时导入空列表，旧事件仍然留在视图中。Terra 修复了<a href="traces.html?run=terra&amp;view=all&amp;event=29#event-29">拖动标记</a>的问题，最终仍漏掉室内杂声和笑声。Sol 做了<a href="traces.html?run=sol&amp;view=all&amp;event=25#event-25">方向分析</a>，短时事件的起止边界依然不完整。</p></section>
+<section id="trajectory"><h2>五、运行轨迹</h2><div data-case="roomsound" data-editorial="traces"><p>先阅读每次运行的过程总结，再按需查看关键节点或完整记录。点击编号可直接定位原命令与输出。</p><div class="editorial-cards"><article class="editorial-card"><h3>gpt-6.1-sol · R3</h3><p>追加YAMNet与方向分析，产品实现接近完整，声音边界与人物归属仍失分。</p><p class="editorial-note">35条命令记录 · 8个关键节点</p><div class="editorial-links"><a href="traces.html?run=sol">过程总结</a><a href="traces.html?run=sol&amp;view=key">关键步骤</a><a href="traces.html?run=sol&amp;view=all">全部记录</a></div></article><article class="editorial-card"><h3>gpt-6-astra · R3</h3><p>浏览器29项自测通过，声音方向、完整时段和空列表切换仍有盲区。</p><p class="editorial-note">18条命令记录 · 6个关键节点</p><div class="editorial-links"><a href="traces.html?run=astra">过程总结</a><a href="traces.html?run=astra&amp;view=key">关键步骤</a><a href="traces.html?run=astra&amp;view=all">全部记录</a></div></article><article class="editorial-card"><h3>gpt-6.1-terra · R3</h3><p>修好了标记拖动与播放器，最终声音目录仍只有四类。</p><p class="editorial-note">25条命令记录 · 6个关键节点</p><div class="editorial-links"><a href="traces.html?run=terra">过程总结</a><a href="traces.html?run=terra&amp;view=key">关键步骤</a><a href="traces.html?run=terra&amp;view=all">全部记录</a></div></article></div><p class="editorial-note">这些是对执行过程的整理；模型自测与组织者正式验收分别标注，不把工具调用次数当作推理质量。</p></div><div class="artifact-links"><a href="files/cli-trace-audit.json">轨迹审计</a></div></section>
+</main><script>
+document.querySelectorAll('[data-preview]').forEach(select => select.addEventListener('change', () => {
+  document.getElementById(select.dataset.preview).src = select.value;
+}));
+let cancelEvidence = () => {};
+document.querySelectorAll('button[data-player]').forEach(button => button.addEventListener('click', () => {
+  const media = document.getElementById(button.dataset.player);
+  if (button.getAttribute('aria-pressed') === 'true') { media.pause(); cancelEvidence(); return; }
+  cancelEvidence();
+  const panel = media.closest('[data-panel]');
+  if (panel && panel.hidden) panel.parentElement.querySelector(`[data-select="${panel.dataset.panel}"]`).click();
+  document.querySelectorAll('audio,video').forEach(other => { if (other !== media) other.pause(); });
+  const start = Math.max(0, Number(button.dataset.from) - (media.id==='recording' ? 0.7 : 0));
+  const seek = () => { media.currentTime = start; };
+  const stop = () => { if (media.currentTime > start + 5.5) media.pause(); };
+  const clear = () => {
+    button.removeAttribute('aria-pressed');
+    media.removeEventListener('loadedmetadata',seek);
+    media.removeEventListener('timeupdate',stop);
+    media.removeEventListener('pause',clear);
+  };
+  cancelEvidence = clear;
+  button.setAttribute('aria-pressed','true');
+  if (media.readyState) seek();
+  else media.addEventListener('loadedmetadata',seek,{once:true});
+  media.addEventListener('pause',clear,{once:true});
+  if (media.id==='recording') media.addEventListener('timeupdate',stop);
+  if (media.tagName === 'VIDEO') media.scrollIntoView({block:'center'});
+  media.play().catch(()=> {if(cancelEvidence===clear){clear();media.scrollIntoView({block:'center'});}});
+}));
+</script></body></html>

@@ -1,6 +1,7 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>音视频编辑网页 · OmniALE</title><meta name="description" content="音视频编辑网页。任务说明、交付示例与当前评分。">
-<meta content="noindex,nofollow" name="robots"/><style>
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>音视频编辑网页 · OmniALE</title><meta content="音视频编辑网页。任务说明、交付示例与当前评分。" name="description"/>
+<meta content="noindex,nofollow" name="robots"><style>
 :root{--bg:#f4f3ee;--paper:#fffefa;--ink:#172c32;--muted:#647374;--line:#d9deda;--accent:#166f68;--soft:#e4efea;--warm:#b97131}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.65}
 main{max-width:1180px;margin:auto;padding:36px 40px 90px}
@@ -57,11 +58,77 @@ html{scroll-behavior:smooth}a{color:var(--accent)}.navline,.toolbar{display:flex
 .current-case-data .artifact-links {display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:.75rem 0}
 .current-case-data .artifact-links a {padding:.25rem .5rem;border-radius:.4rem;border:1px solid #8795a644}
 .current-case-data .assessment-facts {display:flex;flex-wrap:wrap;gap:.5rem 1rem;font-size:.9em}
+</style></meta><style id="case-evidence">
+.current-case-data {box-sizing:border-box;width:100%;max-width:1160px;margin:auto;padding:32px 36px 80px;overflow-wrap:anywhere}
+.current-case-data :is(h1,h2,h3,.eyebrow) {letter-spacing:0}
+.current-case-data h1 {font-size:30px;line-height:1.35;margin:10px 0}
+.current-case-data h2 {font-size:23px;margin:36px 0 18px;padding:22px 0 0;border-top:1px solid #bdceca}
+.current-case-data h3 {font-size:17px;line-height:1.55;margin:22px 0 6px}
+.current-case-data header {display:block;background:none;color:inherit;padding:0;position:static;border:0}
+.current-case-data .eyebrow {margin:20px 0 0;font-size:13px;font-weight:600;color:#16645d}
+.current-case-data .breadcrumb {font-size:14px;color:#16675e}
+.current-case-data .navline {display:flex;gap:8px 22px;flex-wrap:wrap;margin:19px 0 0;padding:13px 0;border-block:1px solid #cbd7d3}
+.current-case-data .navline a {font-size:15px;font-weight:600;color:#12675c;text-decoration:none}
+.current-case-data .navline a:hover {text-decoration:underline}
+.current-case-data #task h2 {margin-top:0;border:0}
+.current-case-data :is(.lead,.assessment-facts) {font-size:15px;line-height:1.7;max-width:none}
+.current-case-data .assessment-facts {font-size:14px;justify-content:space-between;align-items:center;color:#465d60}
+.current-case-data header strong {font-size:20px;color:#115d54}
+.current-case-data .samples {margin:12px 0 18px;align-items:start}
+.current-case-data .samples figure {border-radius:6px;background:#fff;padding:12px;color:#233c44;min-width:0}
+.current-case-data figure figcaption {font-size:14px}
+.current-case-data section, .current-case-data :is(article,details,figure,div,p) {min-width:0;box-sizing:border-box}
+.current-case-data .artifact-links a {font-size:14px;border:0;padding:2px 0;text-decoration:underline;text-underline-offset:3px}
+.current-case-data .ev-scroll, .current-case-data .score-scroll, .current-case-data .table-wrap,.current-case-data .table-scroll {max-width:100%;overflow-x:auto}
+.current-case-data .ev-scroll table,.current-case-data #current-results table {border-collapse:collapse;background:#fff;margin:10px 0;font-size:14px;line-height:1.65;white-space:normal;table-layout:auto}
+.current-case-data :is(.ev-scroll,#current-results) :is(td,th) {text-align:left;padding:10px 12px;border:0;border-bottom:1px solid #dce5e2;vertical-align:top;color:#233c44;white-space:normal;overflow-wrap:normal}
+.current-case-data :is(.ev-scroll,#current-results) th {background:#e8f1ee;white-space:nowrap;font-size:13px;font-weight:600;color:#315450}
+.current-case-data .ev-scroll td:first-child {white-space:nowrap;font-weight:600}
+.current-case-data .ev-scroll tr:hover td {background:#f2f8f6}
+.current-case-data .ev-fold {padding:0;margin:12px 0;border:1px solid #cbd9d5;border-radius:5px;background:#fff}
+.current-case-data .ev-fold > summary {padding:12px 15px;color:#125d54;line-height:1.55;font-size:15px;text-align:left;background:none}
+.current-case-data .ev-fold > .ev-fold {margin:8px 14px;border:0;border-top:1px solid #dce5e2;border-radius:0}
+.current-case-data .ev-fold > :is(p,div) {padding:0 14px}
+.current-case-data .ev-fold pre {margin:0 14px 14px;white-space:pre-wrap;font:inherit;line-height:1.8}
+.current-case-data .ev-1,.current-case-data .ev-0 {display:inline-block;font-weight:600;color:#12645c;white-space:nowrap}
+.current-case-data .ev-0 {color:#9b4529}
+.current-case-data #analysis p {font-size:15px;line-height:1.85;margin:7px 0 14px;max-width:92ch}
+.current-case-data #analysis .ev-note {font-size:13px;color:#536568}
+.current-case-data #analysis .ev-play {border:none;padding:2px 5px;color:#006258;background:transparent;font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;cursor:pointer}
+.current-case-data #analysis .ev-play:hover {background:#e1f2ee}
+.current-case-data #analysis .ev-play::before {content:'▶';display:inline-block;font-size:10px;margin-right:5px}
+.current-case-data #analysis .ev-play[aria-pressed=true]::before {content:'Ⅱ'}
+.current-case-data #analysis .ev-play[aria-pressed=true] {background:#e1f2ee}
+.current-case-data .ev-select {display:flex;gap:10px;margin:6px 0 12px;align-items:center;font-size:14px}
+.current-case-data select {max-width:100%;background:white;border:1px solid #a6b9b6;color:#203f42;border-radius:4px;font:inherit;padding:5px 8px}
+.current-case-data #task:has(#recording) .samples {grid-template-columns:1fr 1.15fr;align-items:stretch}
+.current-case-data #task:has(#recording) figure:first-child {display:flex;flex-direction:column;gap:12px;justify-content:center}
+.current-case-data #task:has(#recording) img {max-height:275px}
+.current-case-data .ev-notes {padding:0 10px;font-size:14px;color:#465d60}
+.current-case-data .ev-notes ol {padding-left:20px;margin:6px 0 0}
+.current-case-data #analysis select, .current-case-data #analysis img {max-width:100%}
+.current-case-data #analysis .record-comparison {display:block;overflow-x:auto}
+.current-case-data .toolbar {flex-wrap:wrap}
+.current-case-data #trajectory .trace-cards,.current-case-data #trajectory .editorial-cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:16px}
+.current-case-data #trajectory :is(.trace-card,.editorial-card) {margin:0;padding:14px;border:1px solid #ccd9d5;border-radius:6px;background:#fff}
+.current-case-data #trajectory :is(.trace-card,.editorial-card) h3 {margin-top:0}
+@media(max-width:700px){
+.current-case-data {padding:18px 16px 55px}
+.current-case-data h1 {font-size:23px}
+.current-case-data h2 {font-size:20px}
+.current-case-data #task:has(#recording) .samples,.current-case-data .grid,.current-case-data .compare {grid-template-columns:1fr}
+.current-case-data .ev-scroll table {min-width:500px}
+.current-case-data .ev-scroll table:has(th:nth-child(7)) {min-width:660px}
+.current-case-data .ev-fold .ev-scroll td:last-child {min-width:120px}
+.current-case-data .ev-fold .ev-scroll:has(td:nth-child(4):last-child) td:last-child {min-width:220px}
+.current-case-data #analysis .table-scroll,.current-case-data #trajectory {overflow-x:auto}
+.current-case-data .current-results,.current-case-data #results,.current-case-data #task,.current-case-data #scoring-method {overflow-x:auto}
+}
 </style></head><body><main class="current-case-data">
-<header><a href="../" class="breadcrumb">返回案例汇总</a><div class="eyebrow">企业协作与数字业务 / 录屏驱动网页编辑</div><h1>音视频编辑网页</h1>
+<header><a class="breadcrumb" href="../">返回案例汇总</a><div class="eyebrow">企业协作与数字业务 / 录屏驱动网页编辑</div><h1>音视频编辑网页</h1>
 <div class="lead"><p>你是一名网页编辑，根据带客户口述与光标操作的录屏，落实网页改版需求。客户有时用指针指代目标，并在后续改口或撤回之前的要求。</p>
 </div><p class="assessment-facts"><span>题面与评分更新 · 2026-12-04</span><span>最高复评分 <strong>47.26</strong> · gpt-6.1-sol</span></p>
-<nav class="navline"><a href="#task">任务定义</a><a href="#results">运行结果</a><a href="#scoring-method">评分机制</a><a href="#analysis">结果分析</a><a href="#trajectory">运行轨迹</a></nav></header>
+<nav class="navline"><a href="#task">任务定义</a><a href="#results">运行结果</a><a href="#scoring-method">评分机制</a><a href="#analysis">错误分析</a><a href="#trajectory">运行轨迹</a></nav></header>
 <section id="task"><h2>一、任务定义</h2><div class="samples"><figure><figcaption>参考素材</figcaption><video controls="" playsinline="" poster="assets/source-hero.jpg" preload="none" src="assets/request-preview.mp4"></video></figure></div>
 <details><summary>展开完整中文题面</summary><div class="prompt"><h3>角色与背景</h3>
 <p>你是一名网页编辑，根据带客户口述与光标操作的录屏，落实网页改版需求。客户有时用指针指代目标，并在后续改口或撤回之前的要求。</p>
@@ -86,10 +153,56 @@ html{scroll-behavior:smooth}a{color:var(--accent)}.navline,.toolbar{display:flex
 </div></details>
 <div class="artifact-links"><a href="files/current-instruction.md">下载冻结英文题面</a></div><div class="artifact-links"><a href="files/request-original.mp4">下载原始录屏</a><a href="files/NOTICE.txt">素材来源与许可</a></div></section>
 <section id="results"><h2>二、运行结果</h2><div id="current-results"><p>使用现行评分规则复核已有模型交付。</p>
-    <div class="assessment-facts"><span>程序确定性评分</span><code>omni2web-118-det-v5</code></div>
-    <div class="score-scroll"><table><thead><tr><th scope="col">模型</th><th scope="col">复评总分 / 100</th></tr></thead><tbody><tr><th scope="row">gpt-6.1-sol</th><td><strong>47.26</strong></td></tr><tr><th scope="row">gpt-6-astra</th><td><strong>44.01</strong></td></tr><tr><th scope="row">gpt-6.1-terra</th><td><strong>23.71</strong></td></tr></tbody></table></div>
-    <div class="artifact-links"><a href="files/current-assessment.json">下载当前评分明细 JSON</a></div></div><h3>输入对应的模型交付</h3><div class="samples"><figure><figcaption>原始网页与模型交付预览</figcaption><iframe class="preview" id="preview" loading="lazy" sandbox="allow-scripts" src="previews/source/index.html" title="原始网页与模型交付预览"></iframe></figure><figure><figcaption>Sol 网页交付</figcaption><a href="assets/sol-hero.jpg"><img src="assets/sol-hero.jpg" alt="Sol 网页交付" loading="lazy"></a></figure><figure><figcaption>Astra 网页交付</figcaption><a href="assets/astra-hero.jpg"><img src="assets/astra-hero.jpg" alt="Astra 网页交付" loading="lazy"></a></figure><figure><figcaption>Terra 网页交付</figcaption><a href="assets/terra-hero.jpg"><img src="assets/terra-hero.jpg" alt="Terra 网页交付" loading="lazy"></a></figure></div><div class="artifact-links"><a href="files/sol-submission.zip">交付包</a><a href="files/astra-submission.zip">交付包</a><a href="files/terra-submission.zip">交付包</a></div></section>
-<section id="scoring-method" class="technical"><h2>三、评分机制</h2><p><strong>22 项全部由浏览器断言，最后乘无损系数</strong></p><p>Chromium 成功加载、正文可见，且没有致命 JavaScript 错误。</p><dl><div><dt>目标定位 · 20%</dt><dd>核查被编辑的元素是否为指令指定的对象。</dd></div><div><dt>实际修改 · 55%</dt><dd>用 Chromium 检查最终 DOM、计算样式、交互和资源是否符合本步指令。</dd></div><div><dt>撤回与修订 · 25%</dt><dd>检查要求撤回的改动是否恢复，且其他改动仍保留。修订须通过实际改动门控。三项加权后乘以无损系数。</dd></div><div><dt>资源等价</dt><dd>指定背景图可用经内容核验的等价本地资源替换。</dd></div></dl></section>
-<section id="analysis"><h2>四、结果分析</h2><p>Sol 与 Astra 各命中 15/22 项，Sol 的无损系数为 0.800，Astra 为 0.745。最终分同时反映改动质量和顺手改坏的内容。</p></section>
-<section id="trajectory"><h2>运行轨迹</h2><div class="artifact-links"><a href="traces.html?run=sol">阅读过程总结</a><a href="traces.html?run=sol&amp;view=key">查看10个关键步骤</a><a href="traces.html?run=sol&amp;view=all">全部记录</a><a href="traces.html?run=astra">阅读过程总结</a><a href="traces.html?run=astra&amp;view=key">查看7个关键步骤</a><a href="traces.html?run=astra&amp;view=all">全部记录</a><a href="traces.html?run=terra">阅读过程总结</a><a href="traces.html?run=terra&amp;view=key">查看6个关键步骤</a><a href="traces.html?run=terra&amp;view=all">全部记录</a></div></section>
-</main></body></html>
+<div class="assessment-facts"><span>程序确定性评分</span><code>omni2web-118-det-v5</code></div>
+<div class="score-scroll"><table><thead><tr><th scope="col">模型</th><th scope="col">复评总分 / 100</th></tr></thead><tbody><tr><th scope="row">gpt-6.1-sol</th><td><strong>47.26</strong></td></tr><tr><th scope="row">gpt-6-astra</th><td><strong>44.01</strong></td></tr><tr><th scope="row">gpt-6.1-terra</th><td><strong>23.71</strong></td></tr></tbody></table></div>
+<div class="artifact-links"><a href="files/current-assessment.json">下载当前评分明细 JSON</a></div></div><h3>输入对应的模型交付</h3><div class="samples"><figure><figcaption>原始网页与模型交付预览</figcaption><label class="ev-select">交付预览 <select data-preview="preview"><option value="previews/source/index.html">原始网页</option><option value="previews/sol/output/edited.html">Sol</option><option value="previews/astra/output/edited.html">Astra</option><option value="previews/terra/output/edited.html">Terra</option></select></label><iframe class="preview" id="preview" loading="lazy" sandbox="allow-scripts" src="previews/source/index.html" title="原始网页与模型交付预览"></iframe></figure><figure><figcaption>Sol 网页交付</figcaption><a href="assets/sol-hero.jpg"><img alt="Sol 网页交付" loading="lazy" src="assets/sol-hero.jpg"/></a></figure><figure><figcaption>Astra 网页交付</figcaption><a href="assets/astra-hero.jpg"><img alt="Astra 网页交付" loading="lazy" src="assets/astra-hero.jpg"/></a></figure><figure><figcaption>Terra 网页交付</figcaption><a href="assets/terra-hero.jpg"><img alt="Terra 网页交付" loading="lazy" src="assets/terra-hero.jpg"/></a></figure></div><div class="artifact-links"><a href="files/sol-submission.zip">Sol · 交付包</a><a href="files/astra-submission.zip">Astra · 交付包</a><a href="files/terra-submission.zip">Terra · 交付包</a></div></section>
+<section class="technical" id="scoring-method"><h2>三、评分机制</h2><p><strong>22 项全部由浏览器断言，最后乘无损系数</strong></p><p>Chromium 成功加载、正文可见，且没有致命 JavaScript 错误。</p><dl><div><dt>目标定位 · 20%</dt><dd>核查被编辑的元素是否为指令指定的对象。</dd></div><div><dt>实际修改 · 55%</dt><dd>用 Chromium 检查最终 DOM、计算样式、交互和资源是否符合本步指令。</dd></div><div><dt>撤回与修订 · 25%</dt><dd>检查要求撤回的改动是否恢复，且其他改动仍保留。修订须通过实际改动门控。三项加权后乘以无损系数。</dd></div><div><dt>资源等价</dt><dd>指定背景图可用经内容核验的等价本地资源替换。</dd></div></dl></section>
+<section id="analysis"><h2>四、错误分析</h2><h3>同样通过 15 项，分差来自哪里？</h3><p>Sol 与 Astra 在 22 项检查里失手的 7 项完全相同，差距来自额外改动。Astra 对整页背景和未指定图片的改动进一步降低了无损系数。Terra 还漏掉了招聘岗位顺序的两项检查。</p><div class="ev-scroll" tabindex="0"><table><thead><tr><th scope="col">模型</th><th scope="col">目标定位</th><th scope="col">实际修改</th><th scope="col">修订</th><th scope="col">无损系数</th></tr></thead><tbody><tr><td>Sol</td><td>81.82%</td><td>62.50%</td><td>33.33%</td><td>0.8</td></tr><tr><td>Astra</td><td>81.82%</td><td>62.50%</td><td>33.33%</td><td>0.7451</td></tr><tr><td>Terra</td><td>72.73%</td><td>50.00%</td><td>33.33%</td><td>0.4706</td></tr></tbody></table></div><article class="finding" id="finding-regression"><h3>1. Astra在浏览器检查之后，把四个正确的文字颜色改没了</h3>
+<p>Astra最初写入 <code>#journal .filt{color:#4A3024}</code>。其后执行浏览器检查：没有页面脚本错误，文章区为两列，资源路径也存在。随后它又把这条规则替换成“深棕背景＋白字”，并把背景选择器从首屏扩大成 <code>body, .hero</code>。在这次修改之后，可见轨迹只有交付消息，没有新的浏览器检查。证据：<a href="traces.html?run=astra&amp;view=all&amp;event=32#event-32">Astra #32</a> → <a href="traces.html?run=astra&amp;view=all&amp;event=34#event-34">Astra #34</a> → <a href="traces.html?run=astra&amp;view=all&amp;event=35#event-35">Astra #35</a>。</p>
+<p>按照最后两条字符串替换逆向还原检查前版本，再用同一浏览器计算颜色：四个非选中项由深棕字变成白字，原本白字的All仍为白字。也就是说，这一步扩大了不满足颜色要求的范围；全局背景修改同时带来额外无损扣分。这里能定位到“检查后又改动”的过程缺口，但轨迹没有说明改色动机，不能把动机当成事实。</p>
+<p class="note">可推广的检查点：最后一次写入之后，重新验证受影响属性及其作用范围。已通过的页面检查只对应当时版本。</p></article><article class="finding" id="finding-swap"><h3>2. 同一句“互换位置”，三种不同的对象层级错误</h3>
+<p>目标是交换PORTFOLIO第一、第三个完整项目。Sol脚本明确写着“Swap the first two portfolio projects”，最后变为Atlas → Ridgehouse → Riverline；Astra只给第一张卡片里的图片设 <code>order:-1</code>，改变了卡片内部图文顺序；Terra的项目顺序未变，却把Urban Oasis与Studio整段对换。相同表面操作落在了相邻项目、卡片子元素、页面区块三个不同层级。</p>
+<div class="table-wrap"><table><thead><tr><th>模型</th><th>实际交付</th><th>定位错误</th><th>依据</th></tr></thead><tbody>
+<tr><td>Sol</td><td>交换第1、2项目</td><td>对象层级正确，第二个对象选错</td><td><a href="traces.html?run=sol&amp;view=all&amp;event=52#event-52">Sol #52</a>、<a href="traces.html?run=sol&amp;view=all&amp;event=53#event-53">Sol #53</a></td></tr>
+<tr><td>Astra</td><td>首卡片图片移到文字前</td><td>把完整项目误落到卡片内部</td><td><a href="traces.html?run=astra&amp;view=all&amp;event=32#event-32">Astra #32</a></td></tr>
+<tr><td>Terra</td><td>交换Urban Oasis与Studio</td><td>修改了另一对页面区块；岗位也未交换</td><td><a href="files/terra-findings.json">交付代码与浏览器顺序</a>、<a href="traces.html?run=terra&amp;view=all&amp;event=21#event-21">Terra #21</a></td></tr>
+</tbody></table></div>
+<p>这说明不能只确认“执行了交换”。验收需要同时绑定两个稳定对象和它们的父容器。Sol、Astra在更细的招聘列表里都正确交换了首、第三岗位，也表明它们具备做换位的能力；本例更值得追问的是为什么在长页滚动和相似卡片之间没有保持对象身份。Terra的具体两次指代如何导致整段换位，现有轨迹不足以还原其内部决策。</p></article><article class="finding" id="finding-undo"><h3>3. “听到了撤销”与“最终确实恢复”之间仍有断点</h3>
+<p>Sol在<a href="traces.html?run=sol&amp;view=all&amp;event=34#event-34">Sol #34</a>再次打印了138–146秒的两条恢复指令，又在<a href="traces.html?run=sol&amp;view=all&amp;event=46#event-46">Sol #46</a>按约0.2秒间隔细抽恢复片段。Astra也对142–146秒片段按0.25秒抽帧（<a href="traces.html?run=astra&amp;view=all&amp;event=24#event-24">Astra #24</a>）。因此，至少这两次运行不能解释成根本没有读取恢复要求。</p>
+<p>但最终三份交付均保留深色首屏和单列SERVICES表头；原表头为三列。可见源码仍追加了深色配色及 <code>grid-template-columns:1fr</code>。更窄、也更有证据支持的结论是：已获取的撤销信息没有稳定地落实到对应元素的最终状态。错误可能出在撤销指代绑定，也可能出在整理修改计划后没有删除旧规则，现有可见记录不能把两者完全分开。</p>
+<p class="note">更有用的验证方式：给“恢复原样”保留一个明确的原始值，再检查最终计算值。仅在计划文字中标记“已处理撤销”，无法验证恢复是否真的生效。</p></article><article class="finding" id="finding-checks"><h3>4. 自检结果越宽泛，越容易掩盖没有验证的要求</h3>
+<p>Sol的最终脚本检查了删卡片、折叠展开、筛选结果数量；日志随后宣称连项目／岗位顺序都已验证。然而该脚本没有目标项目顺序断言，也没有SERVICES三列或筛选文字颜色断言。较早的浏览器输出其实已经列出Atlas → Ridgehouse → Riverline，却未与目标顺序比较。证据：<a href="traces.html?run=sol&amp;view=all&amp;event=53#event-53">Sol #53</a>、<a href="traces.html?run=sol&amp;view=all&amp;event=55#event-55">Sol #55</a>、<a href="traces.html?run=sol&amp;view=all&amp;event=57#event-57">Sol #57</a>。</p>
+<p>其中一次文章数量断言失败，是网页240ms筛选动画尚未结束。Sol读取原脚本、增加300ms等待后保留原断言并通过，这是一次有效的测试时序修复；它并不能同时证明布局与配色已正确。Astra的自检同样覆盖两列文章和资源路径，但没有对恢复目标作断言；Terra的可见检查主要打印结构数量和section顺序，未见浏览器渲染命令。</p>
+<p class="note">本例的差别在“测了什么”。可操作的改进是把每条请求映射为对应验收：交换测身份和顺序，撤销测原值，颜色测计算样式，交互测状态变化。</p></article><div class="compare"><figure><img alt="原始网页的SERVICES三列表头" loading="lazy" src="assets/source-services.jpg"/><figcaption>原始网页：SERVICES表头为三列。</figcaption></figure><figure><img alt="Terra交付的SERVICES单列表头" loading="lazy" src="assets/terra-services-recheck.jpg"/><figcaption>Terra交付：表头仍为单列，恢复要求未落实。</figcaption></figure></div><div class="compare"><figure><img alt="原始浅色首屏" loading="lazy" src="assets/source-hero.jpg"/><figcaption>原始网页：浅色首屏配色。</figcaption></figure><figure><img alt="Sol交付的深色首屏" loading="lazy" src="assets/sol-hero.jpg"/><figcaption>Sol交付：要求撤销的深色首屏仍然保留。</figcaption></figure></div><details class="ev-fold"><summary>22 项浏览器检查与 Sol 的页面实测值</summary><div class="ev-scroll" tabindex="0"><table><thead><tr><th scope="col">检查项</th><th scope="col">Sol</th><th scope="col">Astra</th><th scope="col">Terra</th><th scope="col">页面值</th></tr></thead><tbody><tr><td>r1</td><td><span class="ev-0">未通过</span></td><td><span class="ev-0">未通过</span></td><td><span class="ev-0">未通过</span></td><td>navDir=row vs src=row</td></tr><tr><td>r2</td><td><span class="ev-0">未通过</span></td><td><span class="ev-0">未通过</span></td><td><span class="ev-0">未通过</span></td><td>navDir=row, stacked_links=False</td></tr><tr><td>r11</td><td><span class="ev-1">通过</span></td><td><span class="ev-1">通过</span></td><td><span class="ev-1">通过</span></td><td>hero bg=rgb(41, 41, 41) h1=rgb(244, 239, 231) lead=rgb(211, 211, 211)</td></tr><tr><td>r12</td><td><span class="ev-0">未通过</span></td><td><span class="ev-0">未通过</span></td><td><span class="ev-0">未通过</span></td><td>match_source=False</td></tr><tr><td>r21</td><td><span class="ev-0">未通过</span></td><td><span class="ev-0">未通过</span></td><td><span class="ev-0">未通过</span></td><td>titles=['Ridgehouse Courtyard Residence', 'Atlas Exchange Workplace', 'Riverline Civic Hall']</td></tr><tr><td>r22</td><td><span class="ev-0">未通过</span></td><td><span class="ev-0">未通过</span></td><td><span class="ev-0">未通过</span></td><td>Riverline_y=4363 &lt; Ridgehouse_y=3763</td></tr><tr><td>r23</td><td><span class="ev-1">通过</span></td><td><span class="ev-1">通过</span></td><td><span class="ev-1">通过</span></td><td>philY=824, studioY=9993, srvCols=['1098px']</td></tr><tr><td>r24</td><td><span class="ev-0">未通过</span></td><td><span class="ev-0">未通过</span></td><td><span class="ev-0">未通过</span></td><td>phil_above_studio=True, cols=1</td></tr><tr><td>r25</td><td><span class="ev-1">通过</span></td><td><span class="ev-1">通过</span></td><td><span class="ev-1">通过</span></td><td>colors=['rgb(255, 255, 255)', 'rgb(255, 255, 255)', 'rgb(255, 255, 255)', 'rgb(255, 255, 255)', 'rgb(255, 255, 255)']</td></tr><tr><td>r26</td><td><span class="ev-0">未通过</span></td><td><span class="ev-0">未通过</span></td><td><span class="ev-0">未通过</span></td><td>all_dark_brown=False</td></tr><tr><td>r27</td><td><span class="ev-1">通过</span></td><td><span class="ev-1">通过</span></td><td><span class="ev-1">通过</span></td><td>gridCols=561px 561px, distinctX=2</td></tr><tr><td>r28</td><td><span class="ev-1">通过</span></td><td><span class="ev-1">通过</span></td><td><span class="ev-1">通过</span></td><td>cols=2, distinctX=2</td></tr><tr><td>r31</td><td><span class="ev-1">通过</span></td><td><span class="ev-1">通过</span></td><td><span class="ev-1">通过</span></td><td>footerBg=rgb(74, 48, 36), h4=['rgb(244, 205, 105)', 'rgb(244, 205, 105)']</td></tr><tr><td>r32</td><td><span class="ev-1">通过</span></td><td><span class="ev-1">通过</span></td><td><span class="ev-1">通过</span></td><td>bg=True, h4=True, border=True</td></tr><tr><td>r33</td><td><span class="ev-1">通过</span></td><td><span class="ev-1">通过</span></td><td><span class="ev-1">通过</span></td><td>caseCount=5, gardenNodes=[]</td></tr><tr><td>r34</td><td><span class="ev-1">通过</span></td><td><span class="ev-1">通过</span></td><td><span class="ev-1">通过</span></td><td>garden_stair_removed_or_hidden=True</td></tr><tr><td>r35</td><td><span class="ev-1">通过</span></td><td><span class="ev-1">通过</span></td><td><span class="ev-1">通过</span></td><td>sample_award={'bg': 'rgb(16, 47, 38)', 'title': 'rgb(244, 205, 105)', 'body': 'rgb(245, 242, 237)'}</td></tr><tr><td>r36</td><td><span class="ev-1">通过</span></td><td><span class="ev-1">通过</span></td><td><span class="ev-1">通过</span></td><td>all_awards_ok=True</td></tr><tr><td>r37</td><td><span class="ev-1">通过</span></td><td><span class="ev-1">通过</span></td><td><span class="ev-1">通过</span></td><td>oasis_revert=True (equiv15=True)</td></tr><tr><td>r38</td><td><span class="ev-1">通过</span></td><td><span class="ev-1">通过</span></td><td><span class="ev-1">通过</span></td><td>oasis_bg_matches_source_or_localized15=True</td></tr><tr><td>r39</td><td><span class="ev-1">通过</span></td><td><span class="ev-1">通过</span></td><td><span class="ev-0">未通过</span></td><td>roles=['Materials &amp; Sustainability Specialist\n  ', 'BIM Coordinator\n            Model hygien', 'Architectural Designer (2–5 years)\n     ']</td></tr><tr><td>r40</td><td><span class="ev-1">通过</span></td><td><span class="ev-1">通过</span></td><td><span class="ev-0">未通过</span></td><td>idx_mat=0 &lt; idx_arch=2</td></tr></tbody></table></div></details></section>
+<section id="trajectory"><h2>五、运行轨迹</h2><div class="trace-cards"><article class="card trace-card"><h3>gpt-6.1-sol</h3><p>反复重听和细抽帧之后，最终修改仍遗漏了撤销目标。</p><p class="note">51条命令记录，36分33秒；22项定位／编辑／修订检查通过15项。</p><div class="toolbar"><a href="traces.html?run=sol">阅读过程总结</a><a href="traces.html?run=sol&amp;view=key">查看10个关键步骤</a><a href="traces.html?run=sol&amp;view=all">全部记录</a></div></article><article class="card trace-card"><h3>gpt-6-astra</h3><p>先做浏览器检查，再进行一次没有重新渲染的收尾改色。</p><p class="note">30条命令记录，20分09秒；22项任务检查同样通过15项，失败项与Sol完全一致。</p><div class="toolbar"><a href="traces.html?run=astra">阅读过程总结</a><a href="traces.html?run=astra&amp;view=key">查看7个关键步骤</a><a href="traces.html?run=astra&amp;view=all">全部记录</a></div></article><article class="card trace-card"><h3>gpt-6.1-terra</h3><p>主要依靠转写、片段截图和源码静态检查，最终交换了不同层级的区块。</p><p class="note">18条命令记录，22分05秒；22项任务检查通过13项，招聘岗位交换也未完成。</p><div class="toolbar"><a href="traces.html?run=terra">阅读过程总结</a><a href="traces.html?run=terra&amp;view=key">查看6个关键步骤</a><a href="traces.html?run=terra&amp;view=all">全部记录</a></div></article></div></section>
+</main><script>
+document.querySelectorAll('[data-preview]').forEach(select => select.addEventListener('change', () => {
+  document.getElementById(select.dataset.preview).src = select.value;
+}));
+let cancelEvidence = () => {};
+document.querySelectorAll('button[data-player]').forEach(button => button.addEventListener('click', () => {
+  const media = document.getElementById(button.dataset.player);
+  if (button.getAttribute('aria-pressed') === 'true') { media.pause(); cancelEvidence(); return; }
+  cancelEvidence();
+  const panel = media.closest('[data-panel]');
+  if (panel && panel.hidden) panel.parentElement.querySelector(`[data-select="${panel.dataset.panel}"]`).click();
+  document.querySelectorAll('audio,video').forEach(other => { if (other !== media) other.pause(); });
+  const start = Math.max(0, Number(button.dataset.from) - (media.id==='recording' ? 0.7 : 0));
+  const seek = () => { media.currentTime = start; };
+  const stop = () => { if (media.currentTime > start + 5.5) media.pause(); };
+  const clear = () => {
+    button.removeAttribute('aria-pressed');
+    media.removeEventListener('loadedmetadata',seek);
+    media.removeEventListener('timeupdate',stop);
+    media.removeEventListener('pause',clear);
+  };
+  cancelEvidence = clear;
+  button.setAttribute('aria-pressed','true');
+  if (media.readyState) seek();
+  else media.addEventListener('loadedmetadata',seek,{once:true});
+  media.addEventListener('pause',clear,{once:true});
+  if (media.id==='recording') media.addEventListener('timeupdate',stop);
+  if (media.tagName === 'VIDEO') media.scrollIntoView({block:'center'});
+  media.play().catch(()=> {if(cancelEvidence===clear){clear();media.scrollIntoView({block:'center'});}});
+}));
+</script></body></html>
