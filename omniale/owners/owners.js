@@ -1,7 +1,7 @@
 'use strict';
 // Refresh from the weekly summary so later publications automatically appear here.
 async function refreshOwners() {
-  const sourceURL = new URL('../index.html', location.href);
+  const sourceURL = new URL('../' + (window.OMNIALE_SUMMARY || 'index.html'), location.href);
   const response = await fetch(sourceURL, {cache: 'no-cache'});
   if (!response.ok) throw new Error('Weekly summary unavailable');
   const source = new DOMParser().parseFromString(await response.text(), 'text/html');
@@ -16,7 +16,7 @@ async function refreshOwners() {
       for (const card of cards) {
         const rawHref = card.getAttribute('href');
         const href = new URL(rawHref, sourceURL);
-        const host = href.origin === sourceURL.origin ? 'wang-jiahao.github.io' : href.hostname;
+        const host = card.dataset.owner || (href.origin === sourceURL.origin ? 'wang-jiahao.github.io' : href.hostname);
         const owner = owners.get(host);
         if (!owner) throw new Error('Unmapped case owner: ' + href.hostname);
         const copy = document.importNode(card, true);
