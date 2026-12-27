@@ -2772,6 +2772,125 @@
       .flagship-card:hover .flagship-img-wrap img { transform: none; }
       .plate-progress-track { display: none; }
     }
+    @media (min-width:861px) and (max-width:1220px) {
+  .main-nav {gap:16px}
+  .main-nav a {letter-spacing:0}
+  .brand-edition {display:none}
+}
+@media (min-width:861px) and (max-width:975px) {
+  .main-nav {gap:11px}
+  .main-nav a,html[lang="zh-CN"] .main-nav a {font-size:11px;letter-spacing:0}
+  .nav-bar {gap:10px}
+}
+#trajectories {scroll-margin-top:-12px}
+.trace-links,.trace-toolbar,.trace-find,#traceFilters,#traceDownload,#traceChoose,#traceModels button {display:flex;align-items:center;gap:10px}
+.trace-links {flex-wrap:wrap;gap:12px 22px}
+.trace-workspace {display:grid;grid-template-columns:minmax(245px,28%) minmax(0,1fr);gap:32px;border-block:1px solid var(--ink);padding:24px 0}
+.trace-side,.trace-pane {min-width:0}
+.trace-side {padding-right:30px;border-right:1px solid var(--rule)}
+.trace-side small,#traceStats dt,.trace-call small,#traceLog header {font:11px/1.45 var(--font-mono);color:var(--ink-3)}
+#tracePicker {position:relative;z-index:4}
+#traceChoose {width:100%;font-size:14px;font-weight:500;padding-bottom:12px}
+#traceChoose small {margin-left:auto}
+#traceChoose:hover,#traceDownload:hover,#traceTask a:hover,#traceFilters button:hover {color:var(--accent)}
+#traceOptions {position:absolute;inset:auto 0 auto 0;top:100%;padding:12px;background:var(--paper-card);border:1px solid var(--ink);box-shadow:0 12px 32px #19130c18}
+#traceOptions input {width:100%;font-size:14px;border:1px solid var(--rule);background:var(--paper);padding:8px 10px;margin-bottom:6px}
+#traceMatches {max-height:min(315px,45dvh);overflow:auto;overscroll-behavior:contain;font-size:13px;overflow-wrap:anywhere}
+#traceMatches button {width:100%;text-align:left;padding:9px 7px;border-bottom:1px solid var(--rule-light)}
+#traceMatches button:hover,#traceMatches [aria-pressed=true] {background:var(--paper-tint)}
+#traceMatches strong,#traceMatches small {display:block}
+#traceMatches strong {font-weight:500}
+#traceTask img {width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;margin-bottom:14px}
+#traceTask small {text-transform:uppercase;color:var(--accent-deep)}
+#traceTask h3 {font:400 28px/1.15 var(--font-display);margin-top:5px;overflow-wrap:anywhere}
+html[lang="zh-CN"] #traceTask h3 {font-size:21px;line-height:1.4}
+#traceTask h3 svg {color:var(--accent)}
+#traceModels {margin:22px 0 16px;border-block:1px solid var(--rule)}
+#traceModels button {width:100%;padding:12px 8px;font-size:13px;gap:6px;text-align:left}
+#traceModels button + button {border-top:1px solid var(--rule)}
+#traceModels button:hover {background:var(--paper-tint)}
+#traceModels [aria-pressed=true] {background:var(--paper-tint);box-shadow:inset 3px 0 var(--accent)}
+#traceModels small {margin-left:auto;font-size:10px}
+#traceModels .agentLabel {display:inline-flex;align-items:center;gap:7px}
+#traceRounds {width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+#traceRounds button {padding:8px 3px;font-size:12px}
+.trace-pane {display:flex;flex-direction:column}
+#traceStats {display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:16px;border-bottom:1px solid var(--rule)}
+#traceStats > div {padding-inline:20px 8px;border-left:1px solid var(--rule)}
+#traceStats > div:first-child {padding-left:0;border-left:0;color:var(--accent-deep)}
+#traceStats dt {text-transform:uppercase}
+#traceStats dd {font:500 23px/1.4 var(--font-mono);margin:4px 0 0}
+.trace-toolbar {min-height:56px;border-bottom:1px solid var(--rule);gap:16px;flex-wrap:wrap;padding-block:8px;font-size:12px}
+#traceFilters {gap:16px;color:var(--ink-3)}
+#traceFilters button {padding:5px 0;border-bottom:2px solid transparent}
+#traceFilters button[aria-pressed=true] {color:var(--ink);border-color:var(--accent);font-weight:600}
+.trace-find {gap:6px;flex:1;min-width:110px;max-width:220px;margin-left:auto;border:1px solid var(--rule);padding:5px 9px;color:var(--ink-3)}
+.trace-find:focus-within {border-color:var(--accent)}
+.trace-find input {background:none;border:0;min-width:0;width:100%;outline:none;color:var(--ink)}
+#traceDownload {font:12px var(--font-mono);gap:5px}
+#traceLog {height:350px;flex:1 0 350px;overflow:auto;scrollbar-color:var(--rule) transparent;scrollbar-width:thin;padding-right:12px;overflow-wrap:anywhere;font-size:14px;line-height:1.65}
+#traceLog > p,#traceMatches > p {padding:28px 8px;color:var(--ink-3)}
+#retryTrace {color:var(--accent);text-decoration:underline}
+#traceLog article {display:grid;grid-template-columns:78px minmax(0,1fr);gap:20px}
+#traceLog header {position:relative;padding:17px 15px 14px 0;border-right:1px solid var(--rule);text-align:right}
+#traceLog header:after {content:'';position:absolute;top:23px;right:-3px;width:5px;height:5px;background:var(--accent)}
+#traceLog time {display:block;font-size:10px;margin-top:4px}
+#traceLog article > div {min-width:0;padding-block:14px;border-bottom:1px solid var(--rule-light)}
+#traceLog article p {white-space:pre-wrap;padding-bottom:5px}
+#traceLog .trace-call {display:flex;align-items:center;gap:10px;min-height:32px;font:12px/1.55 var(--font-mono);list-style:none}
+.trace-call::-webkit-details-marker {display:none}
+.trace-call b {font-weight:500;color:var(--accent-deep);flex:none}
+.trace-call span {flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink-2)}
+.trace-call .trace-fail {color:var(--accent-deep);background:var(--accent-soft);padding:1px 4px}
+#traceLog summary {cursor:pointer}
+#traceLog summary:hover {background:var(--paper-tint)}
+#traceLog details[open] .ico {transform:rotate(180deg)}
+#traceLog pre,#traceLog ol {background:var(--paper-tint);font:12px/1.65 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 10px;padding:14px}
+#traceLog ol {list-style:none;font:13px/1.5 var(--font-sans)}
+#traceLog li + li {margin-top:6px}
+#traceLog ol small {display:inline-block;min-width:95px;font-family:var(--font-mono);color:var(--ink-3);margin-right:7px}
+.trace-reply[open] summary {font-size:0;margin-bottom:4px}
+.trace-reply[open] summary:before {content:'−';font:18px var(--font-mono);color:var(--accent)}
+.trace-note {margin-top:15px;color:var(--ink-3);font-size:12px;line-height:1.7}
+.trace-dossier {margin-top:22px}
+@media(max-width:1120px) {
+  .trace-workspace {gap:18px}
+  .trace-side {padding-right:16px}
+  #traceModels small {display:none}
+  #traceStats > div {padding-inline:10px 3px}
+  #traceStats dd {font-size:18px}
+  .trace-toolbar,#traceFilters {gap:10px}
+}
+@media(max-width:820px) {
+  .trace-workspace {grid-template-columns:minmax(0,1fr);gap:16px;padding:14px 0 0}
+  .trace-side {border:0;padding:0}
+  #traceTask a {display:flex;align-items:center;gap:14px}
+  #traceTask img {width:30%;max-width:145px;margin:0}
+  #traceTask h3,html[lang="zh-CN"] #traceTask h3 {font-size:19px}
+  #traceTask small {font-size:10px}
+  #traceModels {display:grid;grid-template-columns:1fr 1fr;margin:14px 0 10px}
+  #traceModels button {font-size:12px;justify-content:center;padding:9px 3px}
+  #traceModels button + button {border-top:0;border-left:1px solid var(--rule)}
+  #traceLog {flex:0 0 min(480px,60dvh);padding-right:4px}
+}
+@media(max-width:580px) {
+  #trajectories .chapter-header {margin-bottom:18px}
+  #traceStats {padding-bottom:10px;grid-template-columns:.8fr 1.25fr .88fr 1fr}
+  #traceStats > div {padding:0 0 0 6px}
+  #traceStats dt {font-size:9px}
+  #traceStats dd {font-size:14px}
+  #traceFilters {width:100%;justify-content:space-between;gap:3px}
+  .trace-find {max-width:none}
+  #traceLog article {display:block}
+  #traceLog header {border:0;display:flex;align-items:center;gap:8px;padding:10px 0 0;color:var(--accent-deep)}
+  #traceLog header:after {display:none}
+  #traceLog time {margin:0;color:var(--ink-3)}
+  #traceLog article > div {padding:6px 0 8px}
+  #traceLog .trace-call {font-size:11px;gap:6px}
+  #traceLog .trace-call small {font-size:10px}
+  .trace-links a {font-size:12px}
+}
+
   </style>
 </head>
 <body>
@@ -2830,6 +2949,7 @@
         <a href="#overview" data-section="overview" class="active" data-en="Overview" data-zh="概览">Overview</a>
         <a href="#flagship" data-section="flagship" data-en="Selected" data-zh="精选案例">Selected</a>
         <a href="#results" data-section="results" data-en="Leaderboard" data-zh="模型榜单">Leaderboard</a>
+        <a href="#trajectories" data-section="trajectories" data-en="Trajectories" data-zh="运行轨迹">Trajectories</a>
         <a href="#tasks" data-section="tasks" data-en="Catalogue" data-zh="任务图录">Catalogue</a>
         <a href="#evaluation" data-section="evaluation" data-en="Monograph" data-zh="评测文档">Monograph</a>
         <a href="#faq" data-section="faq" data-en="FAQ" data-zh="常见问题">FAQ</a>
@@ -2978,6 +3098,49 @@
       </div>
     </section>
 
+    <section id="trajectories" class="chapter-section" aria-labelledby="traceTitle">
+      <div class="container">
+        <div class="chapter-header">
+          <div class="chapter-rule-top" aria-hidden="true"></div>
+          <div class="chapter-rule-sub" aria-hidden="true"></div>
+          <div class="chapter-header-inner">
+            <div>
+              <p class="chapter-kicker" data-en="§ 01.B · 88 TASKS · 2 MODELS · 3 ROUNDS" data-zh="§ 01.B · 88 道任务 · 2 个模型 · 3 轮"></p>
+              <h2 class="chapter-title" id="traceTitle" data-en="Agent Trajectories" data-zh="运行轨迹"></h2>
+            </div>
+            <div class="chapter-aside trace-links">
+              <a href="trajectories/runs.csv" download class="link-editorial"><span data-en="Run index · CSV" data-zh="运行索引 · CSV"></span><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg></a>
+              <a href="https://huggingface.co/datasets/wang-jiahao/OmniALE-Assets/tree/main/trajectories" class="link-editorial" target="_blank" rel="noopener"><span data-en="All 528 runs" data-zh="全部 528 次运行"></span><svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <div class="trace-workspace">
+          <aside class="trace-side">
+            <div id="tracePicker">
+              <button type="button" id="traceChoose" aria-expanded="false" aria-controls="traceOptions"></button>
+              <div id="traceOptions" hidden>
+                <input type="search" id="traceQuery" autocomplete="off">
+                <div id="traceMatches"></div>
+              </div>
+            </div>
+            <div id="traceTask"></div>
+            <div id="traceModels"></div>
+            <div class="seg-switch" id="traceRounds"></div>
+          </aside>
+          <div class="trace-pane">
+            <dl id="traceStats"></dl>
+            <div class="trace-toolbar">
+              <div id="traceFilters"></div>
+              <label class="trace-find"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="traceSearch" autocomplete="off"></label>
+              <a id="traceDownload" download><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> JSON</a>
+            </div>
+            <div id="traceLog" tabindex="0" role="region"></div>
+          </div>
+        </div>
+        <p class="trace-note" data-en="Public excerpts show agent messages and tool calls, not private reasoning, raw terminal output or deliverables. Scores come from the leaderboard snapshot, matched by task, model and round. A dash means no reported score." data-zh="公开节选包含模型回复和工具调用，不含内部推理、原始终端输出或交付物。分数按任务、模型和轮次匹配榜单快照，横线代表暂无成绩。"></p>
+      </div>
+    </section>
+
     <!-- ======================== CHAPTER 02: TASK GALLERY ======================== -->
     <section id="tasks" class="chapter-section">
       <div class="container">
@@ -3098,6 +3261,7 @@
         <a href="#overview" data-en="Overview" data-zh="概览">Overview</a>
         <a href="#flagship" data-en="Selected Plates" data-zh="精选案例">Selected Plates</a>
         <a href="#results" data-en="Leaderboard" data-zh="模型榜单">Leaderboard</a>
+        <a href="#trajectories" data-en="Trajectories" data-zh="运行轨迹">Trajectories</a>
         <a href="#tasks" data-en="Catalogue" data-zh="任务图录">Catalogue</a>
         <a href="#evaluation" data-en="Monograph" data-zh="评测文档">Monograph</a>
         <a data-site-href="weekly.html" href="weekly.html" data-en="Weekly Archive" data-zh="按周汇总">Weekly Archive</a>
@@ -4248,6 +4412,7 @@ SOFTWARE.
       (a.goals
         ? '<details class="dossier-prompt"><summary><span>' + t('Full Task Objectives & Prompt Specification', '完整任务要求（英文原文）') + '</span>' + icon('chevron-down') + '</summary><div class="prompt-body">' + esc(a.goals) + '</div></details>'
         : '') +
+      '<a class="link-editorial trace-dossier" href="' + traceHash(a) + '">' + t('View trajectories', '查看运行轨迹') + icon('arrow-right') + '</a>' +
       '<div class="matrix-head"><h3>' + t('Per-Model Score Matrix', 'Qwen 团队评测结果矩阵') + '</h3><span class="dossier-id">' + esc(a.id) + '</span></div>' +
       '<div id="taskScores"></div>';
 
@@ -4402,6 +4567,183 @@ SOFTWARE.
     observeReveals();
   }
 
+    const traceIds = {"adr-scene":"film_dialogue_reconstruction","adr-scene-variant":"valkaama_dialogue_assembly","adr-take360":"adr_take_selection","assembly-manual":"cart_assembly_manual","assembly-review":"assembly_action_log","av-restoration-spring":"animated_film_av_restoration","avcodeedit-wheel-dodge":"race_scene_av_editing","berry-contact":"character_rigging_and_animation","birds-field-guide":"bird_identification_field_guide","bughouse-game-reconstruction":"bughouse_game_reconstruction","camera-trap-audit":"camera_trap_event_audit","camera-trap-audit-waterhole":"waterhole_camera_trap_audit","captaincook4d-v2":"cooking_error_review_video","card-audio-description":"card_trick_audio_description","chamber-concert-review-king":"string_quartet_performance_qc","chamber-concert-review-rondeau":"mixed_ensemble_concert_qc","charge-foley":"action_scene_foley","coach-review":"esports_team_replay_dashboard","code2av-vocal-mv":"vocal_arrangement_and_music_video","code2av-vocal-mv-bolero":"code_driven_vocal_music_video","code2video":"brand_ident_animation","concert-four-stem-separation":"concert_four_stem_separation","dialect-subtitles":"dialect_story_subtitling","dialect-subtitles-variant-c":"regional_folktale_localization","drum-av-repair":"drum_performance_audio_repair","expert-music":"listening_and_score_study_guide","field-privacy-redaction":"selective_av_privacy_redaction","field-privacy-redaction-payload":"newsroom_footage_privacy_redaction","film-dubbing":"dual_mix_mandarin_dubbing","film-dubbing-variant":"swedish_film_localization","guitar-masked-note-recovery":"guitar_masked_note_recovery","kvvas-concert-source-edit":"concert_lead_vocal_extraction","lipreading-correction":"mandarin_dub_lip_sync_review","lipreading-correction-variant":"visual_speech_dub_verification","longfilm-caption":"film_scene_retrieval_and_captioning","longfilm-commentary-ncp":"trapped_commentary_editing","longfilm-commentary-scarlet-street":"scarlet_street_paired_shot_editing","low-light-restoration":"low_light_performance_restoration","mech-interact":"heavy_mech_animation_and_foley","meeting-subtitles":"overlapping_meeting_subtitles","meeting-subtitles-variant":"egocentric_meeting_subtitles","mid-duel":"mid_lane_duel_analysis","music-locked-picture":"locked_picture_music_editing","music2mv-review-lazy":"lazy_song_music_video_qc","music2mv-review-uptown":"uptown_funk_music_video_qc","musp":"piano_score_study_site","object-event-trigger":"object_sound_event_detection","object-event-trigger-variant":"kitchen_utensil_sound_detection","offscreen-multicam-forensics":"offscreen_multicam_forensics","offscreen-multicam-forensics-kitchen":"training_kitchen_acoustic_timeline","omni2web-118":"screencast_guided_web_editing","omniecho-investigation":"spatial_audio_forensics","omniecho-investigation-s1081":"multichannel_acoustic_evidence","phoenix-reconstruction":"multiview_animation_and_foley","piano":"piano_performance_feedback","piano-contact":"piano_transcription_and_fingering","piano-contact-ii":"chordal_piano_animation","previs-av-sync":"show_jumping_previs_sync","previs-av-sync-egress":"evacuation_previs_sync","reaper-mix-rebuild-forgive":"forgive_reaper_mix_reconstruction","reaper-mix-rebuild-shines":"shines_mix_and_score_matching","resolve":"meeting_brief_editing","resolve-keying":"chroma_key_and_dialogue_separation","resolve-variant":"design_review_brief_editing","roomsound":"spatial_audio_annotation_player","roomsound-tau-r15":"panoramic_soundscape_workbench","rubik-fingertricks":"rubiks_cube_finger_animation","sdh-accessibility-subtitles":"bilingual_sdh_film_subtitling","sdh-accessibility-subtitles-sprite-bodega":"narrative_sdh_sound_captioning","sightline-music":"mechanical_animation_and_foley","sign":"community_sign_language_dubbing","sign-variant-csl":"school_and_service_sign_dubbing","sophies-universe":"crochet_pattern_guide","sports-evidence-indonesia-final":"doubles_badminton_match_audit","sports-evidence-korea-final":"badminton_rally_analysis","spring-foley":"nature_scene_foley","sprite-dialogue":"ensemble_dialogue_animation","sprite-dialogue-ii":"group_banter_reconstruction","sprite-fright-audio-description":"animation_audio_description","target-dialogue-rescue":"target_speaker_extraction","target-dialogue-rescue-variant":"multichannel_speaker_isolation","urmp-spring-trio":"string_trio_part_remixing","urmp-waltz-trio":"woodwind_trio_part_remixing","visual-grounded-ensemble-score-reconstruction":"quintet_score_reconstruction","voice-reconstruction":"singing_voice_reconstruction","wall-source-tracing-joneses":"joneses_video_wall_tracing","wall-source-tracing-overlord":"overlord_video_wall_tracing","weaving":"paracord_tutorial_illustration"};
+  const traceAgents = [
+    {id:'gpt-6.3-astra', logo:'astra63', name:'GPT-6.3 Astra', harness:'Codex'},
+    {id:'gemini-4-neon', logo:'neon', name:'Gemini 4 Neon', harness:'Antigravity'}
+  ];
+  const trace = {task:tasks[0], model:traceAgents[0], round:1, filter:'all', run:null, error:false};
+  const traceHash = (task, model=trace.model, n=trace.round) =>
+    '#trajectories/' + traceIds[task.id] + '/' + model.id + '/' + n;
+  const traceTime = seconds => [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
+    .map(v => String(v).padStart(2, '0')).join(':');
+  const traceFile = () => 'trajectories/' + trace.model.id + '/round-' + trace.round + '/' + traceIds[trace.task.id] + '.json';
+  let traceRequest;
+
+  function routeTrace(hash) {
+    const [, key, model, n] = hash.split('/');
+    const task = tasks.find(a => traceIds[a.id] === key || a.id === key);
+    const agent = traceAgents.find(a => a.id === model);
+    if (key && task && agent && ['1','2','3'].includes(n)) {
+      selectTrace(task, agent, Number(n), false);
+    } else if (key) {
+      history.replaceState(null, '', '#trajectories');
+      selectTrace(tasks[0], traceAgents[0], 1, false);
+    } else if (!trace.run && !traceRequest) loadTrace();
+  }
+
+  function selectTrace(task, model, n, updateUrl=true) {
+    toggleTracePicker(false);
+    trace.task = task;
+    trace.model = model;
+    trace.round = n;
+    trace.filter = 'all';
+    $('traceSearch').value = '';
+    if (updateUrl) history.replaceState(null, '', traceHash(task));
+    loadTrace();
+  }
+
+  async function loadTrace() {
+    if (traceRequest) traceRequest.abort();
+    const request = new AbortController();
+    traceRequest = request;
+    trace.error = false;
+    trace.run = null;
+    renderTrace();
+    try {
+      const response = await fetch(assetUrl(traceFile()), { signal:request.signal });
+      if (!response.ok) throw new Error('Unavailable');
+      const run = await response.json();
+      if (request !== traceRequest) return;
+      if (run.task !== traceIds[trace.task.id] || run.round !== trace.round || run.model !== trace.model.id || !run.events?.length) throw new Error('Mismatched run');
+      trace.run = run;
+    } catch (err) {
+      if (request !== traceRequest) return;
+      trace.error = true;
+    }
+    traceRequest = null;
+    renderTrace();
+  }
+
+  function traceLabel(field, en, zh) {
+    const input = $(field);
+    input.placeholder = t(en, zh);
+    input.setAttribute('aria-label', input.placeholder);
+  }
+
+  function renderTrace() {
+    const {task, model, round:n, run} = trace;
+    const taskName = esc(task.name[lang]);
+    const taskNumber = plateNumber(task.id);
+    const category = esc(domains[task.domain][lang]);
+    $('traceChoose').innerHTML = icon('search') + '<span>' + t('Select task', '选择任务') + '</span><small>' + taskNumber + ' / ' + tasks.length + '</small>' + icon('chevron-down');
+    $('traceTask').innerHTML = '<a href="#task/' + task.id + '"><img loading="lazy" src="' + esc(coverUrl(task.id)) + '" alt="" width="480" height="270"><div><small>' + category + '</small><h3>' + taskName + ' ' + icon('arrow-up-right') + '</h3></div></a>';
+    $('traceModels').innerHTML = traceAgents.map((a,i) => '<button data-agent="' + i + '" aria-pressed="' + (model===a) + '">' + modelName(a.logo,a.name) + '<small>' + a.harness + '</small></button>').join('');
+    $('traceRounds').innerHTML = [1,2,3].map(i => '<button data-n="' + i + '" aria-pressed="' + (i===n) + '">' + label(i-1) + '</button>').join('');
+    const stat = (name, val) => '<div><dt>' + name + '</dt><dd>' + (val ?? '&ndash;') + '</dd></div>';
+    $('traceStats').innerHTML = stat(t('Score','榜单分数'),available(run?.snapshot_score) ? fmt(run.snapshot_score) : null)
+      + stat(t('Time span','记录时长'),run && traceTime(run.span_seconds))
+      + stat(t('Tool calls','工具调用'),run?.tool_calls)
+      + stat(t('Output tokens','输出 Token'),run?.completion_tokens.toLocaleString('en-US'));
+    traceLabel('traceQuery','Search titles or task IDs','搜索中英文题名或 ID');
+    traceLabel('traceSearch','Search steps','搜索步骤');
+    $('traceLog').setAttribute('aria-label', t('Execution timeline','执行时间线'));
+    $('traceDownload').hidden = !run;
+    $('traceDownload').href = assetUrl(traceFile());
+    $('traceDownload').download = [traceIds[task.id],model.id,'r'+n].join('.')+'.json';
+    $('traceDownload').title = t('Download this trajectory','下载本次运行轨迹');
+    if (!$('traceOptions').hidden) renderTraceMatches();
+    renderEvents();
+  }
+
+  function traceCall(c) {
+    const failed = c.exit_code != null && c.exit_code !== 0;
+    const status = c.exit_code != null ? 'exit ' + c.exit_code : (c.async ? t('running','运行中') : '');
+    const text = c.command || c.path || c.query || c.action || '';
+    const preview = c.summary || text.trim().split('\n')[0];
+    const plan = c.plan?.map(p => '<li><small>' + esc(p.status.replaceAll('_',' ')) + '</small>' + esc(p.text) + '</li>').join('');
+    const head = '<b>' + esc(c.tool) + '</b><span>' + esc(preview.slice(0,155)) + '</span>' + (status ? '<small class="' + (failed ? 'trace-fail' : '') + '">' + esc(status) + '</small>' : '');
+    if (!text && !plan) return '<div class="trace-call">' + head + '</div>';
+    return '<details><summary class="trace-call">' + head + icon('chevron-down') + '</summary>' + (plan ? '<ol>' + plan + '</ol>' : '<pre>' + esc(text) + '</pre>') + '</details>';
+  }
+
+  function renderEvents() {
+    const box = $('traceLog');
+    const filters = [['all',t('All','全部')],['message',t('Messages','回复')],['calls',t('Tools','工具')],['failed',t('Nonzero exits','非零退出')]];
+    $('traceFilters').innerHTML = filters.map(([id,name]) => '<button data-kind="' + id + '" aria-pressed="' + (trace.filter===id) + '">' + name + '</button>').join('');
+    $('traceSearch').disabled = !trace.run;
+    box.scrollTop = 0;
+    if (!trace.run) {
+      box.innerHTML = '<p role="status">' + (trace.error ? t('This trajectory could not be loaded.','轨迹加载失败。') + ' <button id="retryTrace">' + t('Retry','重试') + '</button>' : t('Loading trajectory…','正在加载轨迹…')) + '</p>';
+      return;
+    }
+    const q = $('traceSearch').value.trim().toLowerCase();
+    const events = trace.run.events.filter(e => {
+      if (trace.filter==='failed' && !e.calls?.some(c => c.exit_code != null && c.exit_code !== 0)) return false;
+      if (['message','calls'].includes(trace.filter) && !e[trace.filter]) return false;
+      return !q || [e.step,traceTime(e.seconds),e.message,...(e.calls||[]).map(c=>Object.values(c).join(' ')+' '+(c.plan||[]).map(p=>p.text).join(' '))].join(' ').toLowerCase().includes(q);
+    });
+    box.innerHTML = events.map(e => {
+      const message = e.message ? '<p>' + esc(e.message) + '</p>' : '';
+      const body = e.message?.length > 450 ? '<details class="trace-reply"><summary>' + esc(e.message.slice(0,140)) + '…</summary>' + message + '</details>' : message;
+      return '<article><header><span>#' + e.step + '</span><time>' + traceTime(e.seconds) + '</time></header><div>' + body + (e.calls || []).map(traceCall).join('') + '</div></article>';
+    }).join('') || '<p role="status">' + t('No matching steps.','没有匹配的步骤。') + '</p>';
+  }
+
+  function renderTraceMatches() {
+    const query = $('traceQuery').value.toLowerCase().trim();
+    $('traceMatches').innerHTML = tasks.filter(a => [a.id,traceIds[a.id],...a.name,plateNumber(a.id)].join(' ').toLowerCase().includes(query)).map(a =>
+      '<button data-task="' + a.id + '" aria-pressed="' + (trace.task===a) + '"><strong>' + esc(a.name[lang]) + '</strong><small>' + traceIds[a.id] + '</small></button>'
+    ).join('') || '<p>' + t('No matching task.','未找到任务。') + '</p>';
+    $('traceMatches').scrollTop = 0;
+  }
+  function toggleTracePicker(open) {
+    $('traceOptions').hidden = !open;
+    $('traceChoose').setAttribute('aria-expanded', String(open));
+    if (open) {
+      $('traceQuery').value = '';
+      renderTraceMatches();
+      $('traceQuery').focus({preventScroll:true});
+    }
+  }
+  $('traceChoose').onclick = () => toggleTracePicker($('traceOptions').hidden);
+  $('traceQuery').oninput = renderTraceMatches;
+  $('traceSearch').oninput = renderEvents;
+  $('tracePicker').onkeydown = e => {
+    if (e.key==='Escape' && !$('traceOptions').hidden) {
+      toggleTracePicker(false);
+      $('traceChoose').focus({preventScroll:true});
+    } else if (e.key==='Enter' && e.target===$('traceQuery')) $('traceMatches').querySelector('button')?.click();
+    else if (e.key==='ArrowDown' && e.target===$('traceQuery')) $('traceMatches').querySelector('button')?.focus();
+  };
+  document.addEventListener('click', e => {
+    if (!$('traceOptions').hidden && !e.target.closest('#tracePicker')) toggleTracePicker(false);
+  });
+  $('trajectories').onclick = e => {
+    const link = e.target.closest('#traceTask a');
+    if (link && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
+      e.preventDefault();
+      openTaskById(trace.task.id, link);
+      return;
+    }
+    const button = e.target.closest('button');
+    if (!button) return;
+    const {task,agent,n,kind} = button.dataset;
+    if (task) selectTrace(tasks.find(a=>a.id===task),trace.model,trace.round);
+    if (agent!=null) selectTrace(trace.task,traceAgents[agent],trace.round);
+    if (n) selectTrace(trace.task,trace.model,Number(n));
+    if (kind) { trace.filter = kind; renderEvents(); }
+    if (button.id==='retryTrace') loadTrace();
+  };
+  const traceObserver = new IntersectionObserver(entries => {
+    if (entries.some(x => x.isIntersecting)) {
+      traceObserver.disconnect();
+      if (!trace.run && !traceRequest && !trace.error) loadTrace();
+    }
+  }, {rootMargin:'400px'});
+  traceObserver.observe($('trajectories'));
+
+
   /* ======================== ROUTING, SCROLL PROGRESS & SLIDING NAV INDICATOR ======================== */
   function toggleMenu(open) {
     $('nav').classList.toggle('open', open);
@@ -4447,6 +4789,12 @@ SOFTWARE.
     const wasDrawerOpen = Boolean(openTaskId);
     if (wasDrawerOpen) hideDrawerDom();
     document.title = 'OmniALE · Omni Agents’ Last Exam — Benchmark Monograph';
+    if (hash === '#trajectories' || hash.startsWith('#trajectories/')) {
+      routeTrace(hash);
+      setActiveNav('trajectories');
+      $('trajectories').scrollIntoView({behavior:'instant'});
+      return;
+    }
 
     if (!wasDrawerOpen && hash && hash !== '#') {
       const id = hash.slice(1);
@@ -4468,7 +4816,7 @@ SOFTWARE.
   function setupScrollChoreography() {
     const masthead = $('masthead');
     const progressBar = $('readProgressBar');
-    const sectionIds = ['overview', 'flagship', 'results', 'tasks', 'evaluation', 'faq'];
+    const sectionIds = ['overview', 'flagship', 'results', 'trajectories', 'tasks', 'evaluation', 'faq'];
     let scrollRaf = 0;
 
     function onScrollFrame() {
@@ -4520,6 +4868,7 @@ SOFTWARE.
     drawRank(false);
     refreshGallery(false);
     renderDocsAndFaq();
+    renderTrace();
     if (openTaskId) {
       const activeTask = tasks.find(x => x.id === openTaskId);
       if (activeTask) showTask(activeTask);
