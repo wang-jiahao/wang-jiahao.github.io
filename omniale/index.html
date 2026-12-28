@@ -2808,6 +2808,7 @@ html[lang="zh-CN"] #traceTask h3 {font-size:21px;line-height:1.4}
 #traceStats > div:first-child {padding-left:0;border-left:0;color:var(--accent-deep)}
 #traceStats dt {text-transform:uppercase}
 #traceStats dd {font:500 23px/1.4 var(--font-mono);margin:4px 0 0}
+#traceNotice {padding:10px 12px;background:var(--paper-tint);border-left:3px solid var(--accent);font-size:13px;line-height:1.6}
 .trace-toolbar {min-height:56px;border-bottom:1px solid var(--rule);gap:16px;flex-wrap:wrap;padding-block:8px;font-size:12px}
 #traceFilters {gap:16px;color:var(--ink-3)}
 #traceFilters button {padding:5px 0;border-bottom:2px solid transparent}
@@ -2855,13 +2856,15 @@ html[lang="zh-CN"] #traceTask h3 {font-size:21px;line-height:1.4}
   #traceTask img {width:30%;max-width:145px;margin:0}
   #traceTask h3,html[lang="zh-CN"] #traceTask h3 {font-size:19px}
   #traceTask small {font-size:10px}
-  #traceModels {display:grid;grid-template-columns:1fr 1fr;margin:14px 0 10px}
+  #traceModels {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0 10px}
   #traceModels button {font-size:12px;justify-content:center;padding:9px 3px}
   #traceModels button + button {border-top:0;border-left:1px solid var(--rule)}
   #traceLog {flex:0 0 min(480px,60dvh);padding-right:4px}
 }
 @media(max-width:580px) {
   #trajectories .chapter-header {margin-bottom:18px}
+  #traceModels .agentLabel {flex-direction:column;gap:5px;text-align:center;white-space:normal;line-height:1.35}
+  #traceModels button {align-items:flex-start}
   #traceStats {padding-bottom:10px;grid-template-columns:.8fr 1.25fr .88fr 1fr}
   #traceStats > div {padding:0 0 0 6px}
   #traceStats dt {font-size:9px}
@@ -2876,6 +2879,11 @@ html[lang="zh-CN"] #traceTask h3 {font-size:21px;line-height:1.4}
   #traceLog .trace-call {font-size:11px;gap:6px}
   #traceLog .trace-call small {font-size:10px}
   .trace-links a {font-size:12px}
+}
+@media(max-width:365px) {
+  #traceModels {grid-template-columns:1fr 1.16fr 1fr}
+  #traceModels button {font-size:11px}
+  #traceStats dt {min-height:2.9em}
 }
 
   </style>
@@ -3089,12 +3097,12 @@ html[lang="zh-CN"] #traceTask h3 {font-size:21px;line-height:1.4}
           <div class="chapter-rule-sub" aria-hidden="true"></div>
           <div class="chapter-header-inner">
             <div>
-              <p class="chapter-kicker" data-en="§ 01.B · 88 TASKS · 2 MODELS · 3 ROUNDS" data-zh="§ 01.B · 88 道任务 · 2 个模型 · 3 轮"></p>
+              <p class="chapter-kicker" data-en="§ 01.B · 88 TASKS · 3 MODELS · 3 ROUNDS" data-zh="§ 01.B · 88 道任务 · 3 个模型 · 3 轮"></p>
               <h2 class="chapter-title" id="traceTitle" data-en="Agent Trajectories" data-zh="运行轨迹"></h2>
             </div>
             <div class="chapter-aside trace-links">
               <a href="trajectories/runs.csv" download class="link-editorial"><span data-en="Run index · CSV" data-zh="运行索引 · CSV"></span><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg></a>
-              <a href="https://huggingface.co/datasets/wang-jiahao/OmniALE-Assets/tree/main/trajectories" class="link-editorial" target="_blank" rel="noopener"><span data-en="All 528 runs" data-zh="全部 528 次运行"></span><svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+              <a href="https://huggingface.co/datasets/wang-jiahao/OmniALE-Assets/tree/main/trajectories" class="link-editorial" target="_blank" rel="noopener"><span data-en="All 792 runs" data-zh="全部 792 次运行"></span><svg class="ico" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
             </div>
           </div>
         </div>
@@ -3113,6 +3121,7 @@ html[lang="zh-CN"] #traceTask h3 {font-size:21px;line-height:1.4}
           </aside>
           <div class="trace-pane">
             <dl id="traceStats"></dl>
+            <p id="traceNotice" role="status" hidden></p>
             <div class="trace-toolbar">
               <div id="traceFilters"></div>
               <label class="trace-find"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="traceSearch" autocomplete="off"></label>
@@ -3121,7 +3130,7 @@ html[lang="zh-CN"] #traceTask h3 {font-size:21px;line-height:1.4}
             <div id="traceLog" tabindex="0" role="region"></div>
           </div>
         </div>
-        <p class="trace-note" data-en="Public excerpts show agent messages and tool calls, not private reasoning, raw terminal output or deliverables. Scores come from the leaderboard snapshot, matched by task, model and round. A dash means no reported score." data-zh="公开节选包含模型回复和工具调用，不含内部推理、原始终端输出或交付物。分数按任务、模型和轮次匹配榜单快照，横线代表暂无成绩。"></p>
+        <p class="trace-note" data-en="Excerpts show agent messages and tool calls, excluding private reasoning, raw tool output and deliverables. Opus 5.6 scores come from its own evaluation records, separate from Opus 5.5 on the leaderboard. GPT and Gemini scores match the leaderboard by task and round. A dash means unavailable." data-zh="公开节选包含模型回复和工具调用，不含内部推理、原始工具输出或交付物。Opus 5.6 的分数取自本次评测记录，与榜单中的 Opus 5.5 分开。GPT 和 Gemini 的分数按任务与轮次匹配榜单。横线代表数据缺失。"></p>
       </div>
     </section>
 
@@ -4428,11 +4437,11 @@ SOFTWARE.
     const faq = lang ? [
       ['为什么图录有 88 题，榜单只覆盖 87 题？', '新闻现场隐私脱敏任务有公开运行轨迹，但没有纳入榜单的分数。该题不参与均分计算。'],
       ['三轮汇总怎么算？', `每个模型对所有有分记录取平均，不取三轮最高分，也不把缺分填成 0。Qwen Omni 第二、三轮各参评 ${qwenOmniR2Count} 题。模型参评范围不同时，均分差不等于同题表现差。`],
-      ['公开轨迹覆盖哪些任务？', 'GPT-6.3 Astra 和 Gemini 4 Neon 在全部 88 道任务上各运行三轮，共 528 条轨迹。轨迹记录模型回复和工具调用，下载文件与任务图录使用同一套任务 ID。']
+      ['公开轨迹覆盖哪些任务？', 'GPT-6.3 Astra、Claude Opus 5.6 和 Gemini 4 Neon 在 88 道任务上各运行三轮，共 792 次运行。其中 791 次提供轨迹节选；Opus 5.6 在装配操作台账任务的第 1 轮仅保留部分日志。']
     ] : [
       ['Why does the leaderboard cover 87 of the 88 tasks?', 'The newsroom footage privacy redaction task has public trajectories but no reported leaderboard scores. It does not contribute to model means.'],
       ['How are rounds combined?', `Each scored run counts once. We never take the best of three or fill missing scores with zeros. Qwen Omni covers ${qwenOmniR2Count} tasks in each of Rounds 2 and 3. Differences in means are not matched comparisons.`],
-      ['Which tasks have public trajectories?', 'GPT-6.3 Astra and Gemini 4 Neon each ran all 88 tasks three times, for 528 trajectories. The files contain agent messages and tool calls and use the same task IDs as the catalogue.']
+      ['Which tasks have public trajectories?', 'GPT-6.3 Astra, Claude Opus 5.6 and Gemini 4 Neon each ran 88 tasks three times. Of the 792 runs, 791 have trajectory excerpts. Only partial logs are available for Opus 5.6 on assembly_action_log in round 1.']
     ];
 
     $('faqList').innerHTML = faq.map(([q, a], idx) =>
@@ -4445,8 +4454,9 @@ SOFTWARE.
     observeReveals();
   }
 
-    const traceAgents = [
+  const traceAgents = [
     {id:'gpt-6.3-astra', logo:'astra63', name:'GPT-6.3 Astra', harness:'Codex'},
+    {id:'claude-opus-5-6', logo:'claude', name:'Claude Opus 5.6', harness:'Claude Code'},
     {id:'gemini-4-neon', logo:'neon', name:'Gemini 4 Neon', harness:'Antigravity'}
   ];
   const trace = {task:tasks[0], model:traceAgents[0], round:1, filter:'all', run:null, error:false};
@@ -4518,10 +4528,15 @@ SOFTWARE.
     $('traceModels').innerHTML = traceAgents.map((a,i) => '<button data-agent="' + i + '" aria-pressed="' + (model===a) + '">' + modelName(a.logo,a.name) + '<small>' + a.harness + '</small></button>').join('');
     $('traceRounds').innerHTML = [1,2,3].map(i => '<button data-n="' + i + '" aria-pressed="' + (i===n) + '">' + label(i-1) + '</button>').join('');
     const stat = (name, val) => '<div><dt>' + name + '</dt><dd>' + (val ?? '&ndash;') + '</dd></div>';
-    $('traceStats').innerHTML = stat(t('Score','榜单分数'),available(run?.snapshot_score) ? fmt(run.snapshot_score) : null)
+    $('traceStats').innerHTML = stat(t('Score','本轮分数'),available(run?.snapshot_score) ? fmt(run.snapshot_score) : null)
       + stat(t('Time span','记录时长'),run && traceTime(run.span_seconds))
       + stat(t('Tool calls','工具调用'),run?.tool_calls)
-      + stat(t('Output tokens','输出 Token'),run?.completion_tokens.toLocaleString('en-US'));
+      + stat(t('Output tokens','输出 Token'),run?.completion_tokens?.toLocaleString('en-US'));
+    const partial = run?.record_status === 'partial';
+    $('traceNotice').hidden = !partial;
+    $('traceNotice').textContent = partial ? t(
+      'Partial log. The original trace upload failed. Only response times, stop reasons and token counts are shown. The score was recorded separately.',
+      '部分日志：原始轨迹上传失败，仅展示响应时间、停止原因和单次输出 Token 数。分数来自单独保存的评测记录。') : '';
     traceLabel('traceQuery','Search titles or task IDs','搜索中英文题名或 ID');
     traceLabel('traceSearch','Search steps','搜索步骤');
     $('traceLog').setAttribute('aria-label', t('Execution timeline','执行时间线'));
@@ -4546,7 +4561,9 @@ SOFTWARE.
 
   function renderEvents() {
     const box = $('traceLog');
-    const filters = [['all',t('All','全部')],['message',t('Messages','回复')],['calls',t('Tools','工具')],['failed',t('Nonzero exits','非零退出')]];
+    const partial = trace.run?.record_status === 'partial';
+    const filters = partial ? [['all',t('Responses','响应记录')]] : [['all',t('All','全部')],['message',t('Messages','回复')],['calls',t('Tools','工具')]];
+    if (trace.model.id !== 'claude-opus-5-6') filters.push(['failed',t('Nonzero exits','非零退出')]);
     $('traceFilters').innerHTML = filters.map(([id,name]) => '<button data-kind="' + id + '" aria-pressed="' + (trace.filter===id) + '">' + name + '</button>').join('');
     $('traceSearch').disabled = !trace.run;
     box.scrollTop = 0;
@@ -4558,10 +4575,10 @@ SOFTWARE.
     const events = trace.run.events.filter(e => {
       if (trace.filter==='failed' && !e.calls?.some(c => c.exit_code != null && c.exit_code !== 0)) return false;
       if (['message','calls'].includes(trace.filter) && !e[trace.filter]) return false;
-      return !q || [e.step,traceTime(e.seconds),e.message,...(e.calls||[]).map(c=>Object.values(c).join(' ')+' '+(c.plan||[]).map(p=>p.text).join(' '))].join(' ').toLowerCase().includes(q);
+      return !q || [e.step,traceTime(e.seconds),e.message,e.stop_reason,e.output_tokens,...(e.calls||[]).map(c=>Object.values(c).join(' ')+' '+(c.plan||[]).map(p=>p.text).join(' '))].join(' ').toLowerCase().includes(q);
     });
     box.innerHTML = events.map(e => {
-      const message = e.message ? '<p>' + esc(e.message) + '</p>' : '';
+      const message = partial ? '<p>' + esc(e.stop_reason) + ' · ' + esc(e.output_tokens) + t(' output tokens',' 个输出 Token') + '</p>' : e.message ? '<p>' + esc(e.message) + '</p>' : '';
       const body = e.message?.length > 450 ? '<details class="trace-reply"><summary>' + esc(e.message.slice(0,140)) + '…</summary>' + message + '</details>' : message;
       return '<article><header><span>#' + e.step + '</span><time>' + traceTime(e.seconds) + '</time></header><div>' + body + (e.calls || []).map(traceCall).join('') + '</div></article>';
     }).join('') || '<p role="status">' + t('No matching steps.','没有匹配的步骤。') + '</p>';
